@@ -1,0 +1,85 @@
+"""Prediction Paper-Test strategies (PAPER ONLY - nothing here can place an order).
+
+Each strategy is a small plugin: should_enter(snap, rnd) -> "UP" | "DOWN" | None.
+The simulator calls it on every 1-second snapshot of a round, in time order, and stops
+at the first signal: one entry per strategy per round, no adding, no martingale.
+
+snap: dict with t (unix s), tr (seconds remaining), spot (Binance BTC mid), cl (Chainlink, may be None),
+      ua/ub (Up best ask/bid), da/db (Down best ask/bid), uasks/dasks ([[price, size], ...] best first)
+rnd:  dict with id, start, end, ptb (price to beat), ...
+"""
+import random
+
+
+def _fav(snap, thr):
+    """Side whose best ask is >= thr (the favourite), else None."""
+    ua, da = snap.get("ua"), snap.get("da")
+    if ua is not None and ua >= thr and (da is None or ua >= da):
+        return "UP"
+    if da is not None and da >= thr:
+        return "DOWN"
+    return None
+
+
+class LastSecondsFav:
+    def __init__(self, sid, seconds, thr, label):
+        self.id, self.seconds, self.thr, self.label = sid, seconds, thr, label
+        self.kind = "real"
+
+    def should_enter(self, snap, rnd):
+        if snap["tr"] > self.seconds:
+            return None
+        return _fav(snap, self.thr)
+
+
+class GapFilter:
+    def __init__(self, sid, gap, seconds=15):
+        self.id, self.gap, self.seconds = sid, gap, seconds
+        self.label = f"Aakhri {seconds}s, BTC price-to-beat se ${gap}+ door: us taraf"
+        self.kind = "real"
+
+    def should_enter(self, snap, rnd):
+        ptb = rnd.get("ptb")
+        btc = snap.get("cl") if snap.get("cl") is not None else snap.get("spot")
+        if snap["tr"] > self.seconds or ptb is None or btc is None:
+            return None
+        d = btc - ptb
+        if abs(d) <= self.gap:
+            return None
+        return "UP" if d > 0 else "DOWN"
+
+
+class RandomBaseline:
+    id, kind = "RANDOM_BASELINE", "baseline"
+    label = "Control: t=150s pe random side (sikka uchhalna)"
+
+    def should_enter(self, snap, rnd):
+        if snap["tr"] > 150:
+            return None
+        # seeded by the round, so re-running on the same data gives the same picks
+        return random.Random(f"rb-{rnd['start']}").choice(["UP", "DOWN"])
+
+
+class AlwaysSide:
+    kind = "baseline"
+
+    def __init__(self, side):
+        self.side = side
+        self.id = f"ALWAYS_{side}"
+        self.label = f"Baseline: round khulte hi hamesha {side}"
+
+    def should_enter(self, snap, rnd):
+        return self.side if snap["tr"] <= 300 else None
+
+
+STRATEGIES = [
+    LastSecondsFav("LAST10_FAV_97", 10, 0.97, "Aakhri 10s, jis side ka ask >= 0.97 (aap ka idea)"),
+    LastSecondsFav("LAST10_FAV_90", 10, 0.90, "Aakhri 10s, ask >= 0.90"),
+    LastSecondsFav("LAST30_FAV_95", 30, 0.95, "Aakhri 30s, ask >= 0.95"),
+    GapFilter("GAP_FILTER_20", 20),
+    GapFilter("GAP_FILTER_50", 50),
+    GapFilter("GAP_FILTER_100", 100),
+    RandomBaseline(),
+    AlwaysSide("UP"),
+    AlwaysSide("DOWN"),
+]

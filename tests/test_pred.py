@@ -1,0 +1,100 @@
+"""Offline checks for the Prediction Paper-Test module (no network)."""
+import os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pred import sim  # noqa: E402
+from pred.strategies import STRATEGIES  # noqa: E402
+
+ok = 0
+
+
+def check(cond, msg):
+    global ok
+    assert cond, msg
+    ok += 1
+    print("ok -", msg)
+
+
+def make_round(start=1_800_000_000, result="UP", ptb=50000.0, up_path=None, depth=100.0, skip=()):
+    """Synthetic round: Up ask follows up_path(tr) and Down ask = 1.01 - up."""
+    rows = []
+    for k in range(300):
+        if k in skip:
+            continue
+        t = start + k + 0.1
+        tr = 300 - k - 0.1
+        ua = round(up_path(tr) if up_path else 0.5, 2)
+        da = round(min(0.99, 1.01 - ua), 2)
+        spot = ptb + (60 if result == "UP" else -60) * (k / 300)
+        rows.append([t, tr, spot, None, round(ua - 0.01, 2), ua, [[ua, depth], [round(min(ua + 0.01, .99), 2), depth]],
+                     round(da - 0.01, 2), da, [[da, depth]], t])
+    return {"id": f"btc-updown-5m-{start}", "start": start, "end": start + 300, "ptb": ptb, "close_ref": None,
+            "result": result, "cols": sim.COLS, "snaps": rows}
+
+
+S = {s.id: s for s in STRATEGIES}
+st = dict(sim.DEFAULTS)
+
+# favourite strategy: Up climbs to 0.98 in the last 20 s, then 0.99 from tr<=7
+path = lambda tr: 0.99 if tr <= 7 else (0.98 if tr <= 20 else 0.6)  # noqa: E731
+r = make_round(up_path=path)
+snaps = sim.snaps_of(r)
+t = sim.simulate_round(S["LAST10_FAV_97"], r, snaps, 1.0, 1.5)
+check(t and t["side"] == "UP" and t["sig_tr"] <= 10, "LAST10_FAV_97 signals UP inside last 10 s")
+check(abs(t["spent"] / t["shares"] - 0.98) < 1e-9, "fill uses the ASK 1.5 s after the signal (0.98 there)")
+t2 = sim.simulate_round(S["LAST10_FAV_97"], r, snaps, 1.0, 3.0)
+check(abs(t2["spent"] / t2["shares"] - 0.99) < 1e-9, "more latency -> later, worse ask (0.99)")
+check(sim.simulate_round(S["LAST30_FAV_95"], r, snaps, 1, 1.5)["sig_tr"] <= 30, "LAST30_FAV_95 waits for last 30 s")
+
+# depth: only 0.5 shares at best ask + 0.5 at next -> partial fill with stake 10
+r2 = make_round(up_path=path, depth=0.5)
+t3 = sim.simulate_round(S["LAST10_FAV_97"], r2, sim.snaps_of(r2), 10.0, 1.5)
+check(t3["fill"] == "partial" and t3["shares"] == 1.0, "thin book -> partial fill, never more than the depth")
+r3 = make_round(up_path=path, depth=0)
+check(sim.simulate_round(S["LAST10_FAV_97"], r3, sim.snaps_of(r3), 1.0, 1.5)["fill"] == "none", "empty book -> no fill")
+
+# signal in the last second, latency pushes past the end -> no fill
+late = make_round(up_path=lambda tr: 0.99 if tr < 1 else 0.6)
+check(sim.simulate_round(S["LAST10_FAV_97"], late, sim.snaps_of(late), 1, 1.5)["fill"] == "none",
+      "signal too close to the end -> no fill (not a fake fill)")
+
+# gap filter
+check(sim.simulate_round(S["GAP_FILTER_20"], r, snaps, 1, 1.5)["side"] == "UP", "GAP_FILTER_20 buys the side BTC is on")
+check(sim.simulate_round(S["GAP_FILTER_100"], r, snaps, 1, 1.5) is None, "GAP_FILTER_100 skips small gaps")
+check(sim.simulate_round(S["ALWAYS_DOWN"], r, snaps, 1, 1.5)["sig_tr"] > 295, "ALWAYS_DOWN enters at the open")
+rb = [sim.simulate_round(S["RANDOM_BASELINE"], make_round(start=1_800_000_000 + 300 * i), None or sim.snaps_of(make_round(start=1_800_000_000 + 300 * i)), 1, 1.5) for i in range(40)]
+check(all(x["sig_tr"] <= 150 for x in rb) and 5 < sum(x["side"] == "UP" for x in rb) < 35, "RANDOM_BASELINE: t=150, mixed sides")
+
+# data quality
+check(not sim.check_round(make_round(skip=range(100, 140)))[0], "round with a 40 s hole is excluded")
+check(not sim.check_round(dict(r, result=None))[0], "round without official result is excluded")
+check(sim.check_round(r)[0], "complete round passes")
+
+# fee + metrics: win at 0.98 with 2 % fee
+m = sim.metrics([t], "pct", 2.0)
+exp = t["shares"] - t["spent"] - t["spent"] * 0.02
+check(abs(m["pnl"] - exp) < 1e-9 and abs(m["breakeven"] - 0.98 * 1.02) < 1e-9, "fee applied; break-even = entry x (1+fee)")
+mp = sim.metrics([t], "poly", 2.0, 0.05)
+check(abs(mp["pnl"] - (t["shares"] - t["spent"] - t["shares"] * 0.05 * 0.98 * 0.02)) < 1e-9, "Polymarket fee curve 0.05*p*(1-p)")
+lose = dict(t, won=False)
+m2 = sim.metrics([t, lose, lose, t], "pct", 2.0)
+check(m2["lose_streak"] == 2 and m2["max_dd"] < -1.9 and m2["verdict"] == "not enough data", "streak, drawdown, sample warning")
+lo, hi = sim.wilson(50, 100)
+check(0.39 < lo < 0.41 and 0.59 < hi < 0.61, "95% confidence range")
+
+# end to end results JSON
+rounds = [make_round(start=1_800_000_000 + 300 * i, result="UP" if i % 3 else "DOWN", up_path=path if i % 3 else None)
+          for i in range(30)] + [make_round(start=1_800_100_000, skip=range(50, 120))]
+sums = [sim.summarize_round(x, STRATEGIES, st) for x in rounds]
+res = sim.build_results(sums, STRATEGIES, st)
+check(res["quality"]["rounds_valid"] == 30 and res["quality"]["excluded"] == {"missing snapshots": 1}, "excluded rounds counted")
+fav = next(x for x in res["strategies"] if x["id"] == "LAST10_FAV_97")
+check(fav["m_pct"]["fills"] == len(fav["t"]["spent"]) == 20, "per-trade arrays match the fills")
+check(set(fav["grid"]) == {f"{a:g}|{b:g}" for a in sim.GRID_LAT for b in sim.GRID_STAKE}, "latency x stake grid present")
+
+# hard rule: no order placing code anywhere in the module
+src = "".join(open(os.path.join("pred", f)).read() for f in os.listdir("pred") if f.endswith(".py"))
+src += open("docs/predictions.html").read() if os.path.exists("docs/predictions.html") else ""
+bad = re.findall(r"/order\b|post_order|create_order|place_order|private_key|api_secret|sign_order|POLY_API|/auth\b", src)
+check(not bad, f"no order / key code in the prediction module {bad}")
+print(f"\n{ok} checks passed")

@@ -1,0 +1,41 @@
+name: Prediction recorder (paper only)
+
+# Records every 5-minute "Bitcoin Up or Down" round (1 snapshot per second) and updates the paper results.
+# Each run records for ~5h45m; after ~5h20m it starts the next run, so the two overlap and no round is lost.
+# The schedule below is only a safety net: a run that finds another healthy recorder exits right away.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long this run records (minutes)"
+        default: "345"
+      handover:
+        description: "Start the next run after (minutes)"
+        default: "320"
+
+  schedule:
+    - cron: "41 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests websocket-client
+      - name: Record + paper-test (no real orders, public data only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_MINUTES: ${{ inputs.minutes || '345' }}
+          HANDOVER_MINUTES: ${{ inputs.handover || '320' }}
+        run: python -u pred/recorder.py
