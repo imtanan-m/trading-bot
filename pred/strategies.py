@@ -4,7 +4,8 @@ Each strategy is a small plugin: should_enter(snap, rnd) -> "UP" | "DOWN" | None
 The simulator calls it on every 1-second snapshot of a round, in time order, and stops
 at the first signal: one entry per strategy per round, no adding, no martingale.
 
-snap: dict with t (unix s), tr (seconds remaining), spot (Binance BTC mid), cl (Chainlink, may be None),
+snap: dict with t (unix s), tr (seconds remaining), spot (Binance BTCUSDT mid), usd (Coinbase BTC-USD mid),
+      cl (Chainlink, None: not public),
       ua/ub (Up best ask/bid), da/db (Down best ask/bid), uasks/dasks ([[price, size], ...] best first)
 rnd:  dict with id, start, end, ptb (price to beat), ...
 """
@@ -40,7 +41,8 @@ class GapFilter:
 
     def should_enter(self, snap, rnd):
         ptb = rnd.get("ptb")
-        btc = snap.get("cl") if snap.get("cl") is not None else snap.get("spot")
+        # Chainlink is in USD; Binance BTCUSDT can sit $20-80 away from it, so prefer a USD price
+        btc = next((snap.get(k) for k in ("cl", "usd", "spot") if snap.get(k) is not None), None)
         if snap["tr"] > self.seconds or ptb is None or btc is None:
             return None
         d = btc - ptb

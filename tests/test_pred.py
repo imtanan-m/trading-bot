@@ -27,7 +27,7 @@ def make_round(start=1_800_000_000, result="UP", ptb=50000.0, up_path=None, dept
         da = round(min(0.99, 1.01 - ua), 2)
         spot = ptb + (60 if result == "UP" else -60) * (k / 300)
         rows.append([t, tr, spot, None, round(ua - 0.01, 2), ua, [[ua, depth], [round(min(ua + 0.01, .99), 2), depth]],
-                     round(da - 0.01, 2), da, [[da, depth]], t])
+                     round(da - 0.01, 2), da, [[da, depth]], t, spot])
     return {"id": f"btc-updown-5m-{start}", "start": start, "end": start + 300, "ptb": ptb, "close_ref": None,
             "result": result, "cols": sim.COLS, "snaps": rows}
 

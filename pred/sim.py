@@ -6,7 +6,7 @@ if there is nothing to buy (or the round is over), it is a "no fill".
 """
 import math
 
-COLS = ["t", "tr", "spot", "cl", "ub", "ua", "uasks", "db", "da", "dasks", "bts"]
+COLS = ["t", "tr", "spot", "cl", "ub", "ua", "uasks", "db", "da", "dasks", "bts", "usd"]
 DEFAULTS = {"stake": 1.0, "latency": 1.5, "fee_pct": 2.0, "poly_fee_rate": 0.05}
 GRID_LAT = [0.5, 1.5, 3.0]
 GRID_STAKE = [1.0, 10.0, 100.0]
@@ -222,6 +222,7 @@ def build_results(summaries, strategies, st, extra=None):
                   "sig": [t["sig_tr"] for t in f]},
             "grid": {k: [round(x, 5) if isinstance(x, float) else x for x in v] for k, v in grid[s.id].items()},
         })
+    out["data_from"] = min((x["start"] for x in summaries), default=None)
     recent = sorted(summaries, key=lambda x: -x["start"])[:60]
     out["recent"] = [{k: r.get(k) for k in ("id", "start", "result", "ptb", "close", "n", "ok", "why")} for r in recent]
     if extra:

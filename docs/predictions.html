@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Predictions (Paper) · Paper Desk</title>
+<meta name="theme-color" content="#F4F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F2340" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.paperband{position:sticky;top:0;z-index:30;background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;
+  padding:calc(5px + env(safe-area-inset-top)) 10px 5px;letter-spacing:.2px}
+.top{border-bottom:1px solid var(--grid2);padding:10px 16px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px;font-weight:750;font-stretch:115%;letter-spacing:-.2px}
+.back{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:4px 10px;background:var(--sheet);font-size:14px}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.sync b{font-weight:600;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+h2{font-size:13.5px;font-weight:650;color:var(--mute);margin:26px 0 10px}
+.panel{background:var(--sheet);border:1px solid var(--grid2);border-radius:var(--rad);box-shadow:var(--shadow)}
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px,16px 16px;background-position:-1px -1px}
+/* live round: the countdown is the hero */
+.live{display:grid;gap:0;overflow:hidden}
+@media (min-width:860px){.live{grid-template-columns:1.1fr 1fr}}
+.clock{padding:16px 18px;border-bottom:1px solid var(--grid2)}
+@media (min-width:860px){.clock{border-bottom:0;border-right:1px solid var(--grid2)}}
+.clock .q{font-size:13px;color:var(--mute)}
+.clock .cd{font-size:clamp(54px,14vw,92px);line-height:1;font-weight:780;font-stretch:122%;letter-spacing:-2px;margin:8px 0 6px}
+.clock .cd.hot{color:var(--down)}
+.track{height:6px;border-radius:3px;background:var(--grid);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);width:0;transition:width .9s linear}
+.track .z{position:relative}
+.vs{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.vs b{display:block;font-size:20px;font-weight:720;font-stretch:112%}
+.odds{display:grid;grid-template-columns:1fr 1fr}
+.side{padding:16px 18px}
+.side+.side{border-left:1px solid var(--grid2)}
+.side .nm{font-weight:700;font-size:15px}
+.side .px{font-size:40px;font-weight:760;font-stretch:118%;line-height:1.1;margin:4px 0}
+.side small{display:block;color:var(--mute);font-size:12.5px}
+#sUp.fav{background:color-mix(in srgb,var(--up) 13%,transparent)} #sDn.fav{background:color-mix(in srgb,var(--down) 11%,transparent)}
+.livefoot{grid-column:1/-1;border-top:1px solid var(--grid2);padding:8px 18px;font-size:12.5px;color:var(--mute)}
+/* settings */
+.settings{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding:12px 14px}
+.settings label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
+.settings select,.settings input{background:var(--paper);border:1px solid var(--grid2);border-radius:6px;padding:5px 8px;min-width:92px;color:var(--ink)}
+.settings .note{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:0}
+/* verdict strip */
+.verdict{padding:14px 16px;font-size:15px}
+.verdict .big{font-size:clamp(19px,4.6vw,26px);font-weight:730;font-stretch:112%;line-height:1.22;margin:0 0 4px;max-width:34ch}
+/* table */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 9px;border-bottom:1px solid var(--grid2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--sheet)}
+th[aria-sort="descending"]::after{content:" ▾"} th[aria-sort="ascending"]::after{content:" ▴"}
+td.r,th.r{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:color-mix(in srgb,var(--mark) 14%,transparent)}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--sheet);z-index:1}
+@media (max-width:640px){td:first-child{white-space:normal;min-width:128px;max-width:150px;box-shadow:1px 0 0 var(--grid2)}td:first-child span.mute{display:none}}
+tr.base td:first-child::after{content:"baseline";font-size:10.5px;border:1px solid var(--grid2);border-radius:4px;padding:0 4px;color:var(--mute);margin-left:6px}
+.wr{display:inline-flex;gap:6px;align-items:baseline}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;font-weight:650}
+.chip.yes{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.chip.no{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down)}
+.chip.wait{border:1px solid var(--grid2);color:var(--mute);font-weight:500}
+.ci{font-size:11.5px;color:var(--mute)}
+/* quality */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:10px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2)}
+.stats b{display:block;font-size:17px;font-weight:720;font-stretch:112%}
+.stats span{font-size:12px;color:var(--mute)}
+.rounds{display:flex;flex-wrap:wrap;gap:3px;padding:12px 14px}
+.rounds i{width:14px;height:22px;border-radius:2px;background:var(--grid2)}
+.rounds i.U{background:var(--up)} .rounds i.D{background:var(--down)} .rounds i.x{background:repeating-linear-gradient(45deg,var(--grid2) 0 3px,transparent 3px 6px);border:1px solid var(--grid2)}
+details{border-top:1px solid var(--grid2);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--mute);max-width:70ch}
+/* detail sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--paper);overflow-y:auto;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+@media (min-width:960px){.sheet{left:auto;width:min(780px,100%);border-left:1px solid var(--grid2);box-shadow:-12px 0 40px #0002}}
+.sheet-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--paper);border-bottom:1px solid var(--grid2)}
+.iconbtn{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;cursor:pointer}
+.sheet-body{padding:14px 14px 40px}
+.chart{position:relative;height:240px}
+.empty{color:var(--mute);padding:14px 4px;font-size:14px}
+.foot{color:var(--mute);font-size:12.5px;margin:28px 0 8px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="paperband" role="note">PAPER MODE — no real money · koi asli order nahi lagta</div>
+<header class="top"><div class="top-in">
+  <a class="back" href="index.html">‹ Paper Desk</a>
+  <h1>Predictions (Paper)</h1>
+  <div class="sync" id="sync">Load ho raha hai…</div>
+</div></header>
+
+<main>
+  <section class="panel live" aria-label="Live round">
+    <div class="clock graph">
+      <div class="q" id="lq">BTC Up or Down · 5 min</div>
+      <div class="cd" id="lcd" aria-live="off">--:--</div>
+      <div class="track"><i id="ltrack"></i></div>
+      <div class="vs">
+        <div><span class="mute">BTC abhi (USD)</span><b id="lbtc">—</b></div>
+        <div><span class="mute">Price to beat</span><b id="lptb">—</b></div>
+        <div><span class="mute">Farq</span><b id="lgap">—</b></div>
+      </div>
+    </div>
+    <div class="odds">
+      <div class="side" id="sUp"><div class="nm up">Up</div><div class="px" id="upa">—</div><small id="upb">ask (khareed ki qeemat)</small></div>
+      <div class="side" id="sDn"><div class="nm down">Down</div><div class="px" id="dna">—</div><small id="dnb">ask (khareed ki qeemat)</small></div>
+    </div>
+    <div class="livefoot" id="lfoot">Recorder ka intezar…</div>
+  </section>
+
+  <h2>Kya koi strategy fees ke baad munafa deti hai?</h2>
+  <section class="panel verdict" id="verdict"><p class="big">Data jama ho raha hai…</p></section>
+
+  <h2>Settings (sirf hisaab ke liye)</h2>
+  <section class="panel settings" aria-label="Simulation settings">
+    <label>Fee
+      <select id="feeMode"><option value="pct">Stake ka % (spec)</option><option value="poly">Polymarket asli fee curve</option></select></label>
+    <label id="feePctL">Fee %<input id="feePct" type="number" min="0" max="20" step="0.1" value="2"></label>
+    <label>Stake (USDT)<select id="stake"></select></label>
+    <label>Latency<select id="lat"></select></label>
+    <p class="note" id="setnote"></p>
+  </section>
+
+  <h2>Strategies</h2>
+  <section class="panel tw">
+    <table id="tbl"><thead><tr>
+      <th data-k="label">Strategy</th><th class="r" data-k="fills">Trades</th><th class="r" data-k="win_rate">Win rate</th>
+      <th class="r" data-k="breakeven">Break-even</th><th class="r" data-k="avg_entry">Avg entry</th><th class="r" data-k="pnl">Net P&amp;L</th>
+      <th class="r" data-k="roi">ROI</th><th class="r" data-k="worst">Sab se bara loss</th><th class="r" data-k="max_dd">Max drawdown</th>
+      <th class="r" data-k="lose_streak">Haar ka silsila</th><th data-k="vrank">Faisla</th></tr></thead><tbody id="tbody"></tbody></table>
+  </section>
+
+  <h2>Data ki quality</h2>
+  <section class="panel">
+    <div class="stats" id="qstats"></div>
+    <div class="rounds" id="rounds" aria-label="Aakhri rounds"></div>
+    <div style="padding:0 14px 12px" class="mute" id="qnote"></div>
+  </section>
+
+  <h2>Ye kaise kaam karta hai</h2>
+  <section class="panel" style="padding:4px 14px">
+    <details><summary>Data kahan se aata hai</summary>
+      <p>Binance app ka "BTC Up or Down 5m" Binance khud nahi chalata: Binance ki prediction markets Predict.fun ke zariye aati hain, aur us ka data sirf API key se milta hai. Isi liye ye recorder Polymarket ka bilkul wohi market record karta hai (KuCoin jaisi exchanges yahi market dikhati hain): har 5 min ka round, har second Up/Down ka order book, Binance BTC qeemat, aur round ka official nateeja. Binance app mein qeematen thori mukhtalif ho sakti hain.</p></details>
+    <details><summary>Trade ka hisaab kaise hota hai</summary>
+      <p>Signal aane ke baad latency (default 1.5 s) jitna intezar, phir us waqt ke asli order book ke <b>ask</b> pe khareed. Depth kam ho to sirf utna hi fill (partial), bilkul na ho to "no fill". Jeet pe har share 1 USDT, haar pe 0. Har trade pe fee lagti hai. Har strategy har round mein zyada se zyada ek trade, koi doubling nahi.</p></details>
+    <details><summary>Break-even win rate kya hai</summary>
+      <p>Agar aap 0.97 pe khareedte hain to jeet pe sirf 0.03 milta hai, haar pe 0.97 jata hai. Is liye kam az kam ~97% (fee ke saath aur zyada) jeetna zaroori hai. Table mein win rate is hadd se upar ho (aur 95% range bhi upar ho) tabhi strategy sach mein faidemand hai.</p></details>
+    <details><summary>Baselines kyun</summary>
+      <p>Random aur "hamesha Up/Down" sikka uchhalne jaise hain. Koi strategy agar inn se saaf behtar nahi to us ka "edge" sirf qismat hai.</p></details>
+  </section>
+  <p class="foot">Sirf paper test. Is page mein ya recorder mein order lagane ka koi code nahi hai. 300 trades se pehle koi nateeja pakka nahi.</p>
+</main>
+
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sheet-top"><button class="iconbtn" id="shClose">‹ Wapas</button><b id="shTitle"></b></div>
+  <div class="sheet-body" id="shBody"></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pp_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pp_'+k,JSON.stringify(v))}catch(e){}}};
+const Q=new URLSearchParams(location.search), MOCK=Q.has('mock');
+const OWNER=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'imtanan-m';
+const REPO=location.hostname.endsWith('github.io')?location.pathname.split('/')[1]:'trading-bot';
+const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/pred-live/`;
+let RES=null, LIVE=null, sortK=store.get('sort','pnl'), sortDir=store.get('dir',-1), openId=null, chart=null;
+let SET=store.get('set',null);
+const fmt=(x,d=2)=>x==null||isNaN(x)?'—':Number(x).toFixed(d);
+const pct=(x,d=1)=>x==null||isNaN(x)?'—':(x*100).toFixed(d)+'%';
+const usd=x=>x==null||isNaN(x)?'—':(x>=0?'+':'−')+Math.abs(x).toFixed(2);
+const usdBig=x=>x==null?'—':'$'+Number(x).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
+const tPK=s=>new Date(s*1000).toLocaleString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
+const ago=s=>{const d=Math.max(0,Date.now()/1000-s);return d<90?Math.round(d)+' sec pehle':d<5400?Math.round(d/60)+' min pehle':Math.round(d/3600)+' ghante pehle'};
+
+/* ---------------- metrics (same rules as pred/sim.py) ---------------- */
+function wilson(k,n,z=1.96){if(!n)return[null,null];const p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[c-h,c+h]}
+function feeOf(spent,feeb){return SET.mode==='poly'?feeb*RES.settings.poly_fee_rate:spent*SET.fee/100}
+function verdict(m){if(!m.fills)return'none';if(m.fills<RES.min_trades)return'wait';if(m.ci[0]>m.breakeven)return'yes';if(m.win_rate<m.breakeven)return'no';return'unclear'}
+function metricsFor(s){
+  const def=SET.stake==RES.settings.stake&&SET.lat==RES.settings.latency;
+  if(def){const T=s.t,n=T.spent.length;let w=0,sp=0,sh=0,fee=0,eq=0,peak=0,dd=0,worst=0,st=0,bst=0;const curve=[];
+    for(let i=0;i<n;i++){const won=T.won[i]==='1',f=feeOf(T.spent[i],T.feeb[i]),p=(won?T.shares[i]:0)-T.spent[i]-f;
+      w+=won;sp+=T.spent[i];sh+=T.shares[i];fee+=f;eq+=p;curve.push(eq);peak=Math.max(peak,eq);dd=Math.min(dd,eq-peak);worst=Math.min(worst,p);st=won?0:st+1;bst=Math.max(bst,st)}
+    const m={fills:n,signals:s.m_pct.signals,nofill:s.m_pct.nofill,partial:s.m_pct.partial,exact:true,curve};
+    if(n)Object.assign(m,{wins:w,win_rate:w/n,ci:wilson(w,n),avg_entry:sp/sh,breakeven:(sp+fee)/sh,pnl:eq,roi:eq/(sp+fee),worst,max_dd:dd,lose_streak:bst});
+    m.v=verdict(m);return m}
+  const g=s.grid[`${SET.lat}|${SET.stake}`]||[0,0,0,0,0,0,0];const [sig,n,w,sp,ws,fb,sh]=g;
+  const m={fills:n,signals:sig,nofill:sig-n,exact:false};
+  if(n){const fee=SET.mode==='poly'?fb*RES.settings.poly_fee_rate:sp*SET.fee/100;
+    Object.assign(m,{wins:w,win_rate:w/n,ci:wilson(w,n),avg_entry:sp/sh,breakeven:(sp+fee)/sh,pnl:ws-sp-fee,roi:(ws-sp-fee)/(sp+fee)})}
+  m.v=verdict(m);return m}
+
+/* ---------------- rendering ---------------- */
+const VLAB={yes:['yes','Haan, munafa'],no:['no','Nahi'],wait:['wait','Data kam'],unclear:['wait','Abhi saaf nahi'],none:['wait','Koi trade nahi']};
+const VRANK={yes:3,unclear:2,wait:1,none:0,no:-1};
+function render(){if(!RES)return;
+  const rows=RES.strategies.map(s=>({s,m:metricsFor(s)}));
+  rows.forEach(r=>r.m.vrank=VRANK[r.m.v]);
+  rows.sort((a,b)=>{const x=sortK==='label'?a.s.label:a.m[sortK],y=sortK==='label'?b.s.label:b.m[sortK];
+    if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortDir});
+  document.querySelectorAll('th[data-k]').forEach(th=>th.dataset.k===sortK?th.setAttribute('aria-sort',sortDir>0?'ascending':'descending'):th.removeAttribute('aria-sort'));
+  $('#tbody').innerHTML=rows.map(({s,m})=>{const c=m.win_rate==null?'':m.win_rate>m.breakeven?'up':'down';const [cls,lab]=VLAB[m.v];
+    return `<tr data-id="${s.id}" class="${s.kind==='baseline'?'base':''}" tabindex="0">
+      <td title="${s.label}"><b>${s.id.replace(/_/g,' ')}</b><br><span class="mute" style="font-size:12px">${s.label}</span></td>
+      <td class="r">${m.fills}${m.nofill?`<br><span class="ci">${m.nofill} no fill</span>`:''}</td>
+      <td class="r"><b class="${c}">${pct(m.win_rate)}</b>${m.ci&&m.ci[0]!=null?`<br><span class="ci">95%: ${pct(m.ci[0],0)}–${pct(m.ci[1],0)}</span>`:''}</td>
+      <td class="r">${pct(m.breakeven)}</td><td class="r">${fmt(m.avg_entry,3)}</td>
+      <td class="r ${m.pnl>0?'up':m.pnl<0?'down':''}"><b>${usd(m.pnl)}</b></td><td class="r">${m.roi==null?'—':(m.roi*100).toFixed(1)+'%'}</td>
+      <td class="r">${m.exact?usd(m.worst):'—'}</td><td class="r">${m.exact?usd(m.max_dd):'—'}</td><td class="r">${m.exact?m.lose_streak??'—':'—'}</td>
+      <td><span class="chip ${cls}">${lab}</span></td></tr>`}).join('');
+  const def=SET.stake==RES.settings.stake&&SET.lat==RES.settings.latency;
+  $('#setnote').textContent=(def?'':'Is stake/latency pe sirf jama-shuda hisaab (loss, drawdown, trade list default settings pe hain). ')+
+    `Default: ${RES.settings.stake} USDT, ${RES.settings.latency}s latency, ${RES.settings.fee_pct}% fee. Polymarket ki asli fee = shares × 0.05 × p × (1−p): 0.97 pe bohot kam, 0.50 pe ~2.5%.`;
+  $('#feePctL').style.display=SET.mode==='poly'?'none':'';
+  // verdict strip
+  const real=rows.filter(r=>r.s.kind==='real'),most=Math.max(0,...real.map(r=>r.m.fills));
+  const winners=real.filter(r=>r.m.v==='yes'),fav=rows.find(r=>r.s.id==='LAST10_FAV_97');
+  let big,small;
+  if(most<RES.min_trades){big=`Abhi faisla nahi: sab se zyada trades wali strategy ke ${most} trades hain, ${RES.min_trades} chahiye.`;
+    small=`Recorder 24/7 chal raha hai. Har din ~288 rounds aate hain, is liye 300 trades ke liye 1 se 2 hafte lagenge (aakhri-seconds wali strategies har round trade nahi karti).`}
+  else if(winners.length){big=`${winners.map(r=>r.s.id).join(', ')}: fees ke baad munafa, aur 95% range bhi break-even se upar.`;small='Phir bhi ye paper test hai: asli app ki qeematen aur fill thore mukhtalif ho sakte hain.'}
+  else{big='Koi bhi strategy fees ke baad break-even se upar nahi.';small='Matlab ye market lambe arse mein paisa leta hai, deta nahi. Baselines ke saath mila ke dekhein.'}
+  if(fav&&fav.m.fills)small+=` Aap ka idea (LAST10 FAV 97): ${fav.m.fills} trades, jeet ${pct(fav.m.win_rate)} vs zaroori ${pct(fav.m.breakeven)}.`;
+  $('#verdict').innerHTML=`<p class="big">${big}</p><p class="mute" style="margin:0">${small}</p>`;
+  // quality
+  const q=RES.quality,ex=Object.values(q.excluded||{}).reduce((a,b)=>a+b,0);
+  $('#qstats').innerHTML=`<div><b>${q.rounds_total}</b><span>rounds record hue</span></div><div><b>${q.rounds_valid}</b><span>hisaab mein shamil</span></div>
+    <div><b>${ex}</b><span>nikaale gaye (data kam)</span></div><div><b>${RES.data_from?tPK(RES.data_from).split(',')[0]:'—'}</b><span>se data record ho raha hai</span></div>`;
+  $('#rounds').innerHTML=(RES.recent||[]).slice().reverse().map(r=>`<i class="${!r.ok?'x':r.result==='UP'?'U':'D'}" title="${tPK(r.start)} · ${r.ok?r.result:'nikala: '+r.why}"></i>`).join('')||'<span class="mute">Pehla round record hote hi yahan dikhega.</span>';
+  $('#qnote').textContent=ex?'Nikaale gaye: '+Object.entries(q.excluded).map(([k,v])=>`${v} × ${k}`).join(', ')+'. Hare/laal = Up/Down jeeta, dhariyan = nikala gaya.':'Hare = Up jeeta, laal = Down jeeta. Nateeja Polymarket ke official settlement se.';
+  $('#sync').innerHTML=`Results: <b>${ago(RES.updated)}</b>`;
+  if(openId)renderSheet();
+}
+
+function renderSheet(){const s=RES.strategies.find(x=>x.id===openId);if(!s)return;
+  const saved={...SET};SET={...SET,stake:RES.settings.stake,lat:RES.settings.latency};const m=metricsFor(s);SET=saved;
+  $('#shTitle').textContent=s.id.replace(/_/g,' ');
+  const T=s.t,n=T.spent.length;const rows=[];
+  for(let i=n-1;i>=0&&rows.length<400;i--){const won=T.won[i]==='1',f=feeOf(T.spent[i],T.feeb[i]),p=(won?T.shares[i]:0)-T.spent[i]-f;
+    rows.push(`<tr><td>${tPK(T.start[i])}</td><td class="${T.side[i]==='U'?'up':'down'}">${T.side[i]==='U'?'Up':'Down'}</td><td class="r">${fmt(T.spent[i]/T.shares[i],3)}${T.part[i]==='1'?' <span class="ci">partial</span>':''}</td><td>${won?'Jeet':'Haar'}</td><td class="r ${p>=0?'up':'down'}">${usd(p)}</td></tr>`)}
+  const nf=Object.entries(s.nofill_why||{}).filter(([k])=>k).map(([k,v])=>`${v} × ${k}`).join(', ');
+  $('#shBody').innerHTML=`<p class="mute" style="margin-top:0">${s.label}. Default settings: ${RES.settings.stake} USDT, ${RES.settings.latency}s latency, fee ${SET.mode==='poly'?'Polymarket curve':SET.fee+'%'}.</p>
+   <div class="stats" style="margin-bottom:14px"><div><b>${m.fills}</b><span>trades${m.partial?` (${m.partial} partial)`:''}</span></div>
+   <div><b class="${m.win_rate>m.breakeven?'up':'down'}">${pct(m.win_rate)}</b><span>jeet vs ${pct(m.breakeven)} zaroori</span></div>
+   <div><b class="${m.pnl>=0?'up':'down'}">${usd(m.pnl)}</b><span>net USDT</span></div><div><b>${usd(m.max_dd)}</b><span>max drawdown</span></div></div>
+   <div class="panel" style="padding:8px"><div class="chart"><canvas id="eq" aria-label="Equity curve"></canvas></div></div>
+   ${nf?`<p class="mute">No fill: ${nf}.</p>`:''}
+   <h2>Har trade (naye pehle${n>400?', aakhri 400':''})</h2>
+   ${n?`<div class="panel tw"><table><thead><tr><th>Round (PKT)</th><th>Side</th><th class="r">Entry</th><th>Nateeja</th><th class="r">P&amp;L</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p class="empty">Abhi is strategy ne koi trade nahi kiya.</p>'}`;
+  if(chart)chart.destroy();
+  if(m.curve&&m.curve.length&&window.Chart){const css=getComputedStyle(document.documentElement);
+    chart=new Chart($('#eq'),{type:'line',data:{labels:m.curve.map((_,i)=>i+1),datasets:[{data:m.curve,borderColor:css.getPropertyValue(m.pnl>=0?'--up':'--down').trim(),borderWidth:2,pointRadius:0,tension:0,fill:false}]},
+      options:{animation:false,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>'Trade '+i[0].label,label:c=>'USDT '+usd(c.parsed.y)}}},
+        scales:{x:{ticks:{maxTicksLimit:6,color:css.getPropertyValue('--mute')},grid:{display:false},title:{display:true,text:'trades',color:css.getPropertyValue('--mute')}},
+          y:{ticks:{color:css.getPropertyValue('--mute')},grid:{color:css.getPropertyValue('--grid')}}}}})}
+}
+function openSheet(id){openId=id;renderSheet();$('#sheet').classList.add('open');history.pushState(null,'','#'+id)}
+function closeSheet(){openId=null;$('#sheet').classList.remove('open');if(chart){chart.destroy();chart=null}}
+
+/* ---------------- live card ---------------- */
+let spot=null, spotAt=0, book=null, bookAt=0;
+function tick(){const now=Date.now()/1000,start=Math.floor(now/300)*300,left=start+300-now;
+  const mm=Math.floor(left/60),ss=Math.floor(left%60);$('#lcd').textContent=`${mm}:${String(ss).padStart(2,'0')}`;
+  $('#lcd').classList.toggle('hot',left<=30);$('#ltrack').style.width=((300-left)/300*100)+'%';
+  $('#lq').textContent=`Round ${tPK(start).split(', ')[1]||tPK(start)} – ${new Date((start+300)*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'})} PKT`;
+  const r=LIVE&&LIVE.round&&LIVE.round.start===start?LIVE.round:null;
+  const ptb=r?r.ptb:null, b=(Date.now()-spotAt<6000?spot:null)??(r&&(r.usd??r.spot));
+  $('#lbtc').textContent=b?usdBig(b):'—';$('#lptb').textContent=ptb?usdBig(ptb):'—';
+  if(b&&ptb){const g=b-ptb;$('#lgap').innerHTML=`<span class="${g>=0?'up':'down'}">${g>=0?'▲ +':'▼ −'}$${Math.abs(g).toFixed(2)}</span>`}else $('#lgap').textContent='—';
+  const o=(book&&book.start===start&&Date.now()-bookAt<8000)?book:(r||{});
+  $('#upa').textContent=o.ua!=null?o.ua.toFixed(2):'—';$('#dna').textContent=o.da!=null?o.da.toFixed(2):'—';
+  $('#upb').textContent=o.ub!=null?`ask · bid ${o.ub.toFixed(2)} · ~${Math.round((o.ua||0)*100)}% chance`:'ask (khareed ki qeemat)';
+  $('#dnb').textContent=o.db!=null?`ask · bid ${o.db.toFixed(2)} · ~${Math.round((o.da||0)*100)}% chance`:'ask (khareed ki qeemat)';
+  $('#sUp').classList.toggle('fav',o.ua!=null&&o.ua>(o.da||0));$('#sDn').classList.toggle('fav',o.da!=null&&o.da>(o.ua||0));
+  if(LIVE){const stale=now-LIVE.updated>180;
+    $('#lfoot').innerHTML=(stale?'<b class="down">Recorder ka update '+ago(LIVE.updated)+' aaya, shayad restart ho raha hai.</b> ':'Recorder chal raha hai · ')+
+      `is run mein ${LIVE.rounds_this_run} rounds · ${book&&Date.now()-bookAt<8000?'odds seedha Polymarket se (live)':'odds recorder se (~1 min purane ho sakte hain)'}`}
+}
+async function pollBook(){const now=Date.now()/1000,start=Math.floor(now/300)*300;
+  const nx=LIVE&&[...(LIVE.next||[])].find(x=>x.start===start)||(LIVE&&LIVE.round&&LIVE.round.start===start?LIVE.round:null);
+  if(!nx||!nx.tokens||MOCK)return;
+  try{const r=await fetch('https://clob.polymarket.com/books',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(nx.tokens.map(t=>({token_id:t})))});
+    const js=await r.json();const pb=b=>{const a=(b.asks||[]).map(x=>+x.price).sort((x,y)=>x-y),bd=(b.bids||[]).map(x=>+x.price).sort((x,y)=>y-x);return[bd[0]??null,a[0]??null]};
+    const by=Object.fromEntries(js.map(b=>[b.asset_id,b]));const [ub,ua]=pb(by[nx.tokens[0]]),[db,da]=pb(by[nx.tokens[1]]);
+    book={start,ub,ua,db,da};bookAt=Date.now()}catch(e){/* blocked by the browser or network: recorder copy is used */}}
+// BTC in US dollars (Coinbase), because the round is settled on Chainlink BTC/USD, not Binance's USDT price
+function usdFeed(){try{const ws=new WebSocket('wss://ws-feed.exchange.coinbase.com');spotAt=0;
+  ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD'],channels:['ticker']}));
+  ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.type==='ticker'&&d.best_bid){spot=(+d.best_bid + +d.best_ask)/2;spotAt=Date.now()}};
+  ws.onclose=()=>setTimeout(usdFeed,4000)}catch(e){}}
+
+/* ---------------- data ---------------- */
+async function getJSON(name){const r=await fetch(RAW+name+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadLive(){try{LIVE=MOCK?mockLive():await getJSON('live.json')}catch(e){}}
+async function loadRes(){try{RES=MOCK?mockRes():await getJSON('results.json');setupSettings();render()}
+  catch(e){$('#sync').textContent='Results abhi nahi mile (recorder pehli dafa shuru ho raha ho to ~10 min lagte hain)';
+    $('#verdict').innerHTML='<p class="big">Recorder ka pehla nateeja aane wala hai.</p><p class="mute" style="margin:0">Pehle rounds record hone aur official nateeja aane mein ~10 min lagte hain. Ye page khud refresh hota rehta hai.</p>'}}
+function setupSettings(){
+  if(!SET)SET={mode:'pct',fee:RES.settings.fee_pct,stake:RES.settings.stake,lat:RES.settings.latency};
+  $('#stake').innerHTML=RES.grid_stake.map(v=>`<option value="${v}">${v}</option>`).join('');
+  $('#lat').innerHTML=RES.grid_lat.map(v=>`<option value="${v}">${v} s</option>`).join('');
+  $('#stake').value=SET.stake;$('#lat').value=SET.lat;$('#feeMode').value=SET.mode;$('#feePct').value=SET.fee}
+document.addEventListener('change',e=>{if(!RES)return;const id=e.target.id;
+  if(id==='feeMode')SET.mode=e.target.value;else if(id==='feePct')SET.fee=Math.max(0,+e.target.value||0);
+  else if(id==='stake')SET.stake=+e.target.value;else if(id==='lat')SET.lat=+e.target.value;else return;store.set('set',SET);render()});
+document.addEventListener('input',e=>{if(e.target.id==='feePct'&&RES){SET.fee=Math.max(0,+e.target.value||0);store.set('set',SET);render()}});
+document.addEventListener('click',e=>{const th=e.target.closest('th[data-k]');
+  if(th){const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k==='label'?1:-1);sortK=k;store.set('sort',sortK);store.set('dir',sortDir);render();return}
+  const tr=e.target.closest('tbody#tbody tr');if(tr)openSheet(tr.dataset.id);if(e.target.id==='shClose')history.back()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#tbody tr'))openSheet(e.target.dataset.id);if(e.key==='Escape'&&openId)history.back()});
+window.addEventListener('popstate',()=>{if(openId)closeSheet()});
+
+/* ---------------- mock (for ?mock=1 testing only) ---------------- */
+function mockLive(){const s=Math.floor(Date.now()/300000)*300;return{updated:Date.now()/1000-20,rounds_this_run:41,round:{start:s,ptb:44750.12,spot:44771.3,ua:.71,ub:.7,da:.31,db:.29},next:[]}}
+function mockRes(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const mk=(id,label,kind,n,p,wr)=>{const t={start:[],side:'',won:'',spent:[],shares:[],feeb:[],part:'',sig:[]};
+    for(let i=0;i<n;i++){const e=Math.min(.99,p+rnd()*.02);t.start.push(1797000000+i*300);t.side+=rnd()<.5?'U':'D';t.won+=rnd()<wr?'1':'0';t.spent.push(1);t.shares.push(1/e);t.feeb.push((1/e)*e*(1-e));t.part+='0';t.sig.push(5)}
+    const g={};for(const l of[.5,1.5,3])for(const st of[1,10,100]){let w=0,ws=0,sh=0,fb=0;for(let i=0;i<n;i++){if(t.won[i]==='1'){w++;ws+=t.shares[i]*st}sh+=t.shares[i]*st;fb+=t.feeb[i]*st}g[`${l}|${st}`]=[n,n,w,n*st,ws,fb,sh]}
+    return{id,label,kind,m_pct:{signals:n+3,nofill:3,partial:0},nofill_why:{'order book khali':3},t,grid:g}};
+  return{updated:Date.now()/1000-100,settings:{stake:1,latency:1.5,fee_pct:2,poly_fee_rate:.05},grid_lat:[.5,1.5,3],grid_stake:[1,10,100],min_trades:300,
+    data_from:1796900000,quality:{rounds_total:420,rounds_valid:409,excluded:{'missing snapshots':11}},
+    recent:Array.from({length:60},(_,i)=>({start:1797100000-i*300,ok:i%17!==3,why:'missing snapshots',result:rnd()<.5?'UP':'DOWN'})),
+    strategies:[mk('LAST10_FAV_97','Aakhri 10s, ask >= 0.97 (aap ka idea)','real',330,.97,.975),mk('LAST10_FAV_90','Aakhri 10s, ask >= 0.90','real',380,.91,.92),
+      mk('LAST30_FAV_95','Aakhri 30s, ask >= 0.95','real',350,.955,.955),mk('GAP_FILTER_50','Aakhri 15s, $50+ door','real',120,.9,.93),
+      mk('RANDOM_BASELINE','Control: random','baseline',409,.5,.5),mk('ALWAYS_UP','Baseline Up','baseline',409,.5,.51),mk('ALWAYS_DOWN','Baseline Down','baseline',409,.5,.49)]}}
+
+/* ---------------- start ---------------- */
+usdFeed();
+loadLive().then(()=>{loadRes();pollBook()});
+setInterval(tick,250);setInterval(pollBook,2000);setInterval(loadLive,20000);setInterval(loadRes,90000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadLive();loadRes()}});
+if(location.hash.length>1)window.addEventListener('load',()=>setTimeout(()=>{if(RES)openSheet(location.hash.slice(1))},800));
+</script>
+</body>
+</html>

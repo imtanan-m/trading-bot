@@ -29,3 +29,13 @@ GitHub pe repo → **Actions** → "Trading bots (paper)" → **Run workflow**.
 ## Real paisa?
 Abhi nahi. Pehle 2-3 mahine paper results dekhein. Note: GitHub ke servers US mein hain, jahan Binance ke trading
 servers block hain. Demo/real trading ke liye alag (non-US) server chahiye hoga.
+
+## Prediction Paper-Test (BTC Up/Down 5 min) — paper only
+
+- `pred/recorder.py` (workflow `predictions.yml`, 24/7, self-chaining runs) records every Polymarket
+  `btc-updown-5m-<start>` round: order book (Up/Down, top 5 asks) every second, Binance BTCUSDT + Coinbase BTC-USD,
+  price to beat (Chainlink 60s TWAP open) and the official result. Raw rounds: branch `pred-data`.
+- `pred/strategies.py` plugins (`should_enter(snap, round) -> side|None`), `pred/sim.py` fills at the real ask
+  `latency` seconds after the signal, walks the depth, applies the fee. Settings: `pred/config.json`.
+- Dashboard: `docs/predictions.html` (reads branch `pred-live`). Tests: `python tests/test_pred.py`.
+- No order code, no keys: public read-only endpoints only.

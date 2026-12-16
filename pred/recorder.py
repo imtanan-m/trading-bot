@@ -74,6 +74,33 @@ class Binance:
         return round((self.bid + self.ask) / 2, 2) if self.bid else None
 
 
+class Coinbase:
+    """Latest BTC-USD price (US dollars, closer to the Chainlink BTC/USD reference than Binance's USDT price)."""
+    URL = "wss://ws-feed.exchange.coinbase.com"
+
+    def __init__(self):
+        self.px, self.ts = None, 0.0
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def _run(self):
+        while True:
+            try:
+                ws = websocket.WebSocketApp(self.URL, on_message=self._msg, on_open=lambda w: w.send(json.dumps(
+                    {"type": "subscribe", "product_ids": ["BTC-USD"], "channels": ["ticker"]})))
+                ws.run_forever(ping_interval=20, ping_timeout=10)
+            except Exception as e:
+                log("coinbase ws error", e)
+            time.sleep(2)
+
+    def _msg(self, _ws, m):
+        d = json.loads(m)
+        if d.get("type") == "ticker" and d.get("best_bid") and d.get("best_ask"):
+            self.px, self.ts = round((float(d["best_bid"]) + float(d["best_ask"])) / 2, 2), time.time()
+
+    def price(self):
+        return self.px if time.time() - self.ts < 5 else None
+
+
 def get_market(start, closed=False):
     params = {"slug": f"btc-updown-5m-{start}"}
     if closed:
@@ -103,6 +130,7 @@ def parse_book(b):
 class Recorder:
     def __init__(self):
         self.bn = Binance()
+        self.cb = Coinbase()
         self.sess = requests.Session()
         self.markets = {}      # start -> market info
         self.rounds = {}       # start -> round dict being recorded / waiting for resolution
@@ -138,7 +166,7 @@ class Recorder:
                 "ptb": None, "ptb_source": "polymarket crypto-price openPrice (Chainlink BTC/USD 60s TWAP)",
                 "close_ref": None, "result": None, "result_source": None, "resolved_at": None,
                 "cols": sim.COLS, "snaps": [], "recorded_by": RUN_ID,
-                "notes": "btc_chainlink live per-second is not public (needs Polymarket API login) -> cl=null; spot = Binance mid"}
+                "notes": "btc_chainlink live per-second is not public (needs Polymarket API login) -> cl=null; spot = Binance BTCUSDT mid; usd = Coinbase BTC-USD mid"}
 
     # ---- 1-second snapshots
     def snap_loop(self):
@@ -169,14 +197,14 @@ class Recorder:
         db, da, dasks, bts2 = parse_book(books[mk["tokens"][1]])
         t = round((t_send + t_recv) / 2, 3)
         tr = round(start + 300 - t, 2)
-        row = [t, tr, self.bn.mid(), None, ub, ua, uasks, db, da, dasks, round(max(bts1, bts2), 3)]
+        row = [t, tr, self.bn.mid(), None, ub, ua, uasks, db, da, dasks, round(max(bts1, bts2), 3), self.cb.price()]
         with self.lock:
             rnd = self.rounds.get(start)
             if rnd is None:
                 rnd = self.rounds[start] = self.new_round(start, mk)
             rnd["snaps"].append(row)
             self.live = {"id": mk["id"], "start": start, "end": start + 300, "ptb": rnd["ptb"], "tr": tr, "t": t,
-                         "spot": row[2], "ub": ub, "ua": ua, "db": db, "da": da, "tokens": mk["tokens"]}
+                         "spot": row[2], "usd": row[11], "ub": ub, "ua": ua, "db": db, "da": da, "tokens": mk["tokens"]}
 
     # ---- slow jobs: discovery, price to beat, resolution, saving, publishing
     def slow_loop(self):
@@ -380,7 +408,7 @@ def round_path(start):
 def source_info():
     return {"market": "Polymarket 'Bitcoin Up or Down' 5 minute (btc-updown-5m-<start>)",
             "book": "clob.polymarket.com /books (public, every 1 s)", "result": "gamma-api official outcomePrices",
-            "ptb": "Chainlink BTC/USD 60s TWAP open price (as shown by Polymarket)", "spot": "Binance BTCUSDT best bid/ask mid",
+            "ptb": "Chainlink BTC/USD 60s TWAP open price (as shown by Polymarket)", "spot": "Binance BTCUSDT best bid/ask mid", "usd": "Coinbase BTC-USD mid (used for the gap filter)",
             "chainlink_live": "not public (needs login), not recorded"}
 
 
