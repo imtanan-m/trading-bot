@@ -1,0 +1,24 @@
+== {'slug': 'btc-updown-5m-1797392400'} n= 0
+== {'slug': 'btc-updown-5m-1797392400', 'closed': 'true'} n= 1
+{'closed': True, 'active': True, 'outcomePrices': '["0", "1"]', 'umaResolutionStatus': None, 'acceptingOrders': False, 'endDate': '2026-12-16T03:45:00Z', 'closedTime': '2026-12-16 03:45:32.60406+00', 'automaticallyResolved': True, 'eventStartTime': '2026-12-16T03:40:00Z'}
+crypto-price {"openPrice":44704.67160009659,"closePrice":44733.31950125458,"timestamp":1797393177194,"completed":true,"incomplete":false,"cached":true}
+== {'slug': 'btc-updown-5m-1797391200'} n= 0
+== {'slug': 'btc-updown-5m-1797391200', 'closed': 'true'} n= 1
+{'closed': True, 'active': True, 'outcomePrices': '["0", "1"]', 'umaResolutionStatus': None, 'acceptingOrders': False, 'endDate': '2026-12-16T03:25:00Z', 'closedTime': '2026-12-16 03:25:27.996303+00', 'automaticallyResolved': True, 'eventStartTime': '2026-12-16T03:20:00Z'}
+crypto-price {"openPrice":44734.75597408092,"closePrice":44668.38803584385,"timestamp":1797393225280,"completed":true,"incomplete":false,"cached":true}
+== {'slug': 'btc-updown-5m-1797389400'} n= 0
+== {'slug': 'btc-updown-5m-1797389400', 'closed': 'true'} n= 1
+{'closed': True, 'active': True, 'outcomePrices': '["1", "0"]', 'umaResolutionStatus': None, 'acceptingOrders': False, 'endDate': '2026-12-16T02:55:00Z', 'closedTime': '2026-12-16 02:55:27.10565+00', 'automaticallyResolved': True, 'eventStartTime': '2026-12-16T02:50:00Z'}
+crypto-price {"openPrice":44858.96320797114,"closePrice":44865.967472829725,"timestamp":1797393226174,"completed":true,"incomplete":false,"cached":true}
+== POST /books 200 0.181 s [{"market":"0x0145813f3c3b6f5f6af241956f275ed82e000000000000000000000000000000","asset_id":"575117326151538581737270406071467102847945319723102493450808061559088087040","timestamp":"1797393226371","hash":"319e59da8510e06f446eb5453c9e2356de1274d8","bids":[{"price":"0.01","size":"8521.24"},{"price":"0
+5 calls 0.943
+market keys ['acceptingOrders', 'acceptingOrdersTimestamp', 'active', 'approved', 'archived', 'automaticallyActive', 'bestAsk', 'bestBid', 'clearBookOnStart', 'clobTokenIds', 'closed', 'comboStatus', 'competitive', 'conditionId', 'createdAt', 'cryptoMarketConfig', 'cryptoMarketConfigId', 'cyom', 'deploying', 'deployingTimestamp', 'description', 'enableOrderBook', 'endDate', 'endDateIso', 'eventStartTime', 'events', 'fallbackResolutionType', 'feeSchedule', 'feeType', 'feesEnabled', 'funded', 'groupItemThreshold', 'hasReviewedDates', 'holdingRewardsEnabled', 'icon', 'id', 'image', 'lastTradePrice', 'liquidity', 'liquidityClob', 'liquidityNum', 'makerBaseFee', 'makerRebatesFeeShareBps', 'manualActivation', 'negRisk', 'negRiskOther', 'onchainEventId', 'oneDayPriceChange', 'orderMinSize', 'orderPriceMinTickSize', 'outcomePrices', 'outcomes', 'pendingDeployment', 'positionIds', 'question', 'ready', 'requestId', 'resolutionMechanism', 'resolutionSource', 'resolutionStatus', 'resolvedBy', 'restricted', 'rewardsMaxSpread', 'rewardsMinSize', 'rfqEnabled', 'slug', 'spread', 'startDate', 'startDateIso', 'submitted_by', 'takerBaseFee', 'tradingEligible', 'umaResolutionStatuses', 'updatedAt', 'version', 'volume', 'volume1mo', 'volume1moClob', 'volume1wk', 'volume1wkClob', 'volume1yr', 'volume1yrClob', 'volume24hr', 'volume24hrClob', 'volumeClob', 'volumeNum']
+{'eventStartTime': '2026-12-16T03:50:00Z', 'startDate': '2026-12-15T03:50:26Z', 'endDate': '2026-12-16T03:55:00Z', 'feeSchedule': {'exponent': 1, 'rate': 0.05, 'takerOnly': True, 'rebateRate': 0.2}, 'fee': None, 'makerBaseFee': 1000, 'takerBaseFee': 1000, 'feesEnabled': True}
+== rtds 1 msgs
+{"body":{"message":"Price topics moved to PolyBolt (wss://ws-live-v2.polymarket.com/ws), please visit https://docs.polymarket.com/migrate/rtds-to-polybolt to learn more"},"statusCode":400}
+
+== bin 2320 msgs
+{"u":105448504163,"s":"BTCUSDT","b":"44866.53000000","B":"6.01196000","a":"44866.54000000","A":"0.44245000"}
+{"u":105448504173,"s":"BTCUSDT","b":"44866.53000000","B":"6.01196000","a":"44866.54000000","A":"0.57845000"}
+{"u":105448504183,"s":"BTCUSDT","b":"44866.53000000","B":"6.01196000","a":"44866.54000000","A":"0.57833000"}
+{"u":105448504205,"s":"BTCUSDT","b":"44866.53000000","B":"6.01196000","a":"44866.54000000","A":"1.14393000"}
