@@ -252,13 +252,13 @@ class Recorder:
         st = rnd["start"]
         nt = self.next_try.setdefault(st, {})
         due = lambda k, every: now >= nt.get(k, 0) and not nt.__setitem__(k, now + every)  # noqa: E731
-        if rnd["ptb"] is None and now > st + 3 and due("ptb", 6):
+        if rnd["ptb"] is None and now > st + 3 and due("ptb", 12):
             d = crypto_price(st)
             if d.get("openPrice") is not None:
                 rnd["ptb"] = round(float(d["openPrice"]), 4)
         if now < rnd["end"] + 20:
             return False
-        if rnd["close_ref"] is None and due("close", 10):
+        if rnd["close_ref"] is None and due("close", 45):
             d = crypto_price(st)
             if d.get("closePrice") is not None:
                 rnd["close_ref"] = round(float(d["closePrice"]), 4)
