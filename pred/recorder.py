@@ -156,6 +156,29 @@ def crypto_price(key, start):
     return r.json()
 
 
+DATA = "https://data-api.polymarket.com/v2"
+
+
+def fetch_trades(cid, start, end, max_pages=20):
+    """All public trades of a round: [[ts, outcome_index, +1 buy/-1 sell (taker side), price, size], ...]."""
+    rows, cur = [], None
+    for _ in range(max_pages):
+        params = {"condition": cid, "limit": 1000}
+        if cur:
+            params["cursor"] = cur
+        r = requests.get(f"{DATA}/trades", params=params, timeout=15)
+        r.raise_for_status()
+        js = r.json()
+        rows += js.get("data") or []
+        pg = js.get("pagination") or {}
+        cur = pg.get("next_cursor")
+        if not pg.get("has_more") or not cur:
+            break
+    out = [[int(x["timestamp"]), int(x["outcome_index"]), 1 if x["side"] == "BUY" else -1, float(x["price"]),
+            round(float(x["size"]), 2)] for x in rows if start - 600 <= int(x["timestamp"]) <= end + 5]
+    return sorted(out)
+
+
 def parse_book(b):
     asks = sorted(((float(x["price"]), float(x["size"])) for x in b.get("asks") or []), key=lambda x: x[0])
     bids = sorted(((float(x["price"]), float(x["size"])) for x in b.get("bids") or []), key=lambda x: -x[0])
@@ -195,13 +218,14 @@ class Recorder:
             self.markets[(key, start)] = {"id": m["slug"], "market_id": m.get("id"), "tokens": [toks[up], toks[1 - up]],
                                           "question": m.get("question"), "end_date": m.get("endDate"),
                                           "fee_schedule": m.get("feeSchedule"), "resolution": m.get("resolutionSource"),
-                                          "min_size": m.get("orderMinSize"), "tick": m.get("orderPriceMinTickSize")}
+                                          "min_size": m.get("orderMinSize"), "tick": m.get("orderPriceMinTickSize"),
+                                          "condition_id": m.get("conditionId")}
         return self.markets[(key, start)]
 
     def new_round(self, key, start, mk):
         M = MARKETS[key]
         return {"id": mk["id"], "market": key, "coin": M["coin"], "start": start, "end": start + M["sec"],
-                "market_id": mk["market_id"], "tokens": mk["tokens"],
+                "market_id": mk["market_id"], "condition_id": mk.get("condition_id"), "tokens": mk["tokens"],
                 "question": mk["question"], "fee_schedule": mk["fee_schedule"], "resolution_source": mk["resolution"],
                 "order_min_size": mk["min_size"], "tick": mk["tick"],
                 "ptb": None, "ptb_source": "gamma event priceToBeat (Chainlink 60s TWAP)",
@@ -332,10 +356,13 @@ class Recorder:
                     rnd["result"] = outs[px.index(1.0)].upper()
                     rnd["result_source"] = "gamma-api market outcomePrices (official settlement)"
                     rnd["resolved_at"] = m.get("closedTime")
+        if rnd["result"] is not None and "trades" not in rnd and rnd.get("condition_id") and due("trades", 60):
+            rnd["trades"] = fetch_trades(rnd["condition_id"], st, rnd["end"])
+            rnd["trades_source"] = "data-api.polymarket.com/v2/trades (public)"
         live_tail = [r for r in rnd["snaps"] if r[5] is not None or r[8] is not None]
         rnd["trading_cutoff"] = {"rule": "no early cutoff in market rules; trading until end time",
                                  "last_book_tr": live_tail[-1][1] if live_tail else None}
-        if rnd["result"] is not None and (rnd["close_ref"] is not None or now > rnd["end"] + 900):
+        if rnd["result"] is not None and ((rnd["close_ref"] is not None and "trades" in rnd) or now > rnd["end"] + 900):
             self.finish(rnd)
             return True
         if now > rnd["end"] + 3600:   # never resolved: keep the raw data, flagged
@@ -424,7 +451,8 @@ class Recorder:
                 rnd = json.load(gzip.open(os.path.join(PDATA, p)))
                 key = rnd.get("market", "btc5")
                 old = self.summaries[key].get(rnd["id"])
-                if old is None or (not old["ok"] and len(rnd.get("snaps") or []) >= old["n"]):
+                if old is None or (not old["ok"] and len(rnd.get("snaps") or []) >= old["n"]) or \
+                        ("trades" in rnd and not old.get("has_trades")):
                     self.summaries[key][rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, settings_for(key))
                     self.dirty_keys.add(key)
             except Exception as e:

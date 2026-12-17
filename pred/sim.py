@@ -149,6 +149,16 @@ def round_trades(rnd, strategies, st):
     snaps = snaps_of(rnd)
     out = {}
     for s in strategies:
+        if hasattr(s, "simulate"):      # maker (limit order) strategies have their own fill model
+            combos = {}
+            for lat in sorted(set(GRID_LAT + [st["latency"]])):
+                for stake in sorted(set(GRID_STAKE + [st["stake"]])):
+                    t = s.simulate(rnd, snaps, stake, lat)
+                    if t is not None:
+                        combos[f"{lat:g}|{stake:g}"] = t
+            if combos:
+                out[s.id] = combos
+            continue
         sig = find_signal(s, rnd, snaps)
         if sig is None:
             continue
@@ -162,7 +172,8 @@ def summarize_round(rnd, strategies, st):
     """Small summary of one round (no raw snapshots) incl. all simulated trades when valid."""
     ok, why = check_round(rnd)
     out = {"id": rnd["id"], "start": rnd["start"], "result": rnd.get("result"), "ptb": rnd.get("ptb"),
-           "close": rnd.get("close_ref"), "n": len(rnd.get("snaps") or []), "ok": ok, "why": why}
+           "close": rnd.get("close_ref"), "n": len(rnd.get("snaps") or []), "ok": ok, "why": why,
+           "has_trades": "trades" in rnd}
     if ok:
         out["trades"] = round_trades(rnd, strategies, st)
     return out

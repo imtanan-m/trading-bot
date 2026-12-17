@@ -78,6 +78,7 @@ tbody tr{cursor:pointer}
 tbody tr:hover{background:color-mix(in srgb,var(--mark) 14%,transparent)}
 td:first-child,th:first-child{position:sticky;left:0;background:var(--sheet);z-index:1}
 @media (max-width:640px){td:first-child{white-space:normal;min-width:128px;max-width:150px;box-shadow:1px 0 0 var(--grid2)}td:first-child span.mute{display:none}}
+tr.mk td:first-child::after{content:"maker";font-size:10.5px;border:1px solid var(--grid2);border-radius:4px;padding:0 4px;color:var(--mute);margin-left:6px}
 tr.base td:first-child::after{content:"baseline";font-size:10.5px;border:1px solid var(--grid2);border-radius:4px;padding:0 4px;color:var(--mute);margin-left:6px}
 .wr{display:inline-flex;gap:6px;align-items:baseline}
 .chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;font-weight:650}
@@ -181,6 +182,8 @@ details p,details li{color:var(--mute);max-width:70ch}
       <p>Signal aane ke baad latency (default 1.5 s) jitna intezar, phir us waqt ke asli order book ke <b>ask</b> pe khareed. Depth kam ho to sirf utna hi fill (partial), bilkul na ho to "no fill". Jeet pe har share 1 USDT, haar pe 0. Har trade pe fee lagti hai. Har strategy har round mein zyada se zyada ek trade, koi doubling nahi.</p></details>
     <details><summary>Break-even win rate kya hai</summary>
       <p>Agar aap 0.97 pe khareedte hain to jeet pe sirf 0.03 milta hai, haar pe 0.97 jata hai. Is liye kam az kam ~97% (fee ke saath aur zyada) jeetna zaroori hai. Table mein win rate is hadd se upar ho (aur 95% range bhi upar ho) tabhi strategy sach mein faidemand hai.</p></details>
+    <details><summary>"Maker" strategies kya hain</summary>
+      <p>Baqi strategies bechne walon se foran khareedti hain (aur fee deti hain). Maker strategy khud ek khareed ka order (bid) laga kar intezar karti hai: fee nahi lagti, lekin order tabhi bharta hai jab koi aur us qeemat pe bechta hai, aur aksar ye tab hota hai jab market aap ke khilaf ja rahi ho. Bharne ka hisaab round ki asli public trades se hota hai. "Sakht" model sirf un trades ko ginta hai jo hamari qeemat se aage nikal gayin (order pakka bhara), "narm" model qeemat ke barabar trades bhi ginta hai (best case). Asal nateeja in dono ke beech hoga. "Dono" side wali strategy Up aur Down dono pe bid lagati hai: dono bhar jayen to munafa pakka, sirf ek bhare to wo aam up/down bet ban jati hai.</p></details>
     <details><summary>Baselines kyun</summary>
       <p>Random aur "hamesha Up/Down" sikka uchhalne jaise hain. Koi strategy agar inn se saaf behtar nahi to us ka "edge" sirf qismat hai.</p></details>
   </section>
@@ -241,7 +244,7 @@ function render(){if(!RES)return;
     if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortDir});
   document.querySelectorAll('th[data-k]').forEach(th=>th.dataset.k===sortK?th.setAttribute('aria-sort',sortDir>0?'ascending':'descending'):th.removeAttribute('aria-sort'));
   $('#tbody').innerHTML=rows.map(({s,m})=>{const c=m.win_rate==null?'':m.win_rate>m.breakeven?'up':'down';const [cls,lab]=VLAB[m.v];
-    return `<tr data-id="${s.id}" class="${s.kind==='baseline'?'base':''}" tabindex="0">
+    return `<tr data-id="${s.id}" class="${s.kind==='baseline'?'base':s.kind==='maker'?'mk':''}" tabindex="0">
       <td title="${s.label}"><b>${s.id.replace(/_/g,' ')}</b><br><span class="mute" style="font-size:12px">${s.label}</span></td>
       <td class="r">${m.fills}${m.nofill?`<br><span class="ci">${m.nofill} no fill</span>`:''}</td>
       <td class="r"><b class="${c}">${pct(m.win_rate)}</b>${m.ci&&m.ci[0]!=null?`<br><span class="ci">95%: ${pct(m.ci[0],0)}–${pct(m.ci[1],0)}</span>`:''}</td>
@@ -278,7 +281,7 @@ function renderSheet(){const s=RES.strategies.find(x=>x.id===openId);if(!s)retur
   $('#shTitle').textContent=s.id.replace(/_/g,' ');
   const T=s.t,n=T.spent.length;const rows=[];
   for(let i=n-1;i>=0&&rows.length<400;i--){const won=T.won[i]==='1',f=feeOf(T.spent[i],T.feeb[i]),p=(won?T.shares[i]:0)-T.spent[i]-f;
-    rows.push(`<tr><td>${tPK(T.start[i])}</td><td class="${T.side[i]==='U'?'up':'down'}">${T.side[i]==='U'?'Up':'Down'}</td><td class="r">${fmt(T.spent[i]/T.shares[i],3)}${T.part[i]==='1'?' <span class="ci">partial</span>':''}</td><td>${won?'Jeet':'Haar'}</td><td class="r ${p>=0?'up':'down'}">${usd(p)}</td></tr>`)}
+    rows.push(`<tr><td>${tPK(T.start[i])}</td><td class="${T.side[i]==='U'?'up':T.side[i]==='D'?'down':''}">${T.side[i]==='U'?'Up':T.side[i]==='D'?'Down':'Dono'}</td><td class="r">${fmt(T.spent[i]/T.shares[i],3)}${T.part[i]==='1'?' <span class="ci">partial</span>':''}</td><td>${won?'Jeet':'Haar'}</td><td class="r ${p>=0?'up':'down'}">${usd(p)}</td></tr>`)}
   const nf=Object.entries(s.nofill_why||{}).filter(([k])=>k).map(([k,v])=>`${v} × ${k}`).join(', ');
   $('#shBody').innerHTML=`<p class="mute" style="margin-top:0">${s.label}. Default settings: ${RES.settings.stake} USDT, ${RES.settings.latency}s latency, fee ${SET.mode==='poly'?'Polymarket curve':SET.fee+'%'}.</p>
    <div class="stats" style="margin-bottom:14px"><div><b>${m.fills}</b><span>trades${m.partial?` (${m.partial} partial)`:''}</span></div>

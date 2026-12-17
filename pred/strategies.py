@@ -155,3 +155,7 @@ STRATEGIES = [
     AlwaysSide("UP"),
     AlwaysSide("DOWN"),
 ]
+
+from pred.maker import MAKER_STRATEGIES  # noqa: E402
+
+STRATEGIES += MAKER_STRATEGIES

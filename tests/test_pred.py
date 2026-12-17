@@ -89,6 +89,31 @@ check(sim.simulate_round(S["ALWAYS_UP"], r15, s15, 1, 1.5)["sig_tr"] > 895, "ALW
 check(400 <= sim.simulate_round(S["RANDOM_BASELINE"], r15, s15, 1, 1.5)["sig_tr"] <= 450, "RANDOM_BASELINE enters mid-round (15m)")
 check(sim.simulate_round(S["GAP_FILTER_20"], r15, s15, 1, 1.5)["side"] == "UP", "gap filter scales $20 BTC to ~0.044% for ETH ($3 move counts)")
 
+# maker (limit order) strategies, filled only by real trades that come later
+from pred import maker  # noqa: E402
+M = {m.id: m for m in maker.MAKER_STRATEGIES}
+rm = make_round(up_path=lambda tr: 0.92 if tr <= 50 else 0.6)   # Up best bid 0.91 in the last 50 s
+rm["trades"] = []
+smk = sim.snaps_of(rm)
+check(M["MAKER_FAV_85_95_STRICT"].simulate(dict(rm, trades=[]), smk, 100, 1.5) is None, "maker needs trade data")
+t_at = rm["start"] + 280
+rm["trades"] = [[t_at, 0, -1, 0.91, 50]]          # someone sells Up exactly at our bid
+mf = M["MAKER_FAV_85_95_STRICT"].simulate(rm, smk, 100, 1.5)
+check(mf["fill"] == "none", "strict model: a trade AT our price does not fill us (queue unknown)")
+check(M["MAKER_FAV_85_95_LOOSE"].simulate(rm, smk, 100, 1.5)["fill"] == "full", "loose model: a trade at our price fills us")
+rm["trades"] = [[t_at, 1, 1, 0.10, 50]]           # someone buys Down at 0.10 > 1-0.91 -> matches our Up bid
+mf = M["MAKER_FAV_85_95_STRICT"].simulate(rm, smk, 100, 1.5)
+check(mf["fill"] == "full" and abs(mf["spent"] - 100) < 1e-9 and mf["feeb"] == 0, "Down buyer above 1-b fills our Up bid; no fee")
+rm["trades"] = [[rm["start"] + 200, 0, -1, 0.5, 50]]   # trade BEFORE we placed the bid
+check(M["MAKER_FAV_85_95_LOOSE"].simulate(rm, smk, 100, 1.5)["fill"] == "none", "trades before the bid cannot fill it")
+rb = make_round()   # bids 0.49 (Up) / 0.50 (Down) at the open
+rb["trades"] = [[rb["start"] + 60, 0, -1, 0.40, 10], [rb["start"] + 90, 1, -1, 0.40, 10]]
+both = M["MAKER_BOTH_OPEN_STRICT"].simulate(rb, sim.snaps_of(rb), 100, 1.5)
+check(both["side"] == "BOTH" and both["won"] and abs(both["shares"] - 100 / 0.99) < 1e-6, "both legs filled = locked profit (1 - 0.49 - 0.50)")
+rb["trades"] = rb["trades"][:1]
+one = M["MAKER_BOTH_OPEN_STRICT"].simulate(rb, sim.snaps_of(rb), 100, 1.5)
+check(one["side"] == "UP" and one["fill"] == "partial", "one leg filled = a plain bet on that side")
+
 # data quality
 check(not sim.check_round(make_round(skip=range(100, 140)))[0], "round with a 40 s hole is excluded")
 check(not sim.check_round(dict(r, result=None))[0], "round without official result is excluded")

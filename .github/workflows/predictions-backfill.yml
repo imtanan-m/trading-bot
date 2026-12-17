@@ -1,0 +1,22 @@
+name: Prediction data backfill (public trades)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests websocket-client
+      - run: |
+          git config user.name prediction-recorder
+          git config user.email trading-bot@users.noreply.github.com
+          git fetch -q origin pred-data:refs/remotes/origin/pred-data
+          git worktree add -q -B pred-data pdata origin/pred-data
+          cd pdata && git config user.name prediction-recorder && git config user.email trading-bot@users.noreply.github.com
+      - run: python -u pred/backfill_trades.py
