@@ -33,6 +33,22 @@ class LastSecondsFav:
         return _fav(snap, self.thr)
 
 
+class LastSecondsBand:
+    """Favourite whose ask sits inside [lo, hi) in the last `seconds`: avoids paying 0.99 for 1 cent of profit."""
+    kind = "real"
+
+    def __init__(self, sid, seconds, lo, hi, label):
+        self.id, self.seconds, self.lo, self.hi, self.label = sid, seconds, lo, hi, label
+
+    def should_enter(self, snap, rnd):
+        if snap["tr"] > self.seconds:
+            return None
+        for side, a in (("UP", snap.get("ua")), ("DOWN", snap.get("da"))):
+            if a is not None and self.lo <= a < self.hi:
+                return side
+        return None
+
+
 class FavWithGap:
     """Favourite at >= thr in the last `seconds`, AND BTC has moved >= `gap` dollars since the round opened,
     in that same direction. The move is measured on Coinbase BTC-USD against Coinbase's own price in the
@@ -105,6 +121,10 @@ STRATEGIES = [
     LastSecondsFav("LAST10_FAV_97", 10, 0.97, "Aakhri 10s, jis side ka ask >= 0.97 (aap ka idea)"),
     LastSecondsFav("LAST10_FAV_90", 10, 0.90, "Aakhri 10s, ask >= 0.90"),
     LastSecondsFav("LAST30_FAV_95", 30, 0.95, "Aakhri 30s, ask >= 0.95"),
+    LastSecondsBand("LAST60_FAV_90_95", 60, 0.90, 0.95, "Aakhri 60s, favourite 0.90-0.95 pe (naya, 17 Dec)"),
+    LastSecondsBand("LAST60_FAV_85_95", 60, 0.85, 0.95, "Aakhri 60s, favourite 0.85-0.95 pe (naya, 17 Dec)"),
+    LastSecondsBand("LAST60_FAV_95_98", 60, 0.95, 0.98, "Aakhri 60s, favourite 0.95-0.98 pe (naya, 17 Dec)"),
+    LastSecondsBand("LAST30_FAV_80_90", 30, 0.80, 0.90, "Aakhri 30s, favourite 0.80-0.90 pe (naya, 17 Dec)"),
     FavWithGap("LAST30_FAV_95_GAP50", 30, 0.95, 50, "Aakhri 30s, ask >= 0.95 aur BTC round ke open se $50+ door"),
     FavWithGap("LAST60_FAV_95_GAP100", 60, 0.95, 100, "Aakhri 60s, ask >= 0.95 aur BTC round ke open se $100+ door"),
     GapFilter("GAP_FILTER_20", 20),
