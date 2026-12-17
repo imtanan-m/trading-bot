@@ -106,6 +106,9 @@ details p,details li{color:var(--mute);max-width:70ch}
 .sheet-body{padding:14px 14px 40px}
 .chart{position:relative;height:240px}
 .empty{color:var(--mute);padding:14px 4px;font-size:14px}
+.mkts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.mkts button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:7px 4px;cursor:pointer;font-weight:600;font-size:13.5px;white-space:nowrap;color:var(--mute)}
+.mkts button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .foot{color:var(--mute);font-size:12.5px;margin:28px 0 8px;max-width:70ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -119,13 +122,17 @@ details p,details li{color:var(--mute);max-width:70ch}
 </div></header>
 
 <main>
+  <nav class="mkts" id="mkts" aria-label="Market chunein">
+    <button data-m="btc5">BTC 5 min</button><button data-m="btc15">BTC 15 min</button>
+    <button data-m="eth5">ETH 5 min</button><button data-m="eth15">ETH 15 min</button>
+  </nav>
   <section class="panel live" aria-label="Live round">
     <div class="clock graph">
       <div class="q" id="lq">BTC Up or Down · 5 min</div>
       <div class="cd" id="lcd" aria-live="off">--:--</div>
       <div class="track"><i id="ltrack"></i></div>
       <div class="vs">
-        <div><span class="mute">BTC abhi (USD)</span><b id="lbtc">—</b></div>
+        <div><span class="mute" id="lcoin">BTC abhi (USD)</span><b id="lbtc">—</b></div>
         <div><span class="mute">Price to beat</span><b id="lptb">—</b></div>
         <div><span class="mute">Farq</span><b id="lgap">—</b></div>
       </div>
@@ -192,6 +199,9 @@ const Q=new URLSearchParams(location.search), MOCK=Q.has('mock');
 const OWNER=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'imtanan-m';
 const REPO=location.hostname.endsWith('github.io')?location.pathname.split('/')[1]:'trading-bot';
 const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/pred-live/`;
+const MKTS={btc5:{coin:'BTC',sec:300,name:'BTC 5 min'},btc15:{coin:'BTC',sec:900,name:'BTC 15 min'},eth5:{coin:'ETH',sec:300,name:'ETH 5 min'},eth15:{coin:'ETH',sec:900,name:'ETH 15 min'}};
+let MK=Q.get('m')||store.get('mkt','btc5');if(!MKTS[MK])MK='btc5';
+const SFX=()=>MK==='btc5'?'':'_'+MK, SEC=()=>MKTS[MK].sec, COIN=()=>MKTS[MK].coin;
 let RES=null, LIVE=null, sortK=store.get('sort','pnl'), sortDir=store.get('dir',-1), openId=null, chart=null;
 let SET=store.get('set',null);
 const fmt=(x,d=2)=>x==null||isNaN(x)?'—':Number(x).toFixed(d);
@@ -248,7 +258,7 @@ function render(){if(!RES)return;
   const winners=real.filter(r=>r.m.v==='yes'),fav=rows.find(r=>r.s.id==='LAST10_FAV_97');
   let big,small;
   if(most<RES.min_trades){big=`Abhi faisla nahi: sab se zyada trades wali strategy ke ${most} trades hain, ${RES.min_trades} chahiye.`;
-    small=`Recorder 24/7 chal raha hai. Har din ~288 rounds aate hain, is liye 300 trades ke liye 1 se 2 hafte lagenge (aakhri-seconds wali strategies har round trade nahi karti).`}
+    small=`Recorder 24/7 chal raha hai. Har din ~${Math.round(86400/SEC())} rounds aate hain, is liye 300 trades ke liye ${SEC()>300?'kai':'1 se 2'} hafte lag sakte hain (aakhri-seconds wali strategies har round trade nahi karti).`}
   else if(winners.length){big=`${winners.map(r=>r.s.id).join(', ')}: fees ke baad munafa, aur 95% range bhi break-even se upar.`;small='Phir bhi ye paper test hai: asli app ki qeematen aur fill thore mukhtalif ho sakte hain.'}
   else{big='Koi bhi strategy fees ke baad break-even se upar nahi.';small='Matlab ye market lambe arse mein paisa leta hai, deta nahi. Baselines ke saath mila ke dekhein.'}
   if(fav&&fav.m.fills)small+=` Aap ka idea (LAST10 FAV 97): ${fav.m.fills} trades, jeet ${pct(fav.m.win_rate)} vs zaroori ${pct(fav.m.breakeven)}.`;
@@ -289,13 +299,13 @@ function openSheet(id){openId=id;renderSheet();$('#sheet').classList.add('open')
 function closeSheet(){openId=null;$('#sheet').classList.remove('open');if(chart){chart.destroy();chart=null}}
 
 /* ---------------- live card ---------------- */
-let spot=null, spotAt=0, book=null, bookAt=0;
-function tick(){const now=Date.now()/1000,start=Math.floor(now/300)*300,left=start+300-now;
+let book=null, bookAt=0;
+function tick(){const P=SEC(),now=Date.now()/1000,start=Math.floor(now/P)*P,left=start+P-now;
   const mm=Math.floor(left/60),ss=Math.floor(left%60);$('#lcd').textContent=`${mm}:${String(ss).padStart(2,'0')}`;
-  $('#lcd').classList.toggle('hot',left<=30);$('#ltrack').style.width=((300-left)/300*100)+'%';
-  $('#lq').textContent=`Round ${tPK(start).split(', ')[1]||tPK(start)} – ${new Date((start+300)*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'})} PKT`;
+  $('#lcd').classList.toggle('hot',left<=30);$('#ltrack').style.width=((P-left)/P*100)+'%';
+  $('#lq').textContent=`${MKTS[MK].name} · ${tPK(start).split(', ')[1]||tPK(start)} – ${new Date((start+P)*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'})} PKT`;
   const r=LIVE&&LIVE.round&&LIVE.round.start===start?LIVE.round:null;
-  const ptb=r?r.ptb:null, b=(Date.now()-spotAt<6000?spot:null)??(r&&(r.usd??r.spot));
+  const ptb=r?r.ptb:null, sp=spotMap[COIN()], b=(sp&&Date.now()-sp[1]<6000?sp[0]:null)??(r&&(r.usd??r.spot));
   $('#lbtc').textContent=b?usdBig(b):'—';$('#lptb').textContent=ptb?usdBig(ptb):'—';
   if(b&&ptb){const g=b-ptb;$('#lgap').innerHTML=`<span class="${g>=0?'up':'down'}">${g>=0?'▲ +':'▼ −'}$${Math.abs(g).toFixed(2)}</span>`}else $('#lgap').textContent='—';
   const o=(book&&book.start===start&&Date.now()-bookAt<8000)?book:(r||{});
@@ -307,23 +317,24 @@ function tick(){const now=Date.now()/1000,start=Math.floor(now/300)*300,left=sta
     $('#lfoot').innerHTML=(stale?'<b class="down">Recorder ka update '+ago(LIVE.updated)+' aaya, shayad restart ho raha hai.</b> ':'Recorder chal raha hai · ')+
       `is run mein ${LIVE.rounds_this_run} rounds · ${book&&Date.now()-bookAt<8000?'odds seedha Polymarket se (live)':'odds recorder se (~1 min purane ho sakte hain)'}`}
 }
-async function pollBook(){const now=Date.now()/1000,start=Math.floor(now/300)*300;
+async function pollBook(){const P=SEC(),now=Date.now()/1000,start=Math.floor(now/P)*P;
   const nx=LIVE&&[...(LIVE.next||[])].find(x=>x.start===start)||(LIVE&&LIVE.round&&LIVE.round.start===start?LIVE.round:null);
   if(!nx||!nx.tokens||MOCK)return;
   try{const r=await fetch('https://clob.polymarket.com/books',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(nx.tokens.map(t=>({token_id:t})))});
-    const js=await r.json();const pb=b=>{const a=(b.asks||[]).map(x=>+x.price).sort((x,y)=>x-y),bd=(b.bids||[]).map(x=>+x.price).sort((x,y)=>y-x);return[bd[0]??null,a[0]??null]};
+    const js=await r.json();if(P!==SEC()||!nx.tokens.every(t=>js.some(b=>b.asset_id===t)))return;const pb=b=>{const a=(b.asks||[]).map(x=>+x.price).sort((x,y)=>x-y),bd=(b.bids||[]).map(x=>+x.price).sort((x,y)=>y-x);return[bd[0]??null,a[0]??null]};
     const by=Object.fromEntries(js.map(b=>[b.asset_id,b]));const [ub,ua]=pb(by[nx.tokens[0]]),[db,da]=pb(by[nx.tokens[1]]);
     book={start,ub,ua,db,da};bookAt=Date.now()}catch(e){/* blocked by the browser or network: recorder copy is used */}}
 // BTC in US dollars (Coinbase), because the round is settled on Chainlink BTC/USD, not Binance's USDT price
-function usdFeed(){try{const ws=new WebSocket('wss://ws-feed.exchange.coinbase.com');spotAt=0;
-  ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD'],channels:['ticker']}));
-  ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.type==='ticker'&&d.best_bid){spot=(+d.best_bid + +d.best_ask)/2;spotAt=Date.now()}};
+const spotMap={};
+function usdFeed(){try{const ws=new WebSocket('wss://ws-feed.exchange.coinbase.com');
+  ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD','ETH-USD'],channels:['ticker']}));
+  ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.type==='ticker'&&d.best_bid)spotMap[d.product_id.split('-')[0]]=[(+d.best_bid + +d.best_ask)/2,Date.now()]};
   ws.onclose=()=>setTimeout(usdFeed,4000)}catch(e){}}
 
 /* ---------------- data ---------------- */
 async function getJSON(name){const r=await fetch(RAW+name+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
-async function loadLive(){try{LIVE=MOCK?mockLive():await getJSON('live.json')}catch(e){}}
-async function loadRes(){try{RES=MOCK?mockRes():await getJSON('results.json');setupSettings();render()}
+async function loadLive(){const m=MK;try{const v=MOCK?mockLive():await getJSON('live'+SFX()+'.json');if(m===MK)LIVE=v}catch(e){}}
+async function loadRes(){const m=MK;try{const v=MOCK?mockRes():await getJSON('results'+SFX()+'.json');if(m!==MK)return;RES=v;setupSettings();render()}
   catch(e){$('#sync').textContent='Results abhi nahi mile (recorder pehli dafa shuru ho raha ho to ~10 min lagte hain)';
     $('#verdict').innerHTML='<p class="big">Recorder ka pehla nateeja aane wala hai.</p><p class="mute" style="margin:0">Pehle rounds record hone aur official nateeja aane mein ~10 min lagte hain. Ye page khud refresh hota rehta hai.</p>'}}
 function setupSettings(){
@@ -356,8 +367,14 @@ function mockRes(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/21474
       mk('RANDOM_BASELINE','Control: random','baseline',409,.5,.5),mk('ALWAYS_UP','Baseline Up','baseline',409,.5,.51),mk('ALWAYS_DOWN','Baseline Down','baseline',409,.5,.49)]}}
 
 /* ---------------- start ---------------- */
+function setMarket(m){MK=m;store.set('mkt',m);RES=null;LIVE=null;book=null;if(openId)closeSheet();
+  document.querySelectorAll('#mkts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('#lcoin').textContent=COIN()+' abhi (USD)';document.title=`Predictions ${MKTS[m].name} (Paper) · Paper Desk`;
+  $('#tbody').innerHTML='';$('#verdict').innerHTML='<p class="big">Load ho raha hai…</p>';
+  loadLive().then(()=>{loadRes();pollBook()})}
+document.getElementById('mkts').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b&&b.dataset.m!==MK)setMarket(b.dataset.m)});
 usdFeed();
-loadLive().then(()=>{loadRes();pollBook()});
+setMarket(MK);
 setInterval(tick,250);setInterval(pollBook,2000);setInterval(loadLive,20000);setInterval(loadRes,90000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadLive();loadRes()}});
 if(location.hash.length>1)window.addEventListener('load',()=>setTimeout(()=>{if(RES)openSheet(location.hash.slice(1))},800));

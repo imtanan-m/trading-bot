@@ -32,7 +32,7 @@ servers block hain. Demo/real trading ke liye alag (non-US) server chahiye hoga.
 
 ## Prediction Paper-Test (BTC Up/Down 5 min) — paper only
 
-- `pred/recorder.py` (workflow `predictions.yml`, 24/7, self-chaining runs) records every Polymarket
+- `pred/recorder.py` (workflow `predictions.yml`, 24/7, self-chaining runs) records BTC 5m/15m and ETH 5m/15m: every Polymarket
   `btc-updown-5m-<start>` round: order book (Up/Down, top 5 asks) every second, Binance BTCUSDT + Coinbase BTC-USD,
   price to beat (Chainlink 60s TWAP open) and the official result. Raw rounds: branch `pred-data`.
 - `pred/strategies.py` plugins (`should_enter(snap, round) -> side|None`), `pred/sim.py` fills at the real ask

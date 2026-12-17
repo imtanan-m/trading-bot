@@ -11,6 +11,16 @@ rnd:  dict with id, start, end, ptb (price to beat), ...
 """
 import random
 
+BTC_REF = 45000.0   # dollar gaps are written for BTC; other coins use the same % move
+
+
+def dur(rnd):
+    return rnd["end"] - rnd["start"]
+
+
+def gap_scale(rnd, open_px):
+    return 1.0 if rnd.get("coin", "BTC") == "BTC" else open_px / BTC_REF
+
 
 def _fav(snap, thr):
     """Side whose best ask is >= thr (the favourite), else None."""
@@ -60,18 +70,20 @@ class FavWithGap:
         self._rid, self._open = None, []
 
     def should_enter(self, snap, rnd):
-        if rnd["id"] != self._rid:
-            self._rid, self._open = rnd["id"], []
+        rid = (rnd["id"], rnd["start"], rnd["end"], id(rnd))
+        if rid != self._rid:
+            self._rid, self._open = rid, []
         u = snap.get("usd")
-        if u is not None and snap["tr"] >= 290:
+        if u is not None and snap["tr"] >= dur(rnd) - 10:
             self._open.append(u)
         if snap["tr"] > self.seconds or not self._open or u is None:
             return None
         side = _fav(snap, self.thr)
         if side is None:
             return None
-        d = u - sum(self._open) / len(self._open)
-        if (side == "UP" and d >= self.gap) or (side == "DOWN" and -d >= self.gap):
+        o = sum(self._open) / len(self._open)
+        d, g = u - o, self.gap * gap_scale(rnd, o)
+        if (side == "UP" and d >= g) or (side == "DOWN" and -d >= g):
             return side
         return None
 
@@ -88,25 +100,27 @@ class GapFilter:
         self._rid, self._open = None, []
 
     def should_enter(self, snap, rnd):
-        if rnd["id"] != self._rid:
-            self._rid, self._open = rnd["id"], []
+        rid = (rnd["id"], rnd["start"], rnd["end"], id(rnd))
+        if rid != self._rid:
+            self._rid, self._open = rid, []
         u = snap.get("usd")
-        if u is not None and snap["tr"] >= 290:
+        if u is not None and snap["tr"] >= dur(rnd) - 10:
             self._open.append(u)
         if snap["tr"] > self.seconds or not self._open or u is None:
             return None
-        d = u - sum(self._open) / len(self._open)
-        if abs(d) <= self.gap:
+        o = sum(self._open) / len(self._open)
+        d = u - o
+        if abs(d) <= self.gap * gap_scale(rnd, o):
             return None
         return "UP" if d > 0 else "DOWN"
 
 
 class RandomBaseline:
     id, kind = "RANDOM_BASELINE", "baseline"
-    label = "Control: t=150s pe random side (sikka uchhalna)"
+    label = "Control: round ke beech mein random side (sikka uchhalna)"
 
     def should_enter(self, snap, rnd):
-        if snap["tr"] > 150:
+        if snap["tr"] > dur(rnd) / 2:
             return None
         # seeded by the round, so re-running on the same data gives the same picks
         return random.Random(f"rb-{rnd['start']}").choice(["UP", "DOWN"])
@@ -121,7 +135,7 @@ class AlwaysSide:
         self.label = f"Baseline: round khulte hi hamesha {side}"
 
     def should_enter(self, snap, rnd):
-        return self.side if snap["tr"] <= 300 else None
+        return self.side if snap["tr"] <= dur(rnd) else None
 
 
 STRATEGIES = [

@@ -77,6 +77,18 @@ band = sim.simulate_round(S["LAST60_FAV_95_98"], rb2, sim.snaps_of(rb2), 1, 1.5)
 check(band["side"] == "UP" and band["sig_tr"] <= 20, "band strategy waits until the ask is inside 0.95-0.98")
 check(sim.simulate_round(S["LAST60_FAV_90_95"], r, snaps, 1, 1.5) is None, "band 0.90-0.95 skips a round that jumps 0.60 -> 0.98")
 
+# 15-minute ETH round: same strategies, timings follow the round length
+r15 = make_round()
+r15["end"] = r15["start"] + 900
+r15["coin"] = "ETH"
+r15["snaps"] = [[r15["start"] + k + 0.1, 900 - k - 0.1, 1400.0, None, 0.49, 0.5, [[0.5, 100]], 0.49, 0.5, [[0.5, 100]], 0, 1400 + (3 if k > 800 else 0)]
+                for k in range(900)]
+s15 = sim.snaps_of(r15)
+check(sim.check_round(r15)[0], "complete 15-minute round passes the quality check")
+check(sim.simulate_round(S["ALWAYS_UP"], r15, s15, 1, 1.5)["sig_tr"] > 895, "ALWAYS_UP enters at the open of a 15-minute round")
+check(400 <= sim.simulate_round(S["RANDOM_BASELINE"], r15, s15, 1, 1.5)["sig_tr"] <= 450, "RANDOM_BASELINE enters mid-round (15m)")
+check(sim.simulate_round(S["GAP_FILTER_20"], r15, s15, 1, 1.5)["side"] == "UP", "gap filter scales $20 BTC to ~0.044% for ETH ($3 move counts)")
+
 # data quality
 check(not sim.check_round(make_round(skip=range(100, 140)))[0], "round with a 40 s hole is excluded")
 check(not sim.check_round(dict(r, result=None))[0], "round without official result is excluded")

@@ -25,12 +25,13 @@ def check_round(rnd):
     rows = rnd.get("snaps") or []
     if not rows:
         return False, "no snapshots"
-    secs = {int(r[1]) for r in rows if r[1] is not None and 0 <= r[1] <= 300}
-    if len(secs) < 285:
+    D = rnd["end"] - rnd["start"]
+    secs = {int(r[1]) for r in rows if r[1] is not None and 0 <= r[1] <= D}
+    if len(secs) < D * 0.95:
         return False, "missing snapshots"
     ts = [r[0] for r in rows]
     gaps = [b - a for a, b in zip(ts, ts[1:])]
-    first_gap = rows[0][1] is not None and rows[0][1] < 295
+    first_gap = rows[0][1] is not None and rows[0][1] < D - 5
     last_gap = rows[-1][1] is not None and rows[-1][1] > 5
     if (gaps and max(gaps) > 5) or first_gap or last_gap:
         return False, "missing snapshots"

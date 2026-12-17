@@ -1,9 +1,9 @@
-"""24/7 recorder for the BTC Up/Down 5-minute prediction market (Polymarket public data) + paper results.
+"""24/7 recorder for the Polymarket crypto Up/Down markets (BTC 5m/15m, ETH 5m/15m) (Polymarket public data) + paper results.
 
 PAPER ONLY: this file only READS public data (no keys, no order endpoints) and writes JSON files to git.
 
-Data:   branch `pred-data`  -> rounds/YYYY-MM-DD/<start>.json.gz  (raw, one file per round, kept forever)
-Output: branch `pred-live`  -> live.json (current round) + results.json (strategy results); replaced on every
+Data:   branch `pred-data`  -> rounds[_<market>]/YYYY-MM-DD/<start>.json.gz  (raw, one file per round, kept forever)
+Output: branch `pred-live`  -> live[_<market>].json + results[_<market>].json (btc5 has no suffix); replaced on every
         update (single commit, no history), read by docs/predictions.html.
 """
 import gzip, json, os, random, subprocess, sys, threading, time, traceback
@@ -19,7 +19,7 @@ from pred.strategies import STRATEGIES  # noqa: E402
 GAMMA = "https://gamma-api.polymarket.com"
 CLOB = "https://clob.polymarket.com"
 PRICE = "https://polymarket.com/api/crypto/crypto-price"
-BIN_WS = "wss://data-stream.binance.vision/ws/btcusdt@bookTicker"
+BIN_WS = "wss://data-stream.binance.vision/stream?streams="
 BIN_REST = "https://data-api.binance.vision/api/v3/ticker/bookTicker"
 PDATA = os.environ.get("PRED_DATA_DIR", "pdata")
 RUN_MIN = float(os.environ.get("RUN_MINUTES", "345"))
@@ -42,51 +42,73 @@ def git(*args, cwd=".", check=True, inp=None):
     return r.stdout.strip()
 
 
-# ---------------------------------------------------------------- market data
-class Binance:
-    """Latest BTCUSDT best bid/ask from the Binance public websocket (REST fallback)."""
+# ---------------------------------------------------------------- markets
+# key: how the dashboard / files name it. btc5 keeps the original file names (rounds/, results.json, live.json).
+MARKETS = {
+    "btc5":  {"coin": "BTC", "tf": "5m",  "sec": 300, "bn": "btcusdt", "cb": "BTC-USD", "fee_rate": 0.05},
+    "btc15": {"coin": "BTC", "tf": "15m", "sec": 900, "bn": "btcusdt", "cb": "BTC-USD", "fee_rate": 0.05},
+    "eth5":  {"coin": "ETH", "tf": "5m",  "sec": 300, "bn": "ethusdt", "cb": "ETH-USD", "fee_rate": 0.01},
+    "eth15": {"coin": "ETH", "tf": "15m", "sec": 900, "bn": "ethusdt", "cb": "ETH-USD", "fee_rate": 0.01},
+}
 
-    def __init__(self):
-        self.bid = self.ask = None
-        self.ts = 0.0
+
+def suffix(key):
+    return "" if key == "btc5" else "_" + key
+
+
+def settings_for(key):
+    return dict(SETTINGS, poly_fee_rate=MARKETS[key]["fee_rate"])
+
+
+# ---------------------------------------------------------------- price feeds
+class Binance:
+    """Latest best bid/ask per symbol from the Binance public websocket (REST fallback)."""
+
+    def __init__(self, syms):
+        self.syms = sorted(set(syms))
+        self.q = {s: (None, None, 0.0) for s in self.syms}
         threading.Thread(target=self._run, daemon=True).start()
 
     def _run(self):
+        url = BIN_WS + "/".join(f"{s}@bookTicker" for s in self.syms)
         while True:
             try:
-                ws = websocket.WebSocketApp(BIN_WS, on_message=self._msg)
-                ws.run_forever(ping_interval=20, ping_timeout=10)
+                websocket.WebSocketApp(url, on_message=self._msg).run_forever(ping_interval=20, ping_timeout=10)
             except Exception as e:
                 log("binance ws error", e)
             time.sleep(2)
 
     def _msg(self, _ws, m):
-        d = json.loads(m)
-        self.bid, self.ask, self.ts = float(d["b"]), float(d["a"]), time.time()
+        d = json.loads(m).get("data") or {}
+        if d.get("s"):
+            self.q[d["s"].lower()] = (float(d["b"]), float(d["a"]), time.time())
 
-    def mid(self):
-        if time.time() - self.ts > 3:
+    def mid(self, sym):
+        b, a, ts = self.q.get(sym, (None, None, 0))
+        if time.time() - ts > 3:
             try:
-                d = requests.get(BIN_REST, params={"symbol": "BTCUSDT"}, timeout=0.8).json()
-                self.bid, self.ask, self.ts = float(d["bidPrice"]), float(d["askPrice"]), time.time()
+                d = requests.get(BIN_REST, params={"symbol": sym.upper()}, timeout=0.8).json()
+                b, a = float(d["bidPrice"]), float(d["askPrice"])
+                self.q[sym] = (b, a, time.time())
             except Exception:
                 return None
-        return round((self.bid + self.ask) / 2, 2) if self.bid else None
+        return round((b + a) / 2, 4) if b else None
 
 
 class Coinbase:
-    """Latest BTC-USD price (US dollars, closer to the Chainlink BTC/USD reference than Binance's USDT price)."""
+    """Latest USD price per product (closer to the Chainlink USD reference than Binance's USDT price)."""
     URL = "wss://ws-feed.exchange.coinbase.com"
 
-    def __init__(self):
-        self.px, self.ts = None, 0.0
+    def __init__(self, products):
+        self.products = sorted(set(products))
+        self.px = {}
         threading.Thread(target=self._run, daemon=True).start()
 
     def _run(self):
         while True:
             try:
                 ws = websocket.WebSocketApp(self.URL, on_message=self._msg, on_open=lambda w: w.send(json.dumps(
-                    {"type": "subscribe", "product_ids": ["BTC-USD"], "channels": ["ticker"]})))
+                    {"type": "subscribe", "product_ids": self.products, "channels": ["ticker"]})))
                 ws.run_forever(ping_interval=20, ping_timeout=10)
             except Exception as e:
                 log("coinbase ws error", e)
@@ -95,14 +117,20 @@ class Coinbase:
     def _msg(self, _ws, m):
         d = json.loads(m)
         if d.get("type") == "ticker" and d.get("best_bid") and d.get("best_ask"):
-            self.px, self.ts = round((float(d["best_bid"]) + float(d["best_ask"])) / 2, 2), time.time()
+            self.px[d["product_id"]] = (round((float(d["best_bid"]) + float(d["best_ask"])) / 2, 4), time.time())
 
-    def price(self):
-        return self.px if time.time() - self.ts < 5 else None
+    def price(self, product):
+        p, ts = self.px.get(product, (None, 0))
+        return p if time.time() - ts < 5 else None
 
 
-def get_market(start, closed=False):
-    params = {"slug": f"btc-updown-5m-{start}"}
+def slug_of(key, start):
+    m = MARKETS[key]
+    return f"{m['coin'].lower()}-updown-{m['tf']}-{start}"
+
+
+def get_market(key, start, closed=False):
+    params = {"slug": slug_of(key, start)}
     if closed:
         params["closed"] = "true"
     r = requests.get(f"{GAMMA}/markets", params=params, timeout=10)
@@ -111,10 +139,19 @@ def get_market(start, closed=False):
     return js[0] if js else None
 
 
-def crypto_price(start):
-    r = requests.get(PRICE, params={"symbol": "BTC", "variant": "fiveminute",
+def event_prices(key, start):
+    """Official price to beat / final price from the event metadata (what Polymarket shows)."""
+    r = requests.get(f"{GAMMA}/events", params={"slug": slug_of(key, start)}, timeout=10)
+    r.raise_for_status()
+    js = r.json()
+    return (js[0].get("eventMetadata") or {}) if js else {}
+
+
+def crypto_price(key, start):
+    m = MARKETS[key]
+    r = requests.get(PRICE, params={"symbol": m["coin"], "variant": "fiveminute" if m["sec"] == 300 else "fifteenminute",
                                     "eventStartTime": time.strftime(ISO, time.gmtime(start)),
-                                    "endDate": time.strftime(ISO, time.gmtime(start + 300))}, timeout=10)
+                                    "endDate": time.strftime(ISO, time.gmtime(start + m["sec"]))}, timeout=10)
     r.raise_for_status()
     return r.json()
 
@@ -129,46 +166,51 @@ def parse_book(b):
 # ---------------------------------------------------------------- recorder
 class Recorder:
     def __init__(self):
-        self.bn = Binance()
-        self.cb = Coinbase()
+        self.bn = Binance(m["bn"] for m in MARKETS.values())
+        self.cb = Coinbase(m["cb"] for m in MARKETS.values())
         self.sess = requests.Session()
-        self.markets = {}      # start -> market info
-        self.rounds = {}       # start -> round dict being recorded / waiting for resolution
-        self.unpushed = {}     # start -> finished round not yet in git
-        self.summaries = {}    # round id -> sim summary (all rounds ever, no raw data)
+        self.markets = {}      # (key, start) -> market info
+        self.rounds = {}       # (key, start) -> round dict being recorded / waiting for resolution
+        self.unpushed = {}     # (key, start) -> finished round not yet in git
+        self.summaries = {k: {} for k in MARKETS}   # key -> round id -> sim summary (no raw data)
         self.lock = threading.Lock()
         self.t0 = time.time()
         self.handed_over = False
         self.last_err = ""
-        self.recorded = 0
+        self.recorded = {k: 0 for k in MARKETS}
         self.live = {}
         self.next_try = {}
+        self.dirty_keys = set()
+        self._res = {}
 
     # ---- market discovery
-    def market(self, start):
-        if start not in self.markets:
-            m = get_market(start)
+    def market(self, key, start):
+        if (key, start) not in self.markets:
+            m = get_market(key, start)
             if not m:
                 return None
             outs = json.loads(m["outcomes"])
             toks = json.loads(m["clobTokenIds"])
             up = outs.index("Up") if "Up" in outs else 0
-            self.markets[start] = {"id": m["slug"], "market_id": m.get("id"), "tokens": [toks[up], toks[1 - up]],
-                                   "question": m.get("question"), "end_date": m.get("endDate"),
-                                   "fee_schedule": m.get("feeSchedule"), "resolution": m.get("resolutionSource"),
-                                   "min_size": m.get("orderMinSize"), "tick": m.get("orderPriceMinTickSize")}
-        return self.markets[start]
+            self.markets[(key, start)] = {"id": m["slug"], "market_id": m.get("id"), "tokens": [toks[up], toks[1 - up]],
+                                          "question": m.get("question"), "end_date": m.get("endDate"),
+                                          "fee_schedule": m.get("feeSchedule"), "resolution": m.get("resolutionSource"),
+                                          "min_size": m.get("orderMinSize"), "tick": m.get("orderPriceMinTickSize")}
+        return self.markets[(key, start)]
 
-    def new_round(self, start, mk):
-        return {"id": mk["id"], "start": start, "end": start + 300, "market_id": mk["market_id"], "tokens": mk["tokens"],
+    def new_round(self, key, start, mk):
+        M = MARKETS[key]
+        return {"id": mk["id"], "market": key, "coin": M["coin"], "start": start, "end": start + M["sec"],
+                "market_id": mk["market_id"], "tokens": mk["tokens"],
                 "question": mk["question"], "fee_schedule": mk["fee_schedule"], "resolution_source": mk["resolution"],
                 "order_min_size": mk["min_size"], "tick": mk["tick"],
-                "ptb": None, "ptb_source": "polymarket crypto-price openPrice (Chainlink BTC/USD 60s TWAP)",
+                "ptb": None, "ptb_source": "gamma event priceToBeat (Chainlink 60s TWAP)",
                 "close_ref": None, "result": None, "result_source": None, "resolved_at": None,
                 "cols": sim.COLS, "snaps": [], "recorded_by": RUN_ID,
-                "notes": "btc_chainlink live per-second is not public (needs Polymarket API login) -> cl=null; spot = Binance BTCUSDT mid; usd = Coinbase BTC-USD mid"}
+                "notes": f"chainlink live per-second is not public -> cl=null; spot = Binance {M['bn'].upper()} mid; "
+                         f"usd = Coinbase {M['cb']} mid"}
 
-    # ---- 1-second snapshots
+    # ---- 1-second snapshots (one request for every market's order books)
     def snap_loop(self):
         while True:
             now = time.time()
@@ -176,96 +218,113 @@ class Recorder:
             try:
                 self.snap_once()
             except Exception as e:
-                self.last_err = f"snap: {e}"
+                self.last_err = f"{time.strftime('%H:%M')} snap: {e}"
                 log("snap error", e)
 
     def snap_once(self):
         t_send = time.time()
-        start = int(t_send // 300 * 300)
-        mk = self.markets.get(start)
-        if mk is None:
-            mk = self.market(start)      # normally pre-fetched by the slow loop
+        cur = {}
+        for key, M in MARKETS.items():
+            start = int(t_send // M["sec"] * M["sec"])
+            mk = self.markets.get((key, start))
             if mk is None:
-                return
-        r = self.sess.post(f"{CLOB}/books", json=[{"token_id": t} for t in mk["tokens"]], timeout=0.9)
+                try:
+                    mk = self.market(key, start)      # normally pre-fetched by the slow loop
+                except Exception:
+                    mk = None
+            if mk is not None:
+                cur[key] = (start, mk)
+        if not cur:
+            return
+        toks = [t for _s, mk in cur.values() for t in mk["tokens"]]
+        r = self.sess.post(f"{CLOB}/books", json=[{"token_id": t} for t in toks], timeout=0.9)
         r.raise_for_status()
         t_recv = time.time()
         books = {b["asset_id"]: b for b in r.json()}
-        if not all(t in books for t in mk["tokens"]):
-            return
-        ub, ua, uasks, bts1 = parse_book(books[mk["tokens"][0]])
-        db, da, dasks, bts2 = parse_book(books[mk["tokens"][1]])
         t = round((t_send + t_recv) / 2, 3)
-        tr = round(start + 300 - t, 2)
-        row = [t, tr, self.bn.mid(), None, ub, ua, uasks, db, da, dasks, round(max(bts1, bts2), 3), self.cb.price()]
-        with self.lock:
-            rnd = self.rounds.get(start)
-            if rnd is None:
-                rnd = self.rounds[start] = self.new_round(start, mk)
-            rnd["snaps"].append(row)
-            self.live = {"id": mk["id"], "start": start, "end": start + 300, "ptb": rnd["ptb"], "tr": tr, "t": t,
-                         "spot": row[2], "usd": row[11], "ub": ub, "ua": ua, "db": db, "da": da, "tokens": mk["tokens"]}
+        for key, (start, mk) in cur.items():
+            if not all(x in books for x in mk["tokens"]):
+                continue
+            M = MARKETS[key]
+            ub, ua, uasks, bts1 = parse_book(books[mk["tokens"][0]])
+            db, da, dasks, bts2 = parse_book(books[mk["tokens"][1]])
+            tr = round(start + M["sec"] - t, 2)
+            row = [t, tr, self.bn.mid(M["bn"]), None, ub, ua, uasks, db, da, dasks, round(max(bts1, bts2), 3),
+                   self.cb.price(M["cb"])]
+            with self.lock:
+                rnd = self.rounds.get((key, start))
+                if rnd is None:
+                    rnd = self.rounds[(key, start)] = self.new_round(key, start, mk)
+                rnd["snaps"].append(row)
+                self.live[key] = {"id": mk["id"], "start": start, "end": start + M["sec"], "ptb": rnd["ptb"], "tr": tr,
+                                  "t": t, "spot": row[2], "usd": row[11], "ub": ub, "ua": ua, "db": db, "da": da,
+                                  "tokens": mk["tokens"]}
 
     # ---- slow jobs: discovery, price to beat, resolution, saving, publishing
     def slow_loop(self):
         last_pub = last_push = 0
-        dirty = False
         while True:
             time.sleep(2)
             now = time.time()
-            cur = int(now // 300 * 300)
-            try:
-                for s in (cur, cur + 300, cur + 600):
-                    if s not in self.markets:
-                        self.market(s)
-            except Exception as e:
-                self.last_err = f"gamma: {e}"
+            for key, M in MARKETS.items():
+                cur = int(now // M["sec"] * M["sec"])
+                try:
+                    for s in (cur, cur + M["sec"]):
+                        if (key, s) not in self.markets:
+                            self.market(key, s)
+                except Exception as e:
+                    self.last_err = f"{time.strftime('%H:%M')} gamma {key}: {e}"
             with self.lock:
                 todo = list(self.rounds.values())
             for rnd in todo:
                 try:
-                    dirty |= self.progress(rnd, now)
+                    if self.progress(rnd, now):
+                        self.dirty_keys.add(rnd["market"])
                 except Exception as e:
-                    self.last_err = f"round {rnd['id']}: {e}"
+                    self.last_err = f"{time.strftime('%H:%M')} round {rnd['id']}: {e}"
                     log("progress error", rnd["id"], e)
-            if self.unpushed and (now - last_push > 300 or len(self.unpushed) >= 6):
+            if self.unpushed and (now - last_push > 300 or len(self.unpushed) >= 8):
                 try:
                     self.push_data()
                     last_push = now
                 except Exception as e:
-                    self.last_err = f"push data: {e}"
+                    self.last_err = f"{time.strftime('%H:%M')} push data: {e}"
                     log("push data failed", e)
-            dirty |= getattr(self, "dirty", False)
-            self.dirty = False
-            if not self.handed_over and (now - last_pub > 30 or dirty):
+            if not self.handed_over and (now - last_pub > 30 or self.dirty_keys):
                 try:
-                    self.publish(results=dirty)
-                    last_pub, dirty = now, False
+                    keys, self.dirty_keys = self.dirty_keys, set()
+                    self.publish(keys)
+                    last_pub = now
                 except Exception as e:
-                    self.last_err = f"publish: {e}"
+                    self.last_err = f"{time.strftime('%H:%M')} publish: {e}"
                     log("publish failed", e)
-            for s in [k for k in self.markets if k < cur - 7200]:
-                self.markets.pop(s, None)
+            for k in [k for k in self.markets if k[1] < now - 7200]:
+                self.markets.pop(k, None)
 
     def progress(self, rnd, now):
         """Fill price-to-beat / close / official result. Returns True when the round got finished."""
-        st = rnd["start"]
-        nt = self.next_try.setdefault(st, {})
+        key, st = rnd["market"], rnd["start"]
+        nt = self.next_try.setdefault((key, st), {})
         due = lambda k, every: now >= nt.get(k, 0) and not nt.__setitem__(k, now + every)  # noqa: E731
         if rnd["ptb"] is None and now > st + 3 and due("ptb", 12):
-            d = crypto_price(st)
-            if d.get("openPrice") is not None:
-                rnd["ptb"] = round(float(d["openPrice"]), 4)
+            meta = event_prices(key, st)
+            if meta.get("priceToBeat") is not None:
+                rnd["ptb"] = round(float(meta["priceToBeat"]), 4)
+            elif now > st + 40:
+                d = crypto_price(key, st)
+                if d.get("openPrice") is not None:
+                    rnd["ptb"] = round(float(d["openPrice"]), 4)
+                    rnd["ptb_source"] = "polymarket crypto-price openPrice (fallback)"
         if now < rnd["end"] + 20:
             return False
-        if rnd["close_ref"] is None and due("close", 45):
-            d = crypto_price(st)
-            if d.get("closePrice") is not None:
-                rnd["close_ref"] = round(float(d["closePrice"]), 4)
-                if rnd["ptb"] is None and d.get("openPrice") is not None:
-                    rnd["ptb"] = round(float(d["openPrice"]), 4)
+        if rnd["close_ref"] is None and due("close", 30):
+            meta = event_prices(key, st)
+            if meta.get("finalPrice") is not None:
+                rnd["close_ref"] = round(float(meta["finalPrice"]), 4)
+            if rnd["ptb"] is None and meta.get("priceToBeat") is not None:
+                rnd["ptb"] = round(float(meta["priceToBeat"]), 4)
         if rnd["result"] is None and due("res", 15):
-            m = get_market(st, closed=True)
+            m = get_market(key, st, closed=True)
             if m and m.get("closed"):
                 outs = json.loads(m["outcomes"])
                 px = [float(x) for x in json.loads(m["outcomePrices"])]
@@ -285,12 +344,13 @@ class Recorder:
         return False
 
     def finish(self, rnd):
+        key = rnd["market"]
         with self.lock:
-            self.rounds.pop(rnd["start"], None)
-        self.next_try.pop(rnd["start"], None)
-        self.unpushed[rnd["start"]] = rnd
-        self.summaries[rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, SETTINGS)
-        self.recorded += 1
+            self.rounds.pop((key, rnd["start"]), None)
+        self.next_try.pop((key, rnd["start"]), None)
+        self.unpushed[(key, rnd["start"])] = rnd
+        self.summaries[key][rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, settings_for(key))
+        self.recorded[key] += 1
         ok, why = sim.check_round(rnd)
         log(f"round {rnd['id']} done: {rnd['result']} ptb={rnd['ptb']} snaps={len(rnd['snaps'])} ok={ok} {why}")
 
@@ -303,8 +363,8 @@ class Recorder:
                 git("reset", "-q", "--hard", "origin/pred-data", cwd=PDATA)
                 self.absorb(git("diff", "--name-only", before, "HEAD", cwd=PDATA, check=False).split())
             wrote = 0
-            for st, rnd in sorted(self.unpushed.items()):
-                path = round_path(st)
+            for (key, st), rnd in sorted(self.unpushed.items()):
+                path = round_path(key, st)
                 if os.path.exists(path):
                     try:
                         old = json.load(gzip.open(path))
@@ -330,19 +390,25 @@ class Recorder:
         raise RuntimeError("could not push rounds after 4 tries")
 
     # ---- git: dashboard branch (single commit, force-pushed)
-    def publish(self, results=False):
+    def publish(self, keys=()):
+        files = {}
         with self.lock:
-            live = dict(self.live)
-            pending = len(self.rounds)
-        files = {"live.json": {"updated": time.time(), "round": live, "run_id": RUN_ID,
-                               "run_started": self.t0, "rounds_this_run": self.recorded, "waiting_result": pending,
-                               "last_error": self.last_err, "next": self.next_markets()}}
-        if results or not hasattr(self, "_res"):
-            self._res = sim.build_results(list(self.summaries.values()), STRATEGIES, SETTINGS,
-                                          extra={"updated": time.time(), "source": source_info()})
-        files["results.json"] = self._res
+            live = {k: dict(v) for k, v in self.live.items()}
+            pending = {}
+            for (k, _s) in self.rounds:
+                pending[k] = pending.get(k, 0) + 1
+        for key, M in MARKETS.items():
+            files[f"live{suffix(key)}.json"] = {
+                "updated": time.time(), "market": key, "sec": M["sec"], "coin": M["coin"], "round": live.get(key, {}),
+                "run_id": RUN_ID, "run_started": self.t0, "rounds_this_run": self.recorded[key],
+                "waiting_result": pending.get(key, 0), "last_error": self.last_err, "next": self.next_markets(key)}
+            if key in keys or key not in self._res:
+                self._res[key] = sim.build_results(list(self.summaries[key].values()), STRATEGIES, settings_for(key),
+                                                   extra={"updated": time.time(), "market": key, "sec": M["sec"],
+                                                          "coin": M["coin"], "source": source_info(key)})
+            files[f"results{suffix(key)}.json"] = self._res[key]
         tree = []
-        for name, obj in files.items():
+        for name, obj in sorted(files.items()):
             sha = git("hash-object", "-w", "--stdin", inp=json.dumps(obj, separators=(",", ":"), default=float))
             tree.append(f"100644 blob {sha}\t{name}")
         tsha = git("mktree", inp="\n".join(tree) + "\n")
@@ -356,31 +422,34 @@ class Recorder:
                 continue
             try:
                 rnd = json.load(gzip.open(os.path.join(PDATA, p)))
-                old = self.summaries.get(rnd["id"])
+                key = rnd.get("market", "btc5")
+                old = self.summaries[key].get(rnd["id"])
                 if old is None or (not old["ok"] and len(rnd.get("snaps") or []) >= old["n"]):
-                    self.summaries[rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, SETTINGS)
-                    self.dirty = True
+                    self.summaries[key][rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, settings_for(key))
+                    self.dirty_keys.add(key)
             except Exception as e:
                 log("absorb failed", p, e)
 
-    def next_markets(self):
-        return [{"start": s, "id": m["id"], "tokens": m["tokens"]} for s, m in sorted(self.markets.items())
-                if s >= time.time() // 300 * 300][:3]
+    def next_markets(self, key):
+        sec = MARKETS[key]["sec"]
+        return [{"start": s, "id": m["id"], "tokens": m["tokens"]} for (k, s), m in sorted(self.markets.items())
+                if k == key and s >= time.time() // sec * sec][:3]
 
     # ---- startup: load summaries of everything already recorded
     def load_history(self):
-        n = 0
-        for root, _d, files in os.walk(os.path.join(PDATA, "rounds")):
-            for fn in files:
-                if not fn.endswith(".json.gz"):
-                    continue
-                try:
-                    rnd = json.load(gzip.open(os.path.join(root, fn)))
-                    self.summaries[rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, SETTINGS)
-                    n += 1
-                except Exception as e:
-                    log("bad file", fn, e)
-        log(f"loaded {n} recorded rounds")
+        for key in MARKETS:
+            n = 0
+            for root, _d, files in os.walk(os.path.join(PDATA, "rounds" + suffix(key))):
+                for fn in files:
+                    if not fn.endswith(".json.gz"):
+                        continue
+                    try:
+                        rnd = json.load(gzip.open(os.path.join(root, fn)))
+                        self.summaries[key][rnd["id"]] = sim.summarize_round(rnd, STRATEGIES, settings_for(key))
+                        n += 1
+                    except Exception as e:
+                        log("bad file", fn, e)
+            log(f"{key}: loaded {n} recorded rounds")
 
     def run(self):
         threading.Thread(target=self.snap_loop, daemon=True).start()
@@ -401,15 +470,17 @@ class Recorder:
         log("recorder finished")
 
 
-def round_path(start):
-    return os.path.join(PDATA, "rounds", time.strftime("%Y-%m-%d", time.gmtime(start)), f"{start}.json.gz")
+def round_path(key, start):
+    return os.path.join(PDATA, "rounds" + suffix(key), time.strftime("%Y-%m-%d", time.gmtime(start)), f"{start}.json.gz")
 
 
-def source_info():
-    return {"market": "Polymarket 'Bitcoin Up or Down' 5 minute (btc-updown-5m-<start>)",
+def source_info(key):
+    M = MARKETS[key]
+    return {"market": f"Polymarket '{M['coin']} Up or Down' {M['tf']} ({slug_of(key, 0)[:-1]}<start>)",
             "book": "clob.polymarket.com /books (public, every 1 s)", "result": "gamma-api official outcomePrices",
-            "ptb": "Chainlink BTC/USD 60s TWAP open price (as shown by Polymarket)", "spot": "Binance BTCUSDT best bid/ask mid", "usd": "Coinbase BTC-USD mid (used for the gap filter)",
-            "chainlink_live": "not public (needs login), not recorded"}
+            "ptb": f"Chainlink {M['coin']}/USD 60s TWAP (gamma event priceToBeat)",
+            "spot": f"Binance {M['bn'].upper()} best bid/ask mid", "usd": f"Coinbase {M['cb']} mid (used for gap filters)",
+            "fee_rate": M["fee_rate"], "chainlink_live": "not public (needs login), not recorded"}
 
 
 # ---------------------------------------------------------------- run chaining
