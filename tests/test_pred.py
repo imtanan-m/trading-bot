@@ -67,7 +67,9 @@ check(all(x["sig_tr"] <= 150 for x in rb) and 5 < sum(x["side"] == "UP" for x in
 
 t5 = sim.simulate_round(S["LAST30_FAV_95_GAP100"], r, snaps, 1, 1.5)
 check(t5 is None, "GAP100 skips when BTC is only ~$60 past the line")
-far = dict(make_round(up_path=path), ptb=49800.0)
+far = make_round(up_path=path)
+for row in far["snaps"]:
+    row[11] = row[11] + (250 if row[1] < 200 else 0)   # BTC jumps $250 after the open
 check(sim.simulate_round(S["LAST30_FAV_95_GAP100"], far, sim.snaps_of(far), 1, 1.5)["side"] == "UP", "GAP100 trades when BTC is $200+ past the line")
 
 # data quality

@@ -34,22 +34,27 @@ class LastSecondsFav:
 
 
 class FavWithGap:
-    """Favourite at >= thr in the last `seconds`, AND BTC already >= `gap` dollars past the price to beat
-    on that same side (safer: a small wiggle near the line cannot flip it)."""
+    """Favourite at >= thr in the last `seconds`, AND BTC has moved >= `gap` dollars since the round opened,
+    in that same direction. The move is measured on Coinbase BTC-USD against Coinbase's own price in the
+    first seconds of the round, so the $20-80 gap between Coinbase and Chainlink cancels out."""
     kind = "real"
 
     def __init__(self, sid, seconds, thr, gap, label):
         self.id, self.seconds, self.thr, self.gap, self.label = sid, seconds, thr, gap, label
+        self._rid, self._open = None, []
 
     def should_enter(self, snap, rnd):
-        if snap["tr"] > self.seconds:
+        if rnd["id"] != self._rid:
+            self._rid, self._open = rnd["id"], []
+        u = snap.get("usd")
+        if u is not None and snap["tr"] >= 290:
+            self._open.append(u)
+        if snap["tr"] > self.seconds or not self._open or u is None:
             return None
         side = _fav(snap, self.thr)
-        ptb = rnd.get("ptb")
-        btc = next((snap.get(k) for k in ("cl", "usd", "spot") if snap.get(k) is not None), None)
-        if side is None or ptb is None or btc is None:
+        if side is None:
             return None
-        d = btc - ptb
+        d = u - sum(self._open) / len(self._open)
         if (side == "UP" and d >= self.gap) or (side == "DOWN" and -d >= self.gap):
             return side
         return None
@@ -100,7 +105,8 @@ STRATEGIES = [
     LastSecondsFav("LAST10_FAV_97", 10, 0.97, "Aakhri 10s, jis side ka ask >= 0.97 (aap ka idea)"),
     LastSecondsFav("LAST10_FAV_90", 10, 0.90, "Aakhri 10s, ask >= 0.90"),
     LastSecondsFav("LAST30_FAV_95", 30, 0.95, "Aakhri 30s, ask >= 0.95"),
-    FavWithGap("LAST30_FAV_95_GAP100", 30, 0.95, 100, "Aakhri 30s, ask >= 0.95 aur BTC line se $100+ door (safe)"),
+    FavWithGap("LAST30_FAV_95_GAP50", 30, 0.95, 50, "Aakhri 30s, ask >= 0.95 aur BTC round ke open se $50+ door"),
+    FavWithGap("LAST30_FAV_95_GAP100", 30, 0.95, 100, "Aakhri 30s, ask >= 0.95 aur BTC round ke open se $100+ door"),
     GapFilter("GAP_FILTER_20", 20),
     GapFilter("GAP_FILTER_50", 50),
     GapFilter("GAP_FILTER_100", 100),
