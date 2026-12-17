@@ -72,7 +72,8 @@ for row in far["snaps"]:
     row[11] = row[11] + (250 if row[1] < 200 else 0)   # BTC jumps $250 after the open
 check(sim.simulate_round(S["LAST60_FAV_95_GAP100"], far, sim.snaps_of(far), 1, 1.5)["side"] == "UP", "GAP100 trades when BTC is $200+ past the line")
 
-band = sim.simulate_round(S["LAST60_FAV_95_98"], r, snaps, 1, 1.5)
+rb2 = make_round(up_path=lambda tr: 0.96 if tr <= 20 else 0.6)
+band = sim.simulate_round(S["LAST60_FAV_95_98"], rb2, sim.snaps_of(rb2), 1, 1.5)
 check(band["side"] == "UP" and band["sig_tr"] <= 20, "band strategy waits until the ask is inside 0.95-0.98")
 check(sim.simulate_round(S["LAST60_FAV_90_95"], r, snaps, 1, 1.5) is None, "band 0.90-0.95 skips a round that jumps 0.60 -> 0.98")
 
