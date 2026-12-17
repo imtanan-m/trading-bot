@@ -106,7 +106,7 @@ STRATEGIES = [
     LastSecondsFav("LAST10_FAV_90", 10, 0.90, "Aakhri 10s, ask >= 0.90"),
     LastSecondsFav("LAST30_FAV_95", 30, 0.95, "Aakhri 30s, ask >= 0.95"),
     FavWithGap("LAST30_FAV_95_GAP50", 30, 0.95, 50, "Aakhri 30s, ask >= 0.95 aur BTC round ke open se $50+ door"),
-    FavWithGap("LAST30_FAV_95_GAP100", 30, 0.95, 100, "Aakhri 30s, ask >= 0.95 aur BTC round ke open se $100+ door"),
+    FavWithGap("LAST60_FAV_95_GAP100", 60, 0.95, 100, "Aakhri 60s, ask >= 0.95 aur BTC round ke open se $100+ door"),
     GapFilter("GAP_FILTER_20", 20),
     GapFilter("GAP_FILTER_50", 50),
     GapFilter("GAP_FILTER_100", 100),
