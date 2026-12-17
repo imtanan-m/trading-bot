@@ -208,10 +208,12 @@ function verdict(m){if(!m.fills)return'none';if(m.fills<RES.min_trades)return'wa
 function metricsFor(s){
   const def=SET.stake==RES.settings.stake&&SET.lat==RES.settings.latency;
   if(def){const T=s.t,n=T.spent.length;let w=0,sp=0,sh=0,fee=0,eq=0,peak=0,dd=0,worst=0,st=0,bst=0;const curve=[];
-    for(let i=0;i<n;i++){const won=T.won[i]==='1',f=feeOf(T.spent[i],T.feeb[i]),p=(won?T.shares[i]:0)-T.spent[i]-f;
+    let pe=0,pb=0;
+    for(let i=0;i<n;i++){const won=T.won[i]==='1',f=feeOf(T.spent[i],T.feeb[i]),p=(won?T.shares[i]:0)-T.spent[i]-f,px=T.spent[i]/T.shares[i];
+      pe+=T.spent[i]*px;pb+=px*(T.spent[i]+f);
       w+=won;sp+=T.spent[i];sh+=T.shares[i];fee+=f;eq+=p;curve.push(eq);peak=Math.max(peak,eq);dd=Math.min(dd,eq-peak);worst=Math.min(worst,p);st=won?0:st+1;bst=Math.max(bst,st)}
     const m={fills:n,signals:s.m_pct.signals,nofill:s.m_pct.nofill,partial:s.m_pct.partial,exact:true,curve};
-    if(n)Object.assign(m,{wins:w,win_rate:w/n,ci:wilson(w,n),avg_entry:sp/sh,breakeven:(sp+fee)/sh,pnl:eq,roi:eq/(sp+fee),worst,max_dd:dd,lose_streak:bst});
+    if(n)Object.assign(m,{wins:w,win_rate:w/n,ci:wilson(w,n),avg_entry:pe/sp,breakeven:pb/sp,pnl:eq,roi:eq/(sp+fee),worst,max_dd:dd,lose_streak:bst});
     m.v=verdict(m);return m}
   const g=s.grid[`${SET.lat}|${SET.stake}`]||[0,0,0,0,0,0,0];const [sig,n,w,sp,ws,fb,sh]=g;
   const m={fills:n,signals:sig,nofill:sig-n,exact:false};

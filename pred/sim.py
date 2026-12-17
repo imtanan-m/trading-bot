@@ -126,8 +126,10 @@ def metrics(trades, fee_mode="pct", fee_pct=DEFAULTS["fee_pct"], poly_rate=DEFAU
         streak = 0 if t["won"] else streak + 1
         best_streak = max(best_streak, streak)
     lo, hi = wilson(wins, n)
-    be = (spent + fees) / shares
-    out.update(wins=wins, win_rate=wins / n, ci=[lo, hi], avg_entry=spent / shares, breakeven=be,
+    # per-dollar average: one cheap fill (e.g. 0.02) must not drag the break-even down for everyone
+    be = sum((t["spent"] / t["shares"]) * (t["spent"] + fee_of(t, fee_mode, fee_pct, poly_rate)) for t in fills) / spent
+    avg_entry = sum(t["spent"] * t["spent"] / t["shares"] for t in fills) / spent
+    out.update(wins=wins, win_rate=wins / n, ci=[lo, hi], avg_entry=avg_entry, breakeven=be,
                pnl=eq, roi=eq / (spent + fees), worst=worst, max_dd=dd, lose_streak=best_streak,
                enough=n >= MIN_TRADES)
     if n < MIN_TRADES:
