@@ -1,0 +1,81 @@
+btc-updown-5m-1797512400         vol24h=9030.639953 liq=38065.4511884 fee={'exponent': 1, 'rate': 0.05, 'takerOnly': True, 'rebateRate': 0.2} up=((0.01, 24849.14), None, 384.0) down=(None, (0.99, 24849.14), 0)
+btc-updown-15m-1797512400        vol24h=2564.691466 liq=26517.66047412 fee={'exponent': 1, 'rate': 0.05, 'takerOnly': True, 'rebateRate': 0.2} up=((0.49, 421.13), (0.48, 333.64), 5810.0) down=((0.52, 333.64), (0.51, 421.13), 6007.0)
+btc-updown-4h-1797508800         -- none
+eth-updown-5m-1797512400         vol24h=115.466734 liq=6968.3661 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=(None, (0.999, 8713.99), 0) down=((0.001, 8713.99), None, 16.0)
+eth-updown-15m-1797512400        vol24h=429.415141 liq=4312.7629 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.6, 5.0), (0.59, 188.02), 1871.0) down=((0.41, 188.02), (0.4, 5.0), 1244.0)
+eth-updown-4h-1797508800         -- none
+sol-updown-5m-1797512400         vol24h=33.705746 liq=1695.4256 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=(None, (0.999, 1489.18), 0) down=((0.001, 1489.18), None, 6.0)
+sol-updown-15m-1797512400        vol24h=69.844275 liq=2836.8807 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.87, 300.2), (0.86, 31.0), 1339.0) down=((0.14, 31.0), (0.13, 284.59), 128.0)
+sol-updown-4h-1797508800         -- none
+xrp-updown-5m-1797512400         vol24h=54.255547 liq=930.5429 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=(None, (0.999, 1005.04), 0) down=((0.001, 1005.04), None, 4.0)
+xrp-updown-15m-1797512400        vol24h=83.53016 liq=1229.3928 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.88, 291.96), (0.87, 7.0), 1077.0) down=((0.13, 7.0), (0.12, 321.96), 74.0)
+xrp-updown-4h-1797508800         -- none
+doge-updown-5m-1797512400        vol24h=24.454908 liq=933.8115 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=(None, (0.999, 753.89), 0) down=((0.001, 753.89), None, 3.0)
+doge-updown-15m-1797512400       vol24h=83.12262 liq=1002.670101 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.75, 4.800004), (0.74, 50.0), 179.0) down=((0.26, 50.0), (0.25, 4.800004), 116.0)
+doge-updown-4h-1797508800        -- none
+bnb-updown-5m-1797512400         vol24h=249.939327 liq=236.4159 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.01, 3328.0), None, 39.0) down=(None, (0.99, 3328.0), 0)
+bnb-updown-15m-1797512400        vol24h=33.883861 liq=914.6804 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.5, 5.0), (0.47, 5.0), 156.0) down=((0.53, 5.0), (0.5, 5.0), 104.0)
+bnb-updown-4h-1797508800         -- none
+hype-updown-5m-1797512400        vol24h=50.716982 liq=489.9446 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.01, 2717.0), None, 66.0) down=(None, (0.99, 2717.0), 0)
+hype-updown-15m-1797512400       vol24h=23.843077 liq=435.2256 fee={'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.2} up=((0.52, 5.0), (0.48, 44.0), 44.0) down=((0.52, 44.0), (0.48, 5.0), 102.0)
+hype-updown-4h-1797508800        -- none
+EVENT btc-updown-1d-1797440400 65256.731513
+EVENT btc-updown-5m-1797512400 46590.110131
+EVENT eth-updown-1d-1797440400 17509.797805
+EVENT sol-updown-1d-1797440400 9511.121873
+EVENT usa500-up-or-down-on-december-17-2026 4693.059749
+EVENT eth-updown-5m-1797512400 3716.428852
+EVENT nvda-up-or-down-on-december-17-2026 3344.432973
+EVENT btc-updown-15m-1797512400 2784.470159
+EVENT btc-updown-1h-1797512400 2182.049066
+EVENT xauusd-up-or-down-on-december-17-2026 1840.837842
+EVENT bnb-updown-1d-1797440400 1340.826587
+EVENT eth-updown-1h-1797512400 1293.359834
+EVENT xau-updown-15m-1797588900 966.08077
+EVENT eth-updown-15m-1797512400 961.98493
+EVENT sol-updown-5m-1797512400 943.862903
+EVENT xrp-updown-5m-1797512400 876.00131
+EVENT btc-updown-5m-1797512700 740.02249
+EVENT sol-updown-4h-1797512400 678.874232
+EVENT usa500-up-or-down-on-december-16-2026 481.23
+EVENT eth-updown-4h-1797512400 447.973897
+EVENT btc-updown-4h-1797512400 411.903484
+EVENT bnb-updown-5m-1797512400 408.340172
+EVENT xagusd-up-or-down-on-december-17-2026 390.209966
+EVENT sol-updown-15m-1797512400 362.601839
+EVENT googl-up-or-down-on-december-17-2026 355.761187
+EVENT mu-up-or-down-on-december-17-2026 305
+EVENT btc-updown-15m-1797519600 300
+EVENT usa500-etf-closes-above-on-december-17-2026 260
+EVENT btc-updown-1d-1797526800 205.882353
+EVENT sol-updown-1h-1797526800 200
+EVENT doge-updown-1d-1797440400 188.004
+EVENT doge-updown-5m-1797512400 178.283911
+EVENT tsla-up-or-down-on-december-17-2026 175.3808
+EVENT xrp-updown-15m-1797512400 151.913494
+EVENT hood-up-or-down-on-december-17-2026 150.109888
+EVENT hype-updown-5m-1797512400 146.48042
+EVENT eth-updown-5m-1797575100 143.747452
+EVENT eth-updown-5m-1797512700 127.871101
+EVENT coin-up-or-down-on-december-17-2026 127.44
+EVENT xrp-updown-1d-1797440400 95.867925
+EVENT doge-updown-15m-1797512400 83.12262
+EVENT btc-updown-5m-1797540600 78.425687
+EVENT xau-updown-15m-1797512400 70.164299
+EVENT amzn-up-or-down-on-december-17-2026 66
+EVENT xrp-updown-1h-1797512400 66
+EVENT meta-up-or-down-on-december-17-2026 62.4
+EVENT ewy-up-or-down-on-december-17-2026 52
+EVENT doge-updown-1h-1797512400 51
+EVENT btc-updown-15m-1797513300 39.21569
+EVENT xau-updown-15m-1797543900 39
+EVENT xag-updown-15m-1797543900 39
+EVENT btc-updown-5m-1797564000 37.644706
+EVENT sol-updown-5m-1797512700 36.316193
+EVENT hsi-up-or-down-on-december-17-2026 35
+EVENT nik-up-or-down-on-december-17-2026 35
+EVENT eth-updown-5m-1797528300 34
+EVENT bnb-updown-15m-1797512400 33.883861
+EVENT hype-updown-15m-1797512400 32.256869
+EVENT msft-up-or-down-on-december-17-2026 30
+EVENT bnb-updown-4h-1797512400 27.625236
