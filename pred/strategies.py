@@ -77,18 +77,25 @@ class FavWithGap:
 
 
 class GapFilter:
+    """Last `seconds`: buy the side BTC is on when it has moved more than `gap` dollars since the round opened.
+    Measured on Coinbase BTC-USD vs its own price in the first seconds (Coinbase vs Chainlink can differ $20-80,
+    so comparing Coinbase directly with the price to beat picked the wrong side)."""
+    kind = "real"
+
     def __init__(self, sid, gap, seconds=15):
         self.id, self.gap, self.seconds = sid, gap, seconds
-        self.label = f"Aakhri {seconds}s, BTC price-to-beat se ${gap}+ door: us taraf"
-        self.kind = "real"
+        self.label = f"Aakhri {seconds}s, BTC round ke open se ${gap}+ chala: us taraf (koi price limit nahi)"
+        self._rid, self._open = None, []
 
     def should_enter(self, snap, rnd):
-        ptb = rnd.get("ptb")
-        # Chainlink is in USD; Binance BTCUSDT can sit $20-80 away from it, so prefer a USD price
-        btc = next((snap.get(k) for k in ("cl", "usd", "spot") if snap.get(k) is not None), None)
-        if snap["tr"] > self.seconds or ptb is None or btc is None:
+        if rnd["id"] != self._rid:
+            self._rid, self._open = rnd["id"], []
+        u = snap.get("usd")
+        if u is not None and snap["tr"] >= 290:
+            self._open.append(u)
+        if snap["tr"] > self.seconds or not self._open or u is None:
             return None
-        d = btc - ptb
+        d = u - sum(self._open) / len(self._open)
         if abs(d) <= self.gap:
             return None
         return "UP" if d > 0 else "DOWN"
