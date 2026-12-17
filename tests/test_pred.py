@@ -65,6 +65,11 @@ check(sim.simulate_round(S["ALWAYS_DOWN"], r, snaps, 1, 1.5)["sig_tr"] > 295, "A
 rb = [sim.simulate_round(S["RANDOM_BASELINE"], make_round(start=1_800_000_000 + 300 * i), None or sim.snaps_of(make_round(start=1_800_000_000 + 300 * i)), 1, 1.5) for i in range(40)]
 check(all(x["sig_tr"] <= 150 for x in rb) and 5 < sum(x["side"] == "UP" for x in rb) < 35, "RANDOM_BASELINE: t=150, mixed sides")
 
+t5 = sim.simulate_round(S["LAST30_FAV_95_GAP100"], r, snaps, 1, 1.5)
+check(t5 is None, "GAP100 skips when BTC is only ~$60 past the line")
+far = dict(make_round(up_path=path), ptb=49800.0)
+check(sim.simulate_round(S["LAST30_FAV_95_GAP100"], far, sim.snaps_of(far), 1, 1.5)["side"] == "UP", "GAP100 trades when BTC is $200+ past the line")
+
 # data quality
 check(not sim.check_round(make_round(skip=range(100, 140)))[0], "round with a 40 s hole is excluded")
 check(not sim.check_round(dict(r, result=None))[0], "round without official result is excluded")

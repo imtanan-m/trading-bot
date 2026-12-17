@@ -33,6 +33,28 @@ class LastSecondsFav:
         return _fav(snap, self.thr)
 
 
+class FavWithGap:
+    """Favourite at >= thr in the last `seconds`, AND BTC already >= `gap` dollars past the price to beat
+    on that same side (safer: a small wiggle near the line cannot flip it)."""
+    kind = "real"
+
+    def __init__(self, sid, seconds, thr, gap, label):
+        self.id, self.seconds, self.thr, self.gap, self.label = sid, seconds, thr, gap, label
+
+    def should_enter(self, snap, rnd):
+        if snap["tr"] > self.seconds:
+            return None
+        side = _fav(snap, self.thr)
+        ptb = rnd.get("ptb")
+        btc = next((snap.get(k) for k in ("cl", "usd", "spot") if snap.get(k) is not None), None)
+        if side is None or ptb is None or btc is None:
+            return None
+        d = btc - ptb
+        if (side == "UP" and d >= self.gap) or (side == "DOWN" and -d >= self.gap):
+            return side
+        return None
+
+
 class GapFilter:
     def __init__(self, sid, gap, seconds=15):
         self.id, self.gap, self.seconds = sid, gap, seconds
@@ -78,6 +100,7 @@ STRATEGIES = [
     LastSecondsFav("LAST10_FAV_97", 10, 0.97, "Aakhri 10s, jis side ka ask >= 0.97 (aap ka idea)"),
     LastSecondsFav("LAST10_FAV_90", 10, 0.90, "Aakhri 10s, ask >= 0.90"),
     LastSecondsFav("LAST30_FAV_95", 30, 0.95, "Aakhri 30s, ask >= 0.95"),
+    FavWithGap("LAST30_FAV_95_GAP100", 30, 0.95, 100, "Aakhri 30s, ask >= 0.95 aur BTC line se $100+ door (safe)"),
     GapFilter("GAP_FILTER_20", 20),
     GapFilter("GAP_FILTER_50", 50),
     GapFilter("GAP_FILTER_100", 100),
