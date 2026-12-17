@@ -155,8 +155,8 @@ details p,details li{color:var(--mute);max-width:70ch}
     <table id="tbl"><thead><tr>
       <th data-k="label">Strategy</th><th class="r" data-k="fills">Trades</th><th class="r" data-k="win_rate">Win rate</th>
       <th class="r" data-k="breakeven">Break-even</th><th class="r" data-k="avg_entry">Avg entry</th><th class="r" data-k="pnl">Net P&amp;L</th>
-      <th class="r" data-k="roi">ROI</th><th class="r" data-k="worst">Sab se bara loss</th><th class="r" data-k="max_dd">Max drawdown</th>
-      <th class="r" data-k="lose_streak">Haar ka silsila</th><th data-k="vrank">Faisla</th></tr></thead><tbody id="tbody"></tbody></table>
+      <th class="r" data-k="roi" title="Net P&amp;L ÷ kul lagaye gaye paise (sab trades ka jor)">ROI (per trade)</th><th class="r" data-k="worst">Sab se bara loss</th><th class="r" data-k="max_dd">Max drawdown</th>
+      <th class="r" data-k="losses">Kul haar</th><th class="r" data-k="lose_streak">Lagatar haar (max)</th><th data-k="vrank">Faisla</th></tr></thead><tbody id="tbody"></tbody></table>
   </section>
 
   <h2>Data ki quality</h2>
@@ -214,12 +214,12 @@ function metricsFor(s){
       w+=won;sp+=T.spent[i];sh+=T.shares[i];fee+=f;eq+=p;curve.push(eq);peak=Math.max(peak,eq);dd=Math.min(dd,eq-peak);worst=Math.min(worst,p);st=won?0:st+1;bst=Math.max(bst,st)}
     const m={fills:n,signals:s.m_pct.signals,nofill:s.m_pct.nofill,partial:s.m_pct.partial,exact:true,curve};
     if(n)Object.assign(m,{wins:w,win_rate:w/n,ci:wilson(w,n),avg_entry:pe/sp,breakeven:pb/sp,pnl:eq,roi:eq/(sp+fee),worst,max_dd:dd,lose_streak:bst});
-    m.v=verdict(m);return m}
+    if(n)m.losses=n-w;m.v=verdict(m);return m}
   const g=s.grid[`${SET.lat}|${SET.stake}`]||[0,0,0,0,0,0,0];const [sig,n,w,sp,ws,fb,sh]=g;
   const m={fills:n,signals:sig,nofill:sig-n,exact:false};
   if(n){const fee=SET.mode==='poly'?fb*RES.settings.poly_fee_rate:sp*SET.fee/100;
     Object.assign(m,{wins:w,win_rate:w/n,ci:wilson(w,n),avg_entry:sp/sh,breakeven:(sp+fee)/sh,pnl:ws-sp-fee,roi:(ws-sp-fee)/(sp+fee)})}
-  m.v=verdict(m);return m}
+  if(n)m.losses=n-w;m.v=verdict(m);return m}
 
 /* ---------------- rendering ---------------- */
 const VLAB={yes:['yes','Haan, munafa'],no:['no','Nahi'],wait:['wait','Data kam'],unclear:['wait','Abhi saaf nahi'],none:['wait','Koi trade nahi']};
@@ -237,7 +237,7 @@ function render(){if(!RES)return;
       <td class="r"><b class="${c}">${pct(m.win_rate)}</b>${m.ci&&m.ci[0]!=null?`<br><span class="ci">95%: ${pct(m.ci[0],0)}–${pct(m.ci[1],0)}</span>`:''}</td>
       <td class="r">${pct(m.breakeven)}</td><td class="r">${fmt(m.avg_entry,3)}</td>
       <td class="r ${m.pnl>0?'up':m.pnl<0?'down':''}"><b>${usd(m.pnl)}</b></td><td class="r">${m.roi==null?'—':(m.roi*100).toFixed(1)+'%'}</td>
-      <td class="r">${m.exact?usd(m.worst):'—'}</td><td class="r">${m.exact?usd(m.max_dd):'—'}</td><td class="r">${m.exact?m.lose_streak??'—':'—'}</td>
+      <td class="r">${m.exact?usd(m.worst):'—'}</td><td class="r">${m.exact?usd(m.max_dd):'—'}</td><td class="r">${m.losses??'—'}</td><td class="r">${m.exact?m.lose_streak??'—':'—'}</td>
       <td><span class="chip ${cls}">${lab}</span></td></tr>`}).join('');
   const def=SET.stake==RES.settings.stake&&SET.lat==RES.settings.latency;
   $('#setnote').textContent=(def?'':'Is stake/latency pe sirf jama-shuda hisaab (loss, drawdown, trade list default settings pe hain). ')+
