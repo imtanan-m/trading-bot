@@ -59,6 +59,47 @@ class LastSecondsBand:
         return None
 
 
+class FavSafeZ:
+    """Favourite in a price band in the last `seconds`, but only when BTC/ETH is far from the line compared with how
+    much it still can move: z = distance since the round opened / (1-second volatility x sqrt(seconds left)).
+    Learned from the losses (21 Dec): most losing favourites were bought with z < 1, i.e. the coin was close enough
+    to the line that a normal wiggle could flip it; with z >= 2 the favourites won clearly more often than their price."""
+    kind = "real"
+
+    def __init__(self, sid, seconds, lo, hi, zmin, label):
+        self.id, self.seconds, self.lo, self.hi, self.zmin, self.label = sid, seconds, lo, hi, zmin, label
+        self._rid, self._open, self._u = None, [], []
+
+    def should_enter(self, snap, rnd):
+        rid = (rnd["id"], rnd["start"], rnd["end"], id(rnd))
+        if rid != self._rid:
+            self._rid, self._open, self._u = rid, [], []
+        u = snap.get("usd")
+        if u is None:
+            return None
+        self._u.append(u)
+        if snap["tr"] >= dur(rnd) - 10:
+            self._open.append(u)
+        if snap["tr"] > self.seconds or not self._open or len(self._u) < 30:
+            return None
+        side = None
+        for sd, a in (("UP", snap.get("ua")), ("DOWN", snap.get("da"))):
+            if a is not None and self.lo <= a < self.hi:
+                side = sd
+        if side is None:
+            return None
+        w = self._u[-61:]
+        ch = [y - x for x, y in zip(w, w[1:])]
+        m = sum(ch) / len(ch)
+        vol = (sum((c - m) ** 2 for c in ch) / len(ch)) ** 0.5
+        if vol <= 0:
+            return None
+        o = sum(self._open) / len(self._open)
+        dist = (u - o) * (1 if side == "UP" else -1)
+        z = dist / (vol * max(snap["tr"], 1) ** 0.5)
+        return side if z >= self.zmin else None
+
+
 class FavWithGap:
     """Favourite at >= thr in the last `seconds`, AND BTC has moved >= `gap` dollars since the round opened,
     in that same direction. The move is measured on Coinbase BTC-USD against Coinbase's own price in the
@@ -146,6 +187,9 @@ STRATEGIES = [
     LastSecondsBand("LAST60_FAV_85_95", 60, 0.85, 0.95, "Aakhri 60s, favourite 0.85-0.95 pe (naya, 17 Dec)"),
     LastSecondsBand("LAST60_FAV_95_98", 60, 0.95, 0.98, "Aakhri 60s, favourite 0.95-0.98 pe (naya, 17 Dec)"),
     LastSecondsBand("LAST30_FAV_80_90", 30, 0.80, 0.90, "Aakhri 30s, favourite 0.80-0.90 pe (naya, 17 Dec)"),
+    FavSafeZ("SAFE_Z2_FAV_85_95", 60, 0.85, 0.95, 2.0, "Aakhri 60s, favourite 0.85-0.95, sirf jab coin line se kaafi door ho (z>=2) (naya, 21 Dec)"),
+    FavSafeZ("SAFE_Z2_FAV_90_95", 60, 0.90, 0.95, 2.0, "Aakhri 60s, favourite 0.90-0.95, sirf jab z>=2 (naya, 21 Dec)"),
+    FavSafeZ("SAFE_Z2_FAV_95_98", 60, 0.95, 0.98, 2.0, "Aakhri 60s, favourite 0.95-0.98, sirf jab z>=2 (naya, 21 Dec)"),
     FavWithGap("LAST30_FAV_95_GAP50", 30, 0.95, 50, "Aakhri 30s, ask >= 0.95 aur BTC round ke open se $50+ door"),
     FavWithGap("LAST60_FAV_95_GAP100", 60, 0.95, 100, "Aakhri 60s, ask >= 0.95 aur BTC round ke open se $100+ door"),
     GapFilter("GAP_FILTER_20", 20),

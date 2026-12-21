@@ -114,6 +114,15 @@ rb["trades"] = rb["trades"][:1]
 one = M["MAKER_BOTH_OPEN_STRICT"].simulate(rb, sim.snaps_of(rb), 100, 1.5)
 check(one["side"] == "UP" and one["fill"] == "partial", "one leg filled = a plain bet on that side")
 
+# SAFE_Z: only when the coin is far from the line compared with its recent wiggle
+calm = make_round(up_path=lambda tr: 0.92 if tr <= 60 else 0.6)        # steady climb, tiny wiggle -> high z
+zt = sim.simulate_round(S["SAFE_Z2_FAV_90_95"], calm, sim.snaps_of(calm), 100, 1.5)
+check(zt is not None and zt["side"] == "UP", "SAFE_Z trades when the move is big compared with the wiggle")
+wild = make_round(up_path=lambda tr: 0.92 if tr <= 60 else 0.6)
+for k, row in enumerate(wild["snaps"]):
+    row[11] = 50000 + (40 if k % 2 else -40)                           # +-40 jumps every second, no net move
+check(sim.simulate_round(S["SAFE_Z2_FAV_90_95"], wild, sim.snaps_of(wild), 100, 1.5) is None, "SAFE_Z skips when the coin sits near the line in a wild market")
+
 # data quality
 check(not sim.check_round(make_round(skip=range(100, 140)))[0], "round with a 40 s hole is excluded")
 check(not sim.check_round(dict(r, result=None))[0], "round without official result is excluded")
