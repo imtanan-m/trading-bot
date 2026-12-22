@@ -1,0 +1,3 @@
+USDT symbols 800 not trading 262
+symbols with data 800 rows 887028
+funding rows {'BTC': 7578, 'ETH': 7578, 'SOL': 6883, 'BNB': 7457, 'XRP': 7562, 'DOGE': 7004, 'ADA': 7522, 'LINK': 7529, 'AVAX': 6781, 'LTC': 7553}
