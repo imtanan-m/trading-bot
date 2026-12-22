@@ -1,0 +1,4 @@
+bitstamp_btcusd 134527 2011-08-18 12:00 -> 2026-12-22 18:00 gaps 0 biggest h 0 zero-volume 6443
+bitstamp_ethusd 81963 2017-08-16 16:00 -> 2026-12-22 18:00 gaps 0 biggest h 0 zero-volume 35
+binance_btcusdt 81823 2017-08-17 04:00 -> 2026-12-22 18:00 gaps 28 biggest h 34.0 zero-volume 4
+binance_ethusdt 81823 2017-08-17 04:00 -> 2026-12-22 18:00 gaps 28 biggest h 34.0 zero-volume 6
