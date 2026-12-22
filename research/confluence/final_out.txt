@@ -1,0 +1,70 @@
+##### bitstamp_btcusd
+-- 2012-01-01 -> 2022-01-01 | HOLD x10431.75 DD=-85%
+   A trend (let winners run)        n= 141 win=  52% x  3826.61 CAGR= 128.2% DD=  -50% PF=5.08 Sh=1.94
+   A + 2% risk sizing               n= 141 win=  52% x    24.91 CAGR=  37.9% DD=  -20% PF=5.71 Sh=1.94
+   B high win rate (2 ATR target)   n= 233 win=  81% x     5.10 CAGR=  17.7% DD=  -46% PF=1.50 Sh=0.71
+-- 2022-01-01 -> now | HOLD x0.97 DD=-67%
+   A trend (let winners run)        n=  81 win=  33% x     1.30 CAGR=   5.4% DD=  -27% PF=1.30 Sh=0.35
+   A + 2% risk sizing               n=  81 win=  33% x     1.30 CAGR=   5.4% DD=  -13% PF=1.54 Sh=0.55
+   B high win rate (2 ATR target)   n=  84 win=  75% x     1.29 CAGR=   5.2% DD=  -29% PF=1.27 Sh=0.39
+##### bitstamp_ethusd
+-- 2018-01-01 -> 2022-01-01 | HOLD x5.12 DD=-94%
+   A trend (let winners run)        n=  57 win=  44% x    13.51 CAGR=  91.8% DD=  -41% PF=3.26 Sh=1.52
+   A + 2% risk sizing               n=  57 win=  44% x     2.26 CAGR=  22.6% DD=  -10% PF=3.98 Sh=1.56
+   B high win rate (2 ATR target)   n=  80 win=  79% x     3.38 CAGR=  35.6% DD=  -30% PF=1.81 Sh=0.95
+-- 2022-01-01 -> now | HOLD x0.40 DD=-76%
+   A trend (let winners run)        n=  72 win=  28% x     0.78 CAGR=  -4.8% DD=  -52% PF=1.00 Sh=-0.05
+   A + 2% risk sizing               n=  72 win=  28% x     1.12 CAGR=   2.3% DD=  -16% PF=1.25 Sh=0.29
+   B high win rate (2 ATR target)   n=  82 win=  62% x     0.48 CAGR= -13.6% DD=  -60% PF=0.73 Sh=-0.48
+##### binance_btcusdt
+-- 2022-01-01 -> now | HOLD x0.97 DD=-67%
+   A trend (let winners run)        n=  78 win=  36% x     1.51 CAGR=   8.6% DD=  -25% PF=1.44 Sh=0.48
+   A + 2% risk sizing               n=  78 win=  36% x     1.39 CAGR=   6.9% DD=  -12% PF=1.72 Sh=0.68
+   B high win rate (2 ATR target)   n=  84 win=  75% x     1.22 CAGR=   4.1% DD=  -29% PF=1.21 Sh=0.32
+##### binance_ethusdt
+-- 2022-01-01 -> now | HOLD x0.40 DD=-76%
+   A trend (let winners run)        n=  74 win=  28% x     1.01 CAGR=   0.2% DD=  -42% PF=1.13 Sh=0.14
+   A + 2% risk sizing               n=  74 win=  28% x     1.18 CAGR=   3.3% DD=  -15% PF=1.38 Sh=0.42
+   B high win rate (2 ATR target)   n=  83 win=  61% x     0.51 CAGR= -12.8% DD=  -63% PF=0.76 Sh=-0.40
+##### yearly, bitstamp, A | A risk | B | hold
+btc 2012       65%       30%       10%      189%
+btc 2013     2175%      130%       44%     5429%
+btc 2014       31%       10%      -14%      -56%
+btc 2015       95%       44%       40%       34%
+btc 2016       94%       62%       11%      124%
+btc 2017      328%       58%       84%     1336%
+btc 2018      -14%       -2%      -36%      -73%
+btc 2019       82%       39%       27%       94%
+btc 2020       73%       33%        8%      304%
+btc 2021       76%       14%       48%       59%
+btc 2022      -10%       -3%        3%      -64%
+btc 2023       27%       27%       15%      156%
+btc 2024       24%       10%       22%      121%
+btc 2025        2%        0%      -14%       -6%
+btc 2026       -9%       -4%        4%      -48%
+eth 2018       50%        6%       61%      -82%
+eth 2019       73%       18%      -12%       -2%
+eth 2020      179%       53%       34%      473%
+eth 2021       86%       17%       78%      399%
+eth 2022      -26%       -6%       -9%      -67%
+eth 2023      -16%        1%      -15%       91%
+eth 2024       33%       15%       -2%       46%
+eth 2025       18%       10%      -19%      -11%
+eth 2026      -20%       -7%      -21%      -50%
+##### how many confirmations are needed (rest of A same)  before-2022 | 2022+
+1 btc n= 245 win=  25% x     1.70 CAGR=  11.3% DD=  -44% PF=1.32 Sh=0.49 || eth n= 249 win=  22% x     1.40 CAGR=   7.1% DD=  -54% PF=1.22 Sh=0.37
+2 btc n= 239 win=  26% x     2.24 CAGR=  17.6% DD=  -40% PF=1.46 Sh=0.67 || eth n= 249 win=  24% x     1.63 CAGR=  10.4% DD=  -47% PF=1.26 Sh=0.44
+3 btc n= 235 win=  25% x     1.90 CAGR=  13.7% DD=  -34% PF=1.37 Sh=0.58 || eth n= 243 win=  22% x     1.30 CAGR=   5.4% DD=  -53% PF=1.20 Sh=0.33
+4 btc n= 258 win=  24% x     1.36 CAGR=   6.4% DD=  -32% PF=1.21 Sh=0.36 || eth n= 255 win=  23% x     0.94 CAGR=  -1.2% DD=  -53% PF=1.09 Sh=0.15
+5 btc n= 215 win=  24% x     1.22 CAGR=   4.1% DD=  -37% PF=1.17 Sh=0.28 || eth n= 219 win=  24% x     0.96 CAGR=  -0.9% DD=  -50% PF=1.10 Sh=0.15
+6 btc n= 168 win=  26% x     1.52 CAGR=   8.8% DD=  -28% PF=1.29 Sh=0.44 || eth n= 165 win=  25% x     1.12 CAGR=   2.3% DD=  -47% PF=1.17 Sh=0.24
+7 btc n= 152 win=  28% x     1.42 CAGR=   7.4% DD=  -31% PF=1.27 Sh=0.40 || eth n= 134 win=  28% x     1.51 CAGR=   8.7% DD=  -48% PF=1.31 Sh=0.41
+8 btc n= 119 win=  31% x     1.51 CAGR=   8.6% DD=  -28% PF=1.35 Sh=0.45 || eth n= 103 win=  25% x     1.07 CAGR=   1.3% DD=  -43% PF=1.17 Sh=0.19
+9 btc n= 103 win=  34% x     1.42 CAGR=   7.3% DD=  -25% PF=1.32 Sh=0.41 || eth n=  89 win=  27% x     0.87 CAGR=  -2.8% DD=  -42% PF=1.06 Sh=0.04
+10 btc n=  81 win=  33% x     1.30 CAGR=   5.4% DD=  -27% PF=1.30 Sh=0.35 || eth n=  72 win=  28% x     0.78 CAGR=  -4.8% DD=  -52% PF=1.00 Sh=-0.05
+11 btc n=  72 win=  35% x     1.28 CAGR=   5.1% DD=  -26% PF=1.30 Sh=0.34 || eth n=  62 win=  31% x     1.01 CAGR=   0.2% DD=  -44% PF=1.14 Sh=0.13
+##### costs x2: {'btc': 'n=  81 win=  31% x     1.02 CAGR=   0.4% DD=  -31% PF=1.11 Sh=0.13', 'eth': 'n=  72 win=  25% x     0.63 CAGR=  -8.8% DD=  -55% PF=0.90 Sh=-0.21'}
+##### random entries with same number/length of trades, 2022+ (2000 runs)
+bitstamp_btcusd strategy x1.30 random median x0.68 beats 91.6% of random
+bitstamp_ethusd strategy x0.78 random median x0.62 beats 64.7% of random
+top-50 old settings on 2022+: profitable btc 90% eth 50% median CAGR btc 7.4% eth -0.1%
