@@ -481,6 +481,11 @@ class Recorder:
 
     def run(self):
         threading.Thread(target=self.snap_loop, daemon=True).start()
+        self.meme = None
+        if os.environ.get("MEME", "1") == "1":
+            from pred.meme import MemeCollector
+            self.meme = MemeCollector(RUN_ID, lambda: self.handed_over)
+            threading.Thread(target=self.meme.loop, daemon=True).start()
         self.load_history()
         threading.Thread(target=self.slow_loop, daemon=True).start()
         while True:
@@ -495,6 +500,8 @@ class Recorder:
             self.push_data()
         except Exception as e:
             log("final push failed", e)
+        if self.meme:
+            self.meme.final_save()
         log("recorder finished")
 
 

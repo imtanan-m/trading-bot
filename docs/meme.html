@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memecoin test (Paper) · Paper Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.paperband{position:sticky;top:0;z-index:30;background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;
+  padding:calc(5px + env(safe-area-inset-top)) 10px 5px;letter-spacing:.2px}
+.top{border-bottom:1px solid var(--grid2);padding:10px 16px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px;font-weight:750;font-stretch:115%;letter-spacing:-.2px}
+.back{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:4px 10px;background:var(--sheet);font-size:14px}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.sync b{font-weight:600;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+h2{font-size:13.5px;font-weight:650;color:var(--mute);margin:26px 0 10px}
+.panel{background:var(--sheet);border:1px solid var(--grid2);border-radius:var(--rad);box-shadow:var(--shadow)}
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px,16px 16px;background-position:-1px -1px}
+
+.hero{padding:16px 18px}
+.hero .big{font-size:clamp(20px,5vw,28px);font-weight:740;font-stretch:112%;line-height:1.2;margin:0 0 6px;max-width:36ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--grid2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td.r,th.r{text-align:right}
+td:first-child{white-space:normal;min-width:150px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:10px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2)}
+.stats b{display:block;font-size:17px;font-weight:720}
+.stats span{font-size:12px;color:var(--mute)}
+details{border-top:1px solid var(--grid2);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);max-width:70ch}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pick button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--mute)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+</style>
+</head>
+<body>
+<div class="paperband" role="note">PAPER MODE — no real money · koi asli order nahi lagta</div>
+<header class="top"><div class="top-in">
+  <a class="back" href="predictions.html">‹ Predictions</a>
+  <h1>Memecoin sniping test</h1>
+  <div class="sync" id="sync">Load ho raha hai…</div>
+</div></header>
+<main>
+  <section class="panel hero" id="hero"><p class="big">Data jama ho raha hai…</p>
+    <p class="mute" style="margin:0">Har 2 minute mein Solana ke 20 naye coins note hote hain. Har coin ka nateeja 6 ghante baad aata hai, is liye pehle nateeje ~6 ghante mein dikhenge.</p></section>
+  <div class="stats panel" id="stats" style="margin-top:14px"></div>
+  <h2>Strategies (har trade 10 USDT)</h2>
+  <section class="panel tw"><table><thead><tr><th>Strategy</th><th class="r">Trades</th><th class="r">Jeet</th>
+    <th class="r">Net P&amp;L</th><th class="r">Avg trade</th><th class="r">Sab se bara faida</th><th class="r">Rug pulls</th><th class="r">Max drawdown</th></tr></thead>
+    <tbody id="tbody"></tbody></table></section>
+  <h2>Aakhri trades</h2>
+  <div class="pick" id="pick"></div>
+  <section class="panel tw"><table><thead><tr><th>Coin</th><th>Dekha (PKT)</th><th class="r">Nateeja</th><th>Kyun nikle</th><th class="r">Sab se ooncha (x)</th></tr></thead>
+    <tbody id="trades"></tbody></table></section>
+  <h2>Ye kaise kaam karta hai</h2>
+  <section class="panel" style="padding:4px 14px">
+    <details><summary>Data kahan se</summary><p>GeckoTerminal ki public API se har 2 minute Solana ke 20 sab se naye pools (zyada tar pump.fun) note hote hain, us waqt ki liquidity, buyers/sellers aur token ki safety info (mint/freeze authority, honeypot, developer ke paas kitna) ke saath. 6 ghante baad us coin ki har minute ki asli qeemat (candles) download hoti hai.</p></details>
+    <details><summary>Trade ka hisaab</summary><p>Coin dekhne ke 30 second baad khareed (aage ka data dekhe bina). Har taraf ~1.5% fee + tip, aur pool chhota ho to qeemat pe asar (price impact) bhi. Take-profit, stop-loss ya 6 ghante baad bechna. Agar ek minute mein qeemat 80% se zyada gir jaye (rug pull) to stop kaam nahi karta, nuqsan wahin tak.</p></details>
+    <details><summary>Kya yaad rakhna hai</summary><p>Memecoins mein bohot kam coins bohot upar jate hain, baaki zyada tar doob jate hain. Isi liye "sab se bara faida" column dekh kar dhoka na khayein: asal sawal ye hai ke Net P&amp;L plus mein hai ya nahi.</p></details>
+  </section>
+  <p class="mute" style="font-size:12.5px;margin-top:24px">Sirf paper test. Koi wallet, key ya order code nahi.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const Q=new URLSearchParams(location.search),MOCK=Q.has('mock');
+const OWNER=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'imtanan-m';
+const REPO=location.hostname.endsWith('github.io')?location.pathname.split('/')[1]:'trading-bot';
+const URL_=`https://raw.githubusercontent.com/${OWNER}/${REPO}/meme-live/meme.json`;
+let D=null,SEL=null;
+const usd=x=>x==null?'—':(x>=0?'+':'−')+'$'+Math.abs(x).toFixed(2);
+const pct=x=>x==null?'—':(x>=0?'+':'−')+Math.abs(x*100).toFixed(0)+'%';
+const tPK=s=>new Date(s*1000).toLocaleString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
+const ago=s=>{const d=Date.now()/1000-s;return d<5400?Math.round(d/60)+' min pehle':Math.round(d/3600)+' ghante pehle'};
+const WHY={tp:'Target mila',stop:'Stop-loss',rug:'Rug pull / crash','6h':'6 ghante pure'};
+function render(){
+  const S=D.strategies,best=S.filter(s=>s.m.trades).sort((a,b)=>b.m.pnl-a.m.pnl)[0];
+  $('#sync').innerHTML=`Update: <b>${ago(D.updated)}</b>`;
+  const tot=S[0].m.trades||0;
+  if(!D.pools_finished){$('#hero').innerHTML='<p class="big">Pehle coins ka nateeja ~6 ghante mein.</p><p class="mute" style="margin:0">Abhi '+D.pools_pending+' coins ka intezar ho raha hai.</p>'}
+  else{const pos=S.filter(s=>s.m.trades&&s.m.pnl>0);
+    $('#hero').innerHTML=`<p class="big">${pos.length?`${pos.map(s=>s.id).join(', ')} abhi plus mein.`:'Abhi koi strategy plus mein nahi.'}</p><p class="mute" style="margin:0">${D.pools_finished} coins ka poora nateeja aa chuka. ${best?`Sab se behtar: ${best.id}, ${best.m.trades} trades mein ${usd(best.m.pnl)}.`:''} Kam az kam 300 trades ke baad faisla karein.</p>`}
+  $('#stats').innerHTML=`<div><b>${D.pools_finished}</b><span>coins ka nateeja aaya</span></div><div><b>${D.pools_pending}</b><span>coins 6 ghante ke intezar mein</span></div><div><b>$${D.stake}</b><span>har trade</span></div><div><b>${(D.cost_side*100).toFixed(1)}%</b><span>fee har taraf (+ price impact)</span></div>`;
+  $('#tbody').innerHTML=S.map(s=>{const m=s.m;return `<tr><td><b>${s.id.replace(/_/g,' ')}</b><br><span class="mute" style="font-size:12px">${s.label}</span></td>
+    <td class="r">${m.trades||0}</td><td class="r">${m.trades?Math.round(m.win_rate*100)+'%':'—'}</td>
+    <td class="r ${m.pnl>0?'up':m.pnl<0?'down':''}"><b>${m.trades?usd(m.pnl):'—'}</b></td><td class="r">${m.trades?pct(m.avg_ret):'—'}</td>
+    <td class="r">${m.trades?pct(m.best):'—'}</td><td class="r">${m.trades?m.rugs:'—'}</td><td class="r">${m.trades?usd(m.max_dd):'—'}</td></tr>`}).join('');
+  if(!SEL)SEL=S[0].id;
+  $('#pick').innerHTML=S.map(s=>`<button data-s="${s.id}" aria-pressed="${s.id===SEL}">${s.id.replace(/_/g,' ')}</button>`).join('');
+  const cur=S.find(s=>s.id===SEL);
+  $('#trades').innerHTML=(cur.recent||[]).map(t=>`<tr><td>${(t.name||'').replace(/</g,'')}</td><td>${tPK(t.seen)}</td>
+    <td class="r ${t.ret>=0?'up':'down'}">${pct(t.ret)}</td><td>${WHY[t.why]||t.why}</td><td class="r">${t.peak?t.peak.toFixed(1)+'x':'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Abhi koi trade nahi.</td></tr>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#pick button');if(b){SEL=b.dataset.s;render()}});
+function mock(){const mk=(id,n,p)=>({id,label:'mock',m:{trades:n,wins:Math.round(n*.3),win_rate:.3,pnl:p,avg_ret:p/n/10,best:7.2,worst:-.99,max_dd:-80,rugs:Math.round(n*.2)},recent:[{name:'DOGE2 / SOL',seen:Date.now()/1000-30000,ret:1.85,why:'tp',peak:2.3},{name:'RUG / SOL',seen:Date.now()/1000-31000,ret:-.97,why:'rug',peak:1.1}]});
+  return{updated:Date.now()/1000-120,stake:10,cost_side:.015,pools_finished:812,pools_pending:180,strategies:[mk('SNIPE_ALL_2X',812,-1234),mk('SNIPE_SAFE_2X',41,35),mk('MOMENTUM_CHASE',60,-210)]}}
+async function load(){try{D=MOCK?mock():await (await fetch(URL_+'?t='+Date.now(),{cache:'no-store'})).json();render()}
+  catch(e){$('#sync').textContent='Recorder ka pehla update abhi nahi aaya (10 min tak lagte hain)'}}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
