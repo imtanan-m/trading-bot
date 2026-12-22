@@ -202,4 +202,9 @@ STRATEGIES = [
 
 from pred.maker import MAKER_STRATEGIES  # noqa: E402
 
-STRATEGIES += MAKER_STRATEGIES
+ALL_STRATEGIES = STRATEGIES + MAKER_STRATEGIES   # everything ever tested (kept for re-runs and tests)
+
+# Shown in the app (22 Dec): the ones that failed on new data were removed to keep the page clear.
+ACTIVE = ["LAST60_FAV_95_98", "LAST60_FAV_90_95", "LAST60_FAV_85_95", "LAST30_FAV_95",
+          "SAFE_Z2_FAV_95_98", "SAFE_Z2_FAV_90_95", "SAFE_Z2_FAV_85_95", "RANDOM_BASELINE"]
+STRATEGIES = [x for x in ALL_STRATEGIES if x.id in ACTIVE]

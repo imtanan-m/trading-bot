@@ -3,7 +3,7 @@ import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pred import sim  # noqa: E402
-from pred.strategies import STRATEGIES  # noqa: E402
+from pred.strategies import ALL_STRATEGIES as STRATEGIES  # noqa: E402
 
 ok = 0
 
