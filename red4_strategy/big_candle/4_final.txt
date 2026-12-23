@@ -1,0 +1,40 @@
+rounds 1743 agree 0.993689041881813 spread 0.013526346265199772
+OLD 6 candles 5/10                 bets 1634 win 53.5 (51.1-56.0) streak 8 months [52.1, 56.7, 54.3, 50.2, 55.2, 49.6, 57.1, 55.2]
+    cost 0.54: % stake 4 dd 99% | fixed 9 dd 100% | per $ +0.2% | 30d profit share 0.34 med 75 min 9
+    cost 0.55: % stake 1 dd 100% | fixed 4 dd 100% | per $ -1.6% | 30d profit share 0.24 med 60 min 7
+    cost 0.56: % stake 0 dd 100% | fixed 4 dd 100% | per $ -3.4% | 30d profit share 0.17 med 47 min 6
+OLD 6 candles single 5             bets 1632 win 53.5 (51.1-55.9) streak 8 months [52.1, 56.7, 54.3, 50.2, 54.9, 49.6, 57.1, 55.2]
+    cost 0.54: % stake 8 dd 96% | fixed 1 dd 100% | per $ -0.9% | 30d profit share 0.38 med 79 min 17
+    cost 0.55: % stake 2 dd 99% | fixed 3 dd 100% | per $ -2.7% | 30d profit share 0.21 med 63 min 15
+    cost 0.56: % stake 1 dd 100% | fixed 1 dd 100% | per $ -4.5% | 30d profit share 0.10 med 52 min 12
+NEW big candle single 0.02         bets 1936 win 56.4 (54.2-58.6) streak 12 months [52.0, 57.1, 49.6, 58.2, 55.6, 57.0, 57.9, 64.1]
+    cost 0.54: % stake 404 dd 51% | fixed 272 dd 49% | per $ +4.5% | 30d profit share 0.66 med 118 min 62
+    cost 0.55: % stake 196 dd 62% | fixed 199 dd 69% | per $ +2.6% | 30d profit share 0.52 med 107 min 57
+    cost 0.56: % stake 98 dd 70% | fixed 128 dd 91% | per $ +0.7% | 30d profit share 0.38 med 97 min 53
+    cost 0.57: % stake 50 dd 82% | fixed 0 dd 100% | per $ -1.0% | 30d profit share 0.28 med 88 min 49
+NEW big candle single 0.03         bets 1936 win 56.4 (54.2-58.6) streak 12 months [52.0, 57.1, 49.6, 58.2, 55.6, 57.0, 57.9, 64.1]
+    cost 0.54: % stake 635 dd 68% | fixed 359 dd 67% | per $ +4.5% | 30d profit share 0.62 med 123 min 47
+    cost 0.55: % stake 216 dd 78% | fixed 248 dd 96% | per $ +2.6% | 30d profit share 0.52 med 106 min 42
+    cost 0.56: % stake 77 dd 86% | fixed 3 dd 100% | per $ +0.7% | 30d profit share 0.38 med 92 min 37
+    cost 0.57: % stake 28 dd 94% | fixed 2 dd 100% | per $ -1.0% | 30d profit share 0.28 med 80 min 34
+NEW big candle single 0.05         bets 1936 win 56.4 (54.2-58.6) streak 12 months [52.0, 57.1, 49.6, 58.2, 55.6, 57.0, 57.9, 64.1]
+    cost 0.54: % stake 955 dd 89% | fixed 531 dd 94% | per $ +4.5% | 30d profit share 0.59 med 127 min 25
+    cost 0.55: % stake 163 dd 94% | fixed 4 dd 100% | per $ +2.6% | 30d profit share 0.48 med 99 min 21
+    cost 0.56: % stake 30 dd 98% | fixed 3 dd 100% | per $ +0.7% | 30d profit share 0.28 med 78 min 18
+    cost 0.57: % stake 6 dd 99% | fixed 1 dd 100% | per $ -1.0% | 30d profit share 0.28 med 62 min 15
+NEW 5/10                           bets 2530 win 55.8 (53.9-57.8) streak 12 months [50.0, 57.1, 51.2, 56.7, 55.4, 56.9, 57.5, 62.5]
+    cost 0.54: % stake 50 dd 99% | fixed 10 dd 100% | per $ +2.7% | 30d profit share 0.34 med 71 min 12
+    cost 0.55: % stake 3 dd 100% | fixed 9 dd 100% | per $ +0.9% | 30d profit share 0.31 med 48 min 8
+    cost 0.56: % stake 0 dd 100% | fixed 10 dd 100% | per $ -0.9% | 30d profit share 0.21 med 33 min 6
+side split side
+-1.0    0.550000
+ 1.0    0.578723
+Name: res, dtype: float64 after a lost bet, next round same side win:
+0.5422626788036411 769
+abs size of last candle %, median live 0.2971685997971596 signals/day 8.38012958963283
+new 1 64 cost mean 0.5585 se 0.0038 share<=.52 0.14 win cheap 0.5555555555555556 9 win dear 0.6111111111111112
+new 2 64 cost mean 0.5512 se 0.005 share<=.52 0.3 win cheap 0.6842105263157895 19 win dear 0.5681818181818182
+new 3 64 cost mean 0.5509 se 0.0073 share<=.52 0.3 win cheap 0.631578947368421 19 win dear 0.5909090909090909
+six 1 54 cost mean 0.5626 se 0.0064 share<=.52 0.09 win cheap 0.6 5 win dear 0.5
+six 2 54 cost mean 0.5407 se 0.0059 share<=.52 0.19 win cheap 0.6 10 win dear 0.4883720930232558
+six 3 54 cost mean 0.5465 se 0.0067 share<=.52 0.2 win cheap 0.6363636363636364 11 win dear 0.47619047619047616
