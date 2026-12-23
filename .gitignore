@@ -4,3 +4,5 @@ __pycache__/
 *.tmp
 research/confluence/bt.so
 __pycache__/
+red4_strategy/data/
+red4_strategy/results/trades_*
