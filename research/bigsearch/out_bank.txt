@@ -1,0 +1,28 @@
+live bets 826 win 491 streak 7 ties 1
+months ts         5      6        7        8       9       10       11      12
+mean    0.518   0.66    0.563    0.619   0.642   0.616    0.565   0.606
+size  110.000  94.00  119.000  118.000  95.000  99.000  124.000  66.000
+stake 0.01 cost 0.54: $100->224 dd 15% | 4wk profitable 0.83 worst 95 med 112 | weekends green 0.67
+stake 0.01 cost 0.555: $100->176 dd 17% | 4wk profitable 0.69 worst 92 med 109 | weekends green 0.67
+stake 0.01 cost 0.57: $100->140 dd 18% | 4wk profitable 0.66 worst 89 med 106 | weekends green 0.58
+stake 0.01 cost 0.58: $100->120 dd 19% | 4wk profitable 0.62 worst 88 med 104 | weekends green 0.58
+stake 0.01 cost 0.6: $100->91 dd 25% | 4wk profitable 0.52 worst 85 med 101 | weekends green 0.55
+stake 0.02 cost 0.54: $100->470 dd 29% | 4wk profitable 0.79 worst 90 med 125 | weekends green 0.67
+stake 0.02 cost 0.555: $100->290 dd 31% | 4wk profitable 0.69 worst 84 med 118 | weekends green 0.64
+stake 0.02 cost 0.57: $100->183 dd 34% | 4wk profitable 0.66 worst 79 med 112 | weekends green 0.58
+stake 0.02 cost 0.58: $100->137 dd 35% | 4wk profitable 0.62 worst 76 med 108 | weekends green 0.58
+stake 0.02 cost 0.6: $100->78 dd 45% | 4wk profitable 0.52 worst 71 med 101 | weekends green 0.55
+stake 0.03 cost 0.54: $100->918 dd 41% | 4wk profitable 0.79 worst 83 med 139 | weekends green 0.67
+stake 0.03 cost 0.555: $100->447 dd 44% | 4wk profitable 0.69 worst 76 med 127 | weekends green 0.64
+stake 0.03 cost 0.57: $100->226 dd 47% | 4wk profitable 0.62 worst 69 med 117 | weekends green 0.58
+stake 0.03 cost 0.58: $100->146 dd 48% | 4wk profitable 0.59 worst 66 med 111 | weekends green 0.58
+stake 0.03 cost 0.6: $100->64 dd 61% | 4wk profitable 0.52 worst 59 med 100 | weekends green 0.55
+stake 0.05 cost 0.54: $100->2844 dd 60% | 4wk profitable 0.72 worst 70 med 165 | weekends green 0.67
+stake 0.05 cost 0.555: $100->874 dd 63% | 4wk profitable 0.66 worst 60 med 143 | weekends green 0.61
+stake 0.05 cost 0.57: $100->285 dd 66% | 4wk profitable 0.62 worst 52 med 125 | weekends green 0.58
+stake 0.05 cost 0.58: $100->139 dd 69% | 4wk profitable 0.55 worst 47 med 114 | weekends green 0.58
+stake 0.05 cost 0.6: $100->36 dd 82% | 4wk profitable 0.48 worst 40 med 97 | weekends green 0.52
+2017-24 8328 59.9 [np.float64(58.8), np.float64(60.9)]
+2025->now 2624 58.2 [np.float64(56.3), np.float64(60.1)]
+live 825 59.5 [np.float64(56.1), np.float64(62.8)]
+bets to confirm vs cost .555 (95%,80% power) 1180.7775000000042

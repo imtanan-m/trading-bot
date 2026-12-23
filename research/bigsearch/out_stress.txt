@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/claude/trading-bot/research/bigsearch/stress.py", line 2, in <module>
+    src=open("search.py").read(); exec(src.split("# 1 trend following")[0].replace("os.path.dirname(os.path.abspath(__file__))",'"/home/claude/trading-bot/research/bigsearch"'))
+        ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'search.py'
