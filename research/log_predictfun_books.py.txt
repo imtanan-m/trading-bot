@@ -1,0 +1,20 @@
+revisions 12
+2e6d0f58 20 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-12-13.jsonl.gz']
+2026-12-13 rounds 291
+cd8a9f6e 20 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-12-09.jsonl.gz']
+2026-12-09 rounds 291
+eb9d9615 19 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-12-09.jsonl.gz']
+fb9bc5e5 19 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-12-09.jsonl.gz']
+1a155423 14 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-12-09.jsonl.gz']
+2ff91328 13 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-30.jsonl.gz']
+2026-11-30 rounds 291
+a28d6d54 13 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-30.jsonl.gz']
+2fe317f3 13 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-29.jsonl.gz']
+2026-11-29 rounds 291
+68f66397 13 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-10-18.jsonl.gz']
+2026-10-18 rounds 291
+8d9af3f9 14 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-10-18.jsonl.gz']
+36009edc 14 ['predict-fun-data-samples/data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-09-08.jsonl.gz']
+2026-09-08 rounds 291
+30e9d06f 1 []
+days ['2026-09-08', '2026-10-18', '2026-11-29', '2026-11-30', '2026-12-09', '2026-12-13']
