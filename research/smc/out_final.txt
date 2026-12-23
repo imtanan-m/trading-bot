@@ -1,0 +1,47 @@
+BEST n2499 win 36% avg +0.300R pf 1.67 | exam n893 win 35% avg +0.110R pf 1.24
+years R {2019: 99, 2020: 215, 2021: 170, 2022: 115, 2023: 48, 2024: 102, 2025: 18, 2026: 80}
+coin (all | exam)
+   ADA n311 win 39% avg +0.273R pf 1.68 | n111 win 39% avg +0.005R pf 1.01
+   BNB n317 win 37% avg +0.256R pf 1.59 | n100 win 28% avg +0.052R pf 1.11
+   BTC n370 win 36% avg +0.349R pf 1.76 | n118 win 34% avg +0.191R pf 1.37
+   DOGE n273 win 33% avg +0.537R pf 2.11 | n109 win 39% avg +0.103R pf 1.23
+   ETH n363 win 34% avg +0.263R pf 1.58 | n130 win 36% avg +0.161R pf 1.34
+   LINK n309 win 37% avg +0.192R pf 1.44 | n104 win 33% avg +0.088R pf 1.20
+   SOL n226 win 38% avg +0.244R pf 1.56 | n112 win 33% avg +0.083R pf 1.19
+   XRP n330 win 35% avg +0.295R pf 1.65 | n109 win 36% avg +0.174R pf 1.40
+side
+   1 n1295 win 37% avg +0.506R pf 2.15 | n370 win 35% avg +0.203R pf 1.42
+   -1 n1204 win 35% avg +0.078R pf 1.17 | n523 win 35% avg +0.044R pf 1.10
+no fees n2499 win 37% avg +0.349R pf 1.84 | n893 win 36% avg +0.163R pf 1.39
+double fees n2499 win 35% avg +0.250R pf 1.53 | n893 win 33% avg +0.056R pf 1.11
+triple n2499 win 34% avg +0.201R pf 1.40 | n893 win 32% avg +0.002R pf 1.00
+sum 847.0 without best 1% 293.0 hold days median 2.1354166666666665 trades/week 8.2 median stop % 4.71671755398483
+
+POPULAR STYLES 1h/4h, RR 2, trend filter: with fees vs no fees vs random entries
+S/R bounce          1h | n6148 win 33% avg -0.168R pf 0.79 | no-fee avg +0.005 | random avg -0.186 win 33% | exam n1551 win 34% avg -0.192R pf 0.77
+S/R bounce          4h | n1446 win 35% avg -0.052R pf 0.93 | no-fee avg +0.039 | random avg -0.055 win 35% | exam n407 win 35% avg -0.044R pf 0.94
+BOS breakout        1h | n5052 win 36% avg +0.029R pf 1.04 | no-fee avg +0.084 | random avg -0.061 win 34% | exam n1368 win 37% avg +0.045R pf 1.07
+BOS breakout        4h | n1374 win 36% avg +0.039R pf 1.06 | no-fee avg +0.076 | random avg -0.070 win 33% | exam n385 win 37% avg +0.076R pf 1.12
+BOS retest          1h | n11610 win 33% avg -0.084R pf 0.89 | no-fee avg +0.003 | random avg -0.169 win 33% | exam n3102 win 34% avg -0.072R pf 0.90
+BOS retest          4h | n2672 win 34% avg -0.013R pf 0.98 | no-fee avg +0.032 | random avg -0.058 win 34% | exam n720 win 36% avg +0.039R pf 1.06
+Demand/supply zone  1h | n6598 win 34% avg -0.081R pf 0.89 | no-fee avg +0.009 | random avg -0.183 win 33% | exam n1716 win 34% avg -0.075R pf 0.90
+Demand/supply zone  4h | n1522 win 29% avg -0.176R pf 0.77 | no-fee avg -0.127 | random avg -0.119 win 32% | exam n391 win 29% avg -0.187R pf 0.75
+FVG                 1h | n5796 win 33% avg -0.089R pf 0.88 | no-fee avg -0.006 | random avg -0.162 win 33% | exam n1573 win 34% avg -0.082R pf 0.89
+FVG                 4h | n1352 win 34% avg -0.033R pf 0.95 | no-fee avg +0.012 | random avg +0.039 win 38% | exam n351 win 34% avg -0.040R pf 0.94
+Liquidity sweep     1h | n7474 win 32% avg -0.227R pf 0.73 | no-fee avg -0.029 | random avg -0.175 win 34% | exam n1941 win 33% avg -0.246R pf 0.71
+Liquidity sweep     4h | n1885 win 32% avg -0.148R pf 0.81 | no-fee avg -0.037 | random avg -0.099 win 34% | exam n516 win 30% avg -0.223R pf 0.72
+Fib 0.618           1h | n7151 win 33% avg -0.078R pf 0.89 | no-fee avg -0.006 | random avg -0.134 win 33% | exam n1879 win 34% avg -0.057R pf 0.92
+Fib 0.618           4h | n1650 win 31% avg -0.101R pf 0.86 | no-fee avg -0.060 | random avg -0.073 win 33% | exam n421 win 29% avg -0.175R pf 0.77
+Double-touch S/R    1h | n1059 win 36% avg -0.086R pf 0.89 | no-fee avg +0.085 | random avg -0.166 win 34% | exam n294 win 36% avg -0.120R pf 0.85
+Double-touch S/R    4h | n211 win 30% avg -0.193R pf 0.75 | no-fee avg -0.104 | random avg -0.064 win 35% | exam n53 win 38% avg +0.041R pf 1.06
+risk 0.005 from 2019: $100->2646 dd -26% trades 3159 win 36% yearly [57, 150, 59, 61, 20, 42, 16, 34] | months green 65% worst -11% | days green 43% | under water max 254d
+risk 0.005 from 2025: $100->155 dd -19% trades 800 win 36% yearly [17, 32] | months green 57% worst -11% | days green 42% | under water max 195d
+risk 0.005 from 2026: $100->133 dd -19% trades 395 win 37% yearly [33] | months green 55% worst -11% | days green 45% | under water max 196d
+risk 0.01 from 2019: $100->27560 dd -47% trades 3152 win 36% yearly [125, 418, 136, 141, 15, 86, 24, 56] | months green 63% worst -21% | days green 43% | under water max 530d
+risk 0.01 from 2025: $100->189 dd -34% trades 797 win 36% yearly [27, 49] | months green 52% worst -21% | days green 41% | under water max 196d
+risk 0.01 from 2026: $100->154 dd -33% trades 392 win 37% yearly [54] | months green 55% worst -22% | days green 45% | under water max 196d
+risk 0.02 from 2019: $100->143913 dd -75% trades 2944 win 36% yearly [329, 1262, 306, 260, -42, 145, -15, 40] | months green 63% worst -35% | days green 43% | under water max 664d
+risk 0.02 from 2025: $100->146 dd -51% trades 731 win 36% yearly [11, 31] | months green 57% worst -35% | days green 40% | under water max 320d
+risk 0.02 from 2026: $100->151 dd -47% trades 345 win 38% yearly [51] | months green 64% worst -35% | days green 45% | under water max 320d
+double fees 1% from 2025 125.0
+longest losing streak 16
