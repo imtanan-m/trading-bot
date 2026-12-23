@@ -2,3 +2,18 @@
 A weekend only BTC bets 825 per day 3.6 win 59.5 exam25-26 win 58.2
   cost 0.555 stake 0.02: $100->290 dd 31% | days: green 18% red 10% no trade 72% | median 0.00% avg 0.53% worst -16.5% best 18.5% | longest run without a green day 14
   cost 0.565 stake 0.02: $100->213 dd 33% | days: green 17% red 11% no trade 72% | median 0.00% avg 0.40% worst -16.9% best 17.2% | longest run without a green day 21
+
+B weekend only BTC+ETH bets 1544 per day 6.7 win 59.7 exam25-26 win 58.5
+  cost 0.555 stake 0.02: $100->818 dd 48% | days: green 19% red 9% no trade 71% | median 0.00% avg 1.11% worst -22.1% best 35.1% | longest run without a green day 13
+  cost 0.565 stake 0.02: $100->459 dd 50% | days: green 19% red 10% no trade 71% | median 0.00% avg 0.84% worst -23.6% best 33.1% | longest run without a green day 14
+
+C every day same rule BTC+ETH bets 6415 per day 27.8 win 56.0 exam25-26 win 55.9
+  cost 0.555 stake 0.02: $100->112 dd 92% | days: green 56% red 44% no trade 0% | median 1.35% avg 0.66% worst -30.5% best 35.1% | longest run without a green day 4
+  cost 0.565 stake 0.02: $100->12 dd 97% | days: green 54% red 46% no trade 0% | median 0.65% avg -0.31% worst -31.1% best 33.1% | longest run without a green day 4
+
+D weekend + best weekday rule (chosen <=2024) bets 1915 per day 8.3 win 58.4 exam25-26 win 58.5
+  cost 0.555 stake 0.02: $100->559 dd 50% | days: green 40% red 29% no trade 31% | median 0.00% avg 0.96% worst -22.1% best 35.1% | longest run without a green day 12
+  cost 0.565 stake 0.02: $100->277 dd 53% | days: green 39% red 29% no trade 31% | median 0.00% avg 0.65% worst -23.6% best 33.1% | longest run without a green day 12
+
+MARTINGALE $2/day target: green days 96.4 % accounts 67 bust 67 median days to bust 41.0 range 0 143 survivor balances []
+carry 2026: green days 0.717 avg day $ on $100 0.0032 on 10000 0.32 365d avg 0.005 red-day worst -0.0015

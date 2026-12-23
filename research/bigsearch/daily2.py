@@ -11,7 +11,7 @@ plans={"A weekend only BTC":[pick(B,0)],"B weekend only BTC+ETH":[pick(B,0),pick
 "D weekend + best weekday rule (chosen <=2024)":[pick(B,0),pick(E,0),wd(B,2,1,-1,0),wd(E,2,-9,-1,65)]}
 days=pd.date_range("2026-05-06","2026-12-22",tz="UTC")
 for n,p in plans.items():
-    t=pd.concat(p).sort_index()["2026-05-06":"2026-12-22"]; print("\n"+n,"bets",len(t),"per day",round(len(t)/len(days),1),"win",round(t.w.mean()*100,1),"exam25-26 win",round(pd.concat(p)["2025":].w.mean()*100,1))
+    t=pd.concat(p).sort_index()["2026-05-06":"2026-12-22"]; print("\n"+n,"bets",len(t),"per day",round(len(t)/len(days),1),"win",round(t.w.mean()*100,1),"exam25-26 win",round(pd.concat(p).sort_index()["2025":].w.mean()*100,1))
     for c in(.555,.565):
         for st in(.02,):
             b=100.;eq={};pk=100;dd=0
