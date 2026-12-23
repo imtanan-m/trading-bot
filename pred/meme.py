@@ -50,48 +50,60 @@ def impact(reserve):
 
 
 def simulate(p, strat):
-    """One pool, one strategy -> trade dict or None (no entry)."""
-    c = p.get("candles") or []           # [ts, o, h, l, c, vol] ascending
+    """One pool, one strategy -> trade dict or None (filter said no).
+
+    Fixed 23 Dec: only uses candles that had FINISHED when we act (the old version could use a high from before we saw
+    the coin), buys at the next available price instead of exactly at the 2x line, never sells better than the target,
+    and ignores price spikes nobody could sell into (no real volume, or >100x inside one minute)."""
+    c = p.get("candles") or []           # [ts, o, h, l, c, vol] ascending, only minutes with trades
     if not c or not strat["filter"](p):
         return None
-    t_seen = p["seen"] + 30              # we act 30 s after we saw the coin
-    later = [k for k in c if k[0] >= t_seen - 59]
-    if not later:
+    t = p["seen"] + 30                   # we act 30 s after we saw the coin
+    done = [k for k in c if k[0] + 60 <= t]
+    nxt = next((i for i, k in enumerate(c) if k[0] >= t), len(c))
+    if done:
+        px = done[-1][4]                 # last traded price at that moment
+    elif nxt < len(c) and c[nxt][0] <= t + 300:
+        px = c[nxt][1]
+    else:
         return {"entered": False}
-    i0 = c.index(later[0])
-    entry_i, entry_px = i0, later[0][1]
-    if strat.get("momo"):               # wait for a 2x from the price we saw, within 30 min
-        base = later[0][1]
-        hit = next((j for j in range(i0, len(c)) if c[j][0] <= t_seen + 1800 and c[j][2] >= base * strat["momo"]), None)
+    if strat.get("momo"):                # wait for a minute that CLOSES at 2x within 30 min, buy after it
+        i0 = next((i for i, k in enumerate(c) if k[0] + 60 > t), len(c))
+        hit = next((i for i in range(i0, len(c)) if c[i][0] <= t + 1800 and c[i][4] >= px * strat["momo"]), None)
         if hit is None:
             return {"entered": False}
-        entry_i, entry_px = hit, base * strat["momo"]
+        nxt = hit + 1
+        quick = nxt < len(c) and c[nxt][0] <= c[hit][0] + 60
+        px = max(c[hit][4], c[nxt][1]) if quick else c[hit][4]
+        t = c[hit][0] + 60
+    if px <= 0:
+        return {"entered": False}
     imp = impact(p.get("reserve"))
-    buy_px = entry_px * (1 + COST_SIDE + imp)
-    tp, sl = entry_px * strat["tp"], entry_px * strat["sl"]
-    end = c[entry_i][0] + HOLD_H * 3600
-    exit_px, why = None, "6h"
-    for k in c[entry_i + (1 if strat.get("momo") else 0):]:
-        if k[0] > end:
+    buy_px = px * (1 + COST_SIDE + imp)
+    tp, sl = px * strat["tp"], px * strat["sl"]
+    exit_px, why, prev, peak = px, "6h", px, px
+    for k in c[nxt:]:
+        if k[0] > t + HOLD_H * 3600:
             break
-        o, h, l = k[1], k[2], k[3]
-        if l <= sl:                                  # stop first if both in one candle (conservative)
-            exit_px = min(sl, o)
-            if l < entry_px * 0.2:                   # crash / rug inside the candle: assume we got out at the low
+        o, h, l, cl, v = k[1:6]
+        real = v >= 2 * STAKE and h <= 100 * max(o if o <= 100 * prev else prev, prev)
+        if real:
+            peak = max(peak, h)
+        if l <= sl:                      # stop first if both in one candle (conservative)
+            if l < px * 0.2:             # crash / rug inside the candle: assume we got out at the low
                 exit_px, why = l, "rug"
             else:
-                why = "stop"
+                exit_px, why = min(sl, o), "stop"
             break
-        if h >= tp:
-            exit_px, why = max(tp, o), "tp"
+        if h >= tp and real:
+            exit_px, why = tp, "tp"
             break
-        exit_px = k[4]
-    if exit_px is None:
-        exit_px = c[entry_i][4]
-    sell_px = exit_px * (1 - COST_SIDE - imp)
-    ret = sell_px / buy_px - 1
+        if real or cl < exit_px:
+            exit_px = min(cl, tp)
+        prev = cl
+    ret = exit_px * (1 - COST_SIDE - imp) / buy_px - 1
     return {"entered": True, "ret": ret, "pnl": STAKE * ret, "why": why, "id": p["id"], "name": p.get("name"),
-            "seen": p["seen"], "dex": p.get("dex"), "peak": max(k[2] for k in c[entry_i:]) / entry_px if c[entry_i:] else 1}
+            "seen": p["seen"], "dex": p.get("dex"), "peak": peak / px}
 
 
 def safe(p):
