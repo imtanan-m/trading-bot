@@ -1,0 +1,4 @@
+
+A weekend only BTC bets 825 per day 3.6 win 59.5 exam25-26 win 58.2
+  cost 0.555 stake 0.02: $100->290 dd 31% | days: green 18% red 10% no trade 72% | median 0.00% avg 0.53% worst -16.5% best 18.5% | longest run without a green day 14
+  cost 0.565 stake 0.02: $100->213 dd 33% | days: green 17% red 11% no trade 72% | median 0.00% avg 0.40% worst -16.9% best 17.2% | longest run without a green day 21
