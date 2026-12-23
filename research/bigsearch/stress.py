@@ -1,5 +1,5 @@
 import sys; sys.argv=["x"]
-src=open("search.py").read(); exec(src.split("# 1 trend following")[0].replace("os.path.dirname(os.path.abspath(__file__))",'"/home/claude/trading-bot/research/bigsearch"'))
+src=open("/home/claude/trading-bot/research/bigsearch/search.py").read(); exec(src.split("# 1 trend following")[0].replace("os.path.dirname(os.path.abspath(__file__))",'"/home/claude/trading-bot/research/bigsearch"'))
 exec("def xs"+src.split("def xs")[1].split("dv = cl")[0])
 def full(W,cost=.001,alt=.0003,delay=0):
     W=np.nan_to_num(W); 

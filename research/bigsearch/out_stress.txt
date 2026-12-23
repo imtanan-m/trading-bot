@@ -1,5 +1,33 @@
-Traceback (most recent call last):
-  File "/home/claude/trading-bot/research/bigsearch/stress.py", line 2, in <module>
-    src=open("search.py").read(); exec(src.split("# 1 trend following")[0].replace("os.path.dirname(os.path.abspath(__file__))",'"/home/claude/trading-bot/research/bigsearch"'))
-        ~~~~^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'search.py'
+near-60d-high top20 k5 h7                    train Sh 1.24 cagr 38 dd -28 | exam Sh 1.49 cagr 49 dd -19 | [24, 58, 33, 35, 37, 44, 95, 13]
+  lookback 20                                train Sh 1.08 cagr 30 dd -26 | exam Sh 1.93 cagr 65 dd -25 | [-1, 65, 39, 69, 2, 26, 80, 49]
+  lookback 30                                train Sh 1.19 cagr 35 dd -25 | exam Sh 1.39 cagr 44 dd -25 | [10, 71, 49, 60, 9, 26, 61, 28]
+  lookback 45                                train Sh 1.24 cagr 38 dd -22 | exam Sh 1.60 cagr 54 dd -22 | [17, 45, 44, 73, 22, 32, 83, 28]
+  lookback 90                                train Sh 1.12 cagr 32 dd -29 | exam Sh 1.31 cagr 40 dd -22 | [2, 43, 60, 29, 41, 28, 69, 14]
+  lookback 120                               train Sh 1.06 cagr 29 dd -37 | exam Sh 0.81 cagr 22 dd -26 | [-18, 41, 103, 18, 35, 25, 48, -1]
+  lookback 180                               train Sh 0.73 cagr 18 dd -38 | exam Sh 1.08 cagr 32 dd -27 | [-15, 40, 67, -8, 31, 12, 43, 21]
+  lookback 365                               train Sh 0.65 cagr 14 dd -36 | exam Sh 0.72 cagr 17 dd -28 | [-8, 49, 47, -17, 8, 21, 20, 13]
+  universe 10                                train Sh 1.24 cagr 42 dd -28 | exam Sh 0.71 cagr 17 dd -28 | [52, 123, 4, 56, 7, 40, 40, -3]
+  universe 15                                train Sh 1.38 cagr 40 dd -28 | exam Sh 0.96 cagr 25 dd -27 | [17, 55, 26, 57, 31, 62, 59, -3]
+  universe 30                                train Sh 1.22 cagr 43 dd -32 | exam Sh 1.31 cagr 49 dd -22 | [43, 41, 94, 31, 47, 13, 60, 38]
+  universe 40                                train Sh 0.94 cagr 30 dd -30 | exam Sh 1.27 cagr 49 dd -26 | [39, 15, 101, 21, 16, 8, 71, 29]
+  universe 50                                train Sh 0.81 cagr 26 dd -36 | exam Sh 1.82 cagr 87 dd -26 | [36, 7, 135, -8, 16, 8, 125, 53]
+  k 2                                        train Sh 0.78 cagr 29 dd -39 | exam Sh 1.64 cagr 90 dd -24 | [42, 46, -2, 55, 16, 25, 96, 81]
+  k 3                                        train Sh 1.07 cagr 39 dd -31 | exam Sh 1.64 cagr 75 dd -22 | [22, 51, 62, 48, 17, 40, 97, 52]
+  k 4                                        train Sh 1.15 cagr 38 dd -29 | exam Sh 1.61 cagr 63 dd -20 | [25, 64, 31, 42, 29, 42, 101, 29]
+  k 7                                        train Sh 1.28 cagr 32 dd -25 | exam Sh 1.29 cagr 33 dd -17 | [13, 40, 57, 21, 35, 32, 69, 3]
+  hold 3                                     train Sh 1.45 cagr 51 dd -27 | exam Sh 1.34 cagr 44 dd -24 | [29, 74, 55, 72, 42, 42, 75, 17]
+  hold 14                                    train Sh 1.22 cagr 33 dd -29 | exam Sh 1.47 cagr 46 dd -18 | [21, 57, 41, 12, 32, 43, 97, 7]
+  hold 21                                    train Sh 1.06 cagr 26 dd -29 | exam Sh 1.27 cagr 37 dd -20 | [25, 52, 30, 2, 26, 29, 90, -3]
+  cost x2                                    train Sh 1.11 cagr 33 dd -29 | exam Sh 1.38 cagr 45 dd -21 | [19, 52, 27, 31, 31, 39, 89, 9]
+  cost x3                                    train Sh 0.97 cagr 27 dd -30 | exam Sh 1.27 cagr 40 dd -22 | [15, 45, 21, 27, 26, 33, 84, 5]
+  1 day late                                 train Sh 1.13 cagr 33 dd -28 | exam Sh 1.50 cagr 50 dd -20 | [21, 49, 33, 26, 26, 47, 101, 10]
+  shorts PAY 0.00%/day                      train Sh 1.09 cagr 32 dd -29 | exam Sh 1.33 cagr 42 dd -21 | [18, 51, 28, 29, 31, 37, 86, 8]
+  shorts PAY 0.05%/day                      train Sh 0.83 cagr 22 dd -31 | exam Sh 1.06 cagr 31 dd -24 | [8, 40, 19, 20, 21, 27, 71, 0]
+  shorts PAY 0.10%/day                      train Sh 0.57 cagr 13 dd -35 | exam Sh 0.80 cagr 21 dd -27 | [0, 29, 12, 12, 13, 17, 58, -7]
+  shorts PAY 0.20%/day                      train Sh 0.06 cagr -3 dd -45 | exam Sh 0.26 cagr 3 dd -34 | [-15, 10, -2, -3, -3, -1, 34, -20]
+  long leg only                              train Sh 0.96 cagr 56 dd -84 | exam Sh -0.62 cagr -36 dd -66 | [3, 233, 282, -77, 127, 107, -19, -48]
+  short leg only                             train Sh -0.06 cagr -42 dd -98 | exam Sh 1.32 cagr 121 dd -57 | [-15, -70, -86, 247, -44, -44, 173, 74]
+REALISTIC cost .15% shorts pay .05%        train Sh 0.76 cagr 20 dd -32 | exam Sh 1.01 cagr 29 dd -24 | [6, 37, 17, 18, 19, 24, 69, -2]
+top contributors exam {'WIF#0': 0.076, 'UNI#0': 0.078, 'TUT#0': 0.08, 'PNUT#0': 0.103, 'WLD#0': 0.121} {'ADA#0': -0.08, 'BTC#0': -0.056, 'SOL#0': -0.049, 'BNB#0': -0.034, '币安人生#0': -0.032} total 0.92
+exam without best 10 days 0.45
+30d windows positive 0.52 0.59 worst -0.144 longest underwater days 592
