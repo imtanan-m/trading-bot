@@ -1,0 +1,27 @@
+binance_btcusdt 2017 39304 candles of 39408
+binance_btcusdt 2018 104327 candles of 105120
+binance_btcusdt 2019 104768 candles of 105120
+binance_btcusdt 2020 105155 candles of 105408
+binance_btcusdt 2021 104923 candles of 105120
+binance_btcusdt 2022 105120 candles of 105120
+binance_btcusdt 2023 105104 candles of 105120
+binance_btcusdt 2024 105408 candles of 105408
+binance_btcusdt 2025 105120 candles of 105120
+binance_btcusdt 2026 102745 candles of 102745
+bitstamp_btcusd 2011 39017 candles of 39168
+bitstamp_btcusd 2012 105408 candles of 105408
+bitstamp_btcusd 2013 105120 candles of 105120
+bitstamp_btcusd 2014 105120 candles of 105120
+bitstamp_btcusd 2015 105120 candles of 105120
+bitstamp_btcusd 2016 105408 candles of 105408
+bitstamp_btcusd 2017 105120 candles of 105120
+bitstamp_btcusd 2018 105120 candles of 105120
+bitstamp_btcusd 2019 105120 candles of 105120
+bitstamp_btcusd 2020 105408 candles of 105408
+bitstamp_btcusd 2021 105120 candles of 105120
+bitstamp_btcusd 2022 105120 candles of 105120
+bitstamp_btcusd 2023 105120 candles of 105120
+bitstamp_btcusd 2024 105408 candles of 105408
+bitstamp_btcusd 2025 105120 candles of 105120
+bitstamp_btcusd 2026 102745 candles of 102745
+pushed data branch
