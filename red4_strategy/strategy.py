@@ -5,8 +5,9 @@ PROG = {"5-10-15-20-25": [5, 10, 15, 20, 25], "fixed 5": [5, 5, 5, 5, 5], "5-10-
 PAYOUTS = [0.80, 0.90, 0.95, 1.00]
 
 
-def attempts(d, reds=4, k=1, delay=0, tie_up=True, max_att=5):
-    """All attempts of all non-overlapping sequences, ignoring money. k = duration in candles, delay = candles waited after the signal."""
+def attempts(d, reds=4, k=1, delay=0, tie_up=True, max_att=5, settle=None):
+    """All attempts of all non-overlapping sequences, ignoring money. k = duration in candles, delay = candles waited after the signal.
+    settle: optional array of 1/0/nan per entry candle that replaces the candle rule (used for the 60-second-average rule)."""
     o, c = d.open.values, d.close.values; n = len(o); ok = ~np.isnan(o); red = np.zeros(n, bool); red[ok] = c[ok] < o[ok]
     out = []; i = run = seq = 0
     while i < n:
@@ -15,12 +16,12 @@ def attempts(d, reds=4, k=1, delay=0, tie_up=True, max_att=5):
         e = i + delay; run = 0                      # entry candle; the count starts fresh after the sequence
         for a in range(max_att):
             s = e + k - 1
-            if s >= n or not (ok[e:s + 1].all()): break          # data hole: attempt is void, sequence dropped here
-            win = c[s] >= o[e] if tie_up else c[s] > o[e]
+            if s >= n or not (ok[e:s + 1].all()) or (settle is not None and np.isnan(settle[e])): break          # data hole: attempt is void, sequence dropped here
+            win = bool(settle[e]) if settle is not None else (c[s] >= o[e] if tie_up else c[s] > o[e])
             out.append((seq, a + 1, e, s, o[e], c[s], win)); e = s + 1
             if win: break
         seq += 1; i = max(i, e)
-    t = pd.DataFrame(out, columns=["sequence", "attempt", "ei", "si", "entry_price", "settle_price", "win"])
+    t = pd.DataFrame(out, columns=["sequence", "attempt", "ei", "si", "entry_price", "settle_price", "win"]).astype({"ei": int, "si": int, "win": bool})
     t["entry_time"] = d.index[t.ei]; t["settle_time"] = d.index[t.si] + pd.Timedelta(minutes=5); t["ret_bps"] = (t.settle_price / t.entry_price - 1) * 1e4
     return t
 

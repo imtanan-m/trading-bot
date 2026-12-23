@@ -6,3 +6,5 @@ research/confluence/bt.so
 __pycache__/
 red4_strategy/data/
 red4_strategy/results/trades_*
+!red4_strategy/results/trades_REAL*
+__pycache__/
