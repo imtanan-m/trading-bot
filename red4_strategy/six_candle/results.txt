@@ -1,0 +1,76 @@
+2026-05-06 05:30:00+00:00 2026-12-23 18:00:00+00:00 rounds 66678 UP share 0.4932061549536579 ties 0.003644380455322595 missing 0
+== SINCE LAUNCH
+6 red->UP                        bets   688 push   2 win 54.36% (50.6-58.0) | 1st 52.7% n467 2nd 57.9% n221 | seq 468 notwon 94
+    cost 0.50: $100->   2149.32 maxDD   67% | fixed 5/10:   575.00    cost 0.51: $100->    859.16 maxDD   77% | fixed 5/10:   476.57    cost 0.52: $100->    354.92 maxDD   85% | fixed 5/10:   381.92    cost 0.53: $100->    151.26 maxDD   89% | fixed 5/10:   290.85    cost 0.54: $100->     66.40 maxDD   93% | fixed 5/10:   203.15
+6 green->DOWN                    bets   608 push   0 win 52.63% (48.7-56.6) | 1st 51.7% n410 2nd 54.5% n198 | seq 410 notwon 90
+    cost 0.50: $100->    271.42 maxDD   75% | fixed 5/10:   350.00    cost 0.51: $100->    124.17 maxDD   80% | fixed 5/10:   266.08    cost 0.52: $100->     58.43 maxDD   85% | fixed 5/10:   185.38    cost 0.53: $100->     28.23 maxDD   88% | fixed 5/10:   107.74    cost 0.54: $100->     13.99 maxDD   92% | fixed 5/10:    32.96
+both                             bets  1296 push   2 win 53.55% (50.8-56.3) | 1st 52.2% n877 2nd 56.3% n419 | seq 878 notwon 184
+    cost 0.50: $100->   5833.68 maxDD   77% | fixed 5/10:   825.00    cost 0.51: $100->   1066.85 maxDD   84% | fixed 5/10:   642.65    cost 0.52: $100->    207.37 maxDD   91% | fixed 5/10:   467.31    cost 0.53: $100->     42.71 maxDD   95% | fixed 5/10:   298.58    cost 0.54: $100->      9.29 maxDD   97% | fixed 5/10:     4.63
+          mean        count    
+side        -1      1    -1   1
+m                              
+2026-05  0.552  0.548    96  84
+2026-06  0.538  0.564    78  94
+2026-07  0.579  0.519    76  81
+2026-08  0.476  0.510    84  96
+2026-09  0.540  0.495   100  93
+2026-10  0.470  0.575    83  87
+2026-11  0.585  0.573    41  89
+2026-12  0.480  0.578    50  64
+longest losing streak 12 signals/day 3.7923153063979123
+== 2026 Jan->launch
+6 red->UP                        bets   389 push   0 win 51.41% (46.5-56.3) | 1st 46.2% n253 2nd 61.0% n136 | seq 253 notwon 53
+    cost 0.50: $100->    288.41 maxDD   58% | fixed 5/10:   305.00    cost 0.51: $100->    172.30 maxDD   60% | fixed 5/10:   249.51    cost 0.52: $100->    104.85 maxDD   65% | fixed 5/10:   196.15    cost 0.53: $100->     64.93 maxDD   69% | fixed 5/10:   144.81    cost 0.54: $100->     40.88 maxDD   75% | fixed 5/10:    95.37
+6 green->DOWN                    bets   324 push   1 win 54.94% (49.5-60.3) | 1st 54.5% n222 2nd 55.9% n102 | seq 223 notwon 45
+    cost 0.50: $100->    411.42 maxDD   63% | fixed 5/10:   320.00    cost 0.51: $100->    267.70 maxDD   64% | fixed 5/10:   273.92    cost 0.52: $100->    176.90 maxDD   65% | fixed 5/10:     8.08    cost 0.53: $100->    118.62 maxDD   69% | fixed 5/10:     4.81    cost 0.54: $100->     80.65 maxDD   73% | fixed 5/10:     1.67
+both                             bets   713 push   1 win 53.02% (49.3-56.7) | 1st 50.1% n475 2nd 58.8% n238 | seq 476 notwon 98
+    cost 0.50: $100->   1186.56 maxDD   70% | fixed 5/10:   525.00    cost 0.51: $100->    461.26 maxDD   72% | fixed 5/10:     0.39    cost 0.52: $100->    185.48 maxDD   75% | fixed 5/10:     8.46    cost 0.53: $100->     77.02 maxDD   79% | fixed 5/10:     0.66    cost 0.54: $100->     32.97 maxDD   85% | fixed 5/10:     8.15
+== 2025
+6 red->UP                        bets  1024 push   1 win 53.71% (50.6-56.7) | 1st 54.6% n705 2nd 51.7% n319 | seq 705 notwon 155
+    cost 0.50: $100->    649.49 maxDD   71% | fixed 5/10:   535.00    cost 0.51: $100->    175.44 maxDD   83% | fixed 5/10:   394.80    cost 0.52: $100->     49.67 maxDD   92% | fixed 5/10:   260.00    cost 0.53: $100->     14.71 maxDD   96% | fixed 5/10:   130.28    cost 0.54: $100->      4.54 maxDD   99% | fixed 5/10:     3.89
+6 green->DOWN                    bets  1037 push   4 win 53.04% (50.0-56.1) | 1st 52.8% n703 2nd 53.6% n334 | seq 706 notwon 156
+    cost 0.50: $100->    605.82 maxDD   87% | fixed 5/10:   535.00    cost 0.51: $100->    159.79 maxDD   90% | fixed 5/10:   392.06    cost 0.52: $100->     44.21 maxDD   93% | fixed 5/10:     1.54    cost 0.53: $100->     12.80 maxDD   95% | fixed 5/10:     2.55    cost 0.54: $100->      3.87 maxDD   98% | fixed 5/10:     3.89
+both                             bets  2061 push   5 win 53.37% (51.2-55.5) | 1st 53.7% n1408 2nd 52.7% n653 | seq 1411 notwon 311
+    cost 0.50: $100->   3934.77 maxDD   87% | fixed 5/10:   970.00    cost 0.51: $100->    280.33 maxDD   92% | fixed 5/10:   686.86    cost 0.52: $100->     21.96 maxDD   98% | fixed 5/10:   414.62    cost 0.53: $100->      1.88 maxDD   99% | fixed 5/10:     5.28    cost 0.54: $100->      0.18 maxDD  100% | fixed 5/10:     8.70
+need 4
+both                             bets  5764 push  21 win 52.27% (51.0-53.6) | 1st 52.3% n3902 2nd 52.2% n1862 | seq 3913 notwon 900
+    cost 0.50: $100->   1997.62 maxDD  100% | fixed 5/10:     5.00    cost 0.51: $100->      1.37 maxDD  100% | fixed 5/10:     5.49    cost 0.52: $100->      0.00 maxDD  100% | fixed 5/10:     5.00    cost 0.53: $100->      0.00 maxDD  100% | fixed 5/10:     8.77    cost 0.54: $100->      0.00 maxDD  100% | fixed 5/10:     7.04
+need 5
+both                             bets  2725 push  10 win 52.15% (50.3-54.0) | 1st 52.3% n1839 2nd 51.9% n886 | seq 1848 notwon 427
+    cost 0.50: $100->    225.00 maxDD   99% | fixed 5/10:     0.00    cost 0.51: $100->      7.22 maxDD   99% | fixed 5/10:     6.27    cost 0.52: $100->      0.26 maxDD  100% | fixed 5/10:     6.15    cost 0.53: $100->      0.01 maxDD  100% | fixed 5/10:     2.92    cost 0.54: $100->      0.00 maxDD  100% | fixed 5/10:     0.19
+need 7
+both                             bets   601 push   2 win 55.57% (51.6-59.5) | 1st 56.2% n418 2nd 54.1% n183 | seq 419 notwon 85
+    cost 0.50: $100->   1435.99 maxDD   63% | fixed 5/10:   510.00    cost 0.51: $100->    649.88 maxDD   66% | fixed 5/10:   425.10    cost 0.52: $100->    302.62 maxDD   68% | fixed 5/10:   343.46    cost 0.53: $100->    144.78 maxDD   70% | fixed 5/10:   264.91    cost 0.54: $100->     71.06 maxDD   76% | fixed 5/10:   189.26
+need 8
+both                             bets   267 push   0 win 53.56% (47.6-59.4) | 1st 54.1% n183 2nd 52.4% n84 | seq 183 notwon 40
+    cost 0.50: $100->    165.01 maxDD   61% | fixed 5/10:   215.00    cost 0.51: $100->    117.19 maxDD   62% | fixed 5/10:   178.33    cost 0.52: $100->     84.26 maxDD   63% | fixed 5/10:   143.08    cost 0.53: $100->     61.29 maxDD   65% | fixed 5/10:   109.15    cost 0.54: $100->     45.08 maxDD   73% | fixed 5/10:    76.48
+run>= 1 t+ 0 n 291 mean net cost of reversal side 0.5352 | run>= 1 t+ 1 n 291 mean net cost of reversal side 0.526 | run>= 1 t+ 3 n 291 mean net cost of reversal side 0.5354 | 
+run>= 3 t+ 0 n 81 mean net cost of reversal side 0.5596 | run>= 3 t+ 1 n 81 mean net cost of reversal side 0.548 | run>= 3 t+ 3 n 81 mean net cost of reversal side 0.5531 | 
+run>= 4 t+ 0 n 46 mean net cost of reversal side 0.5628 | run>= 4 t+ 1 n 46 mean net cost of reversal side 0.5511 | run>= 4 t+ 3 n 46 mean net cost of reversal side 0.5547 | 
+run>= 6 t+ 0 n 15 mean net cost of reversal side 0.5709 | run>= 6 t+ 1 n 15 mean net cost of reversal side 0.5496 | run>= 6 t+ 3 n 15 mean net cost of reversal side 0.5581 | 
+2026-12-13 07:00:00+00:00 UP 1 5.0 0.579 WIN 103.64
+2026-12-13 07:30:00+00:00 DOWN 1 5.18 0.53 LOSS 98.46
+2026-12-13 07:35:00+00:00 DOWN 2 9.85 0.589 LOSS 88.61
+2026-12-13 10:45:00+00:00 UP 1 4.43 0.559 WIN 92.11
+2026-12-13 17:45:00+00:00 DOWN 1 4.61 0.589 WIN 95.32
+2026-12-13 19:15:00+00:00 UP 1 4.77 0.439 LOSS 90.56
+2026-12-13 19:20:00+00:00 UP 2 9.06 0.418 WIN 103.15
+2026-12-13 22:55:00+00:00 DOWN 1 5.16 0.549 LOSS 97.99
+2026-12-13 23:00:00+00:00 DOWN 2 9.8 0.53 LOSS 88.19
+
+--- final
+UP 0.5 $100-> 2149.32 low 63.75 high 2803.37 per signal $ 1.015 signals 468 won 0.799 both lost 93
+UP 0.52 $100-> 354.92 low 43.84 high 488.5 per signal $ 0.602 signals 468 won 0.799 both lost 93
+UP 0.55 $100-> 29.98 low 8.55 high 167.45 per signal $ 0.04 signals 468 won 0.799 both lost 93
+first 246 468 second 128 222
+DOWN 0.5 $100-> 271.42 low 71.61 high 712.37 per signal $ 0.61 signals 410 won 0.78 both lost 90
+DOWN 0.52 $100-> 58.43 low 50.37 high 331.84 per signal $ 0.208 signals 410 won 0.78 both lost 90
+DOWN 0.55 $100-> 7.1 low 7.1 high 121.48 per signal $ -0.339 signals 410 won 0.78 both lost 90
+first 212 410 second 108 198
+both 0.5 $100-> 5833.68 low 55.94 high 9712.64 per signal $ 0.826 signals 878 won 0.79 both lost 183
+both 0.52 $100-> 207.37 low 43.3 high 479.6 per signal $ 0.418 signals 878 won 0.79 both lost 183
+both 0.55 $100-> 2.13 low 1.37 high 118.87 per signal $ -0.137 signals 878 won 0.79 both lost 183
+first 458 878 second 236 420
+30-day fresh $100, cost 0.5 n 29 profit 0.76 median 175.5 min 45.5 max 633.6
+30-day fresh $100, cost 0.52 n 29 profit 0.55 median 111.9 min 30.6 max 372.4
+30-day fresh $100, cost 0.55 n 29 profit 0.34 median 60.3 min 17.7 max 189.9
