@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Signals · Paper Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.paperband{position:sticky;top:0;z-index:30;background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;
+  padding:calc(5px + env(safe-area-inset-top)) 10px 5px;letter-spacing:.2px}
+.top{border-bottom:1px solid var(--grid2);padding:10px 16px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px;font-weight:750;font-stretch:115%;letter-spacing:-.2px}
+.back{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:4px 10px;background:var(--sheet);font-size:14px}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.sync b{font-weight:600;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+h2{font-size:13.5px;font-weight:650;color:var(--mute);margin:26px 0 10px}
+.panel{background:var(--sheet);border:1px solid var(--grid2);border-radius:var(--rad);box-shadow:var(--shadow)}
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px,16px 16px;background-position:-1px -1px}
+
+.hero{padding:16px 18px}
+.hero .big{font-size:clamp(20px,5vw,28px);font-weight:740;font-stretch:112%;line-height:1.2;margin:0 0 6px;max-width:36ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--grid2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td.r,th.r{text-align:right}
+td:first-child{white-space:normal;min-width:150px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:10px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2)}
+.stats b{display:block;font-size:17px;font-weight:720}
+.stats span{font-size:12px;color:var(--mute)}
+details{border-top:1px solid var(--grid2);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);max-width:70ch}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pick button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--mute)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.card{padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--grid2)}.card.L{border-left-color:var(--up)}.card.S{border-left-color:var(--down)}
+.card h3{margin:0;font-size:19px;font-weight:740;font-stretch:112%;display:flex;justify-content:space-between;gap:10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}.lv span{display:block;font-size:12px;color:var(--mute)}.lv b{font-size:17px;font-weight:700}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid2)}.w>div{padding:11px 14px;border-bottom:1px solid var(--grid2);font-size:13.5px}.w>div:nth-child(odd){border-right:1px solid var(--grid2)}
+.w b{display:block;font-size:17px;font-weight:700}.w .off{opacity:.55}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.seg button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.warn{background:var(--mark);color:var(--markInk);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="paperband" role="note">SIRF SIGNAL · bot koi order nahi lagata</div>
+<header class="top"><div class="top-in"><a class="back" href="index.html">‹ Paper Desk</a><h1>Live Signals</h1><div class="sync" id="sync">Load ho raha hai…</div></div></header>
+<main>
+  <div id="stale" class="warn" hidden></div>
+  <h2 style="margin-top:4px">Abhi chalne wale signals</h2><div id="open"></div>
+  <h2>Agla signal kahan ban sakta hai</h2><div class="seg" id="seg" aria-label="Coin chunein"></div><div id="watch"></div>
+  <h2>Live record (farzi, $100 pe 0.5% risk)</h2><section class="panel"><div class="stats" id="stats"></div></section>
+  <h2>Purane signals</h2><section class="panel tw"><table><thead><tr><th>Signal</th><th>Kab</th><th class="r">Entry</th><th class="r">Nikle</th><th class="r">$ nateeja</th></tr></thead><tbody id="hist"></tbody></table></section>
+  <h2>Samajhne ke liye</h2><section class="panel" style="padding:4px 14px">
+    <details><summary>Signal kab banta hai?</summary><p>Jab candle pichhle bare high ke upar (ya low ke neeche) band ho, volume aam se 1.5 guna ho, aur qeemat 800 EMA ki sahi taraf ho. Sirf band ho chuki candle pe, 1H aur 4H chart pe.</p></details>
+    <details><summary>SL aur TP kaise chalte hain?</summary><p>TP1 risk ka 3 guna hai, wahan aadhi position band. Baqi aadhi ka SL har naye swing ke sath aage barhta hai aur us ki notification bhi aati hai.</p></details>
+    <details><summary>Purana record kya kehta hai?</summary><p>2025-26 mein 8 coins pe, fees ke sath: 4H pe 179 trades, 44% jeet, har $1 risk pe +37 cent. 1H pe 893 trades, 35% jeet, har $1 risk pe +7 cent. Yani 1H ka faida bohat patla hai. Lagatar 10-16 haar mumkin hain. Aage aisa hi hoga, is ki zamanat nahi.</p></details>
+    <details><summary>Notification phone pe kaise aayegi?</summary><p>GitHub app ya email pe apne aap aati hai. Tez notification ke liye <b>ntfy</b> app lagayein, us mein aik mushkil sa topic naam subscribe karein, aur wohi naam GitHub repo ke Settings → Secrets and variables → Actions mein <b>NTFY_TOPIC</b> ke naam se daalein. Ye naam kisi ko na batayein.</p></details>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search);
+const gh=location.hostname.endsWith('github.io'),OWNER=gh?location.hostname.split('.')[0]:'imtanan-m',REPO=gh?location.pathname.split('/')[1]:'trading-bot';
+const U=Q.get('src')||`https://raw.githubusercontent.com/${OWNER}/${REPO}/sig-live/signals.json`,C=['BTC','ETH','BNB','SOL','XRP','DOGE','ADA','LINK'];
+let D=null,P={},SEL='BTC';
+const px=v=>v==null?'—':v>=1e4?Math.round(v).toLocaleString('en-US'):v>=10?v.toFixed(2):v.toFixed(4),pc=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+'%',usd=v=>(v>=0?'+$':'−$')+Math.abs(v).toFixed(2);
+const at=s=>new Date(s*1000).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),cls=v=>v>0?'up':v<0?'down':'';
+const R=g=>{const m=((P[g.coin]||g.last)-g.entry)*g.side/g.entry/g.r;return g.half?.5*g.half_R+.5*m:m};
+function render(){if(!D)return;const age=Math.max(0,Date.now()/1000-D.updated);$('#sync').innerHTML=`Update: <b>${age<90?'abhi':Math.round(age/60)+' min pehle'}</b>`;
+  $('#stale').hidden=age<1200;$('#stale').textContent='Bot ka update '+Math.round(age/60)+' minute purana hai. Naye signals par abhi bharosa na karein.';
+  const op=D.signals.filter(g=>g.status=='open').reverse(),cl=D.signals.filter(g=>g.status!='open').reverse();
+  $('#open').innerHTML=op.map(g=>{const r=R(g);return `<section class="panel card ${g.side>0?'L':'S'}"><h3><span>${g.coin} <span class="${g.side>0?'up':'down'}">${g.side>0?'LONG':'SHORT'}</span> · ${g.tf.toUpperCase()}</span><span class="${cls(r)}">${usd(r*.5)}</span></h3>
+   <div class="lv"><div><span>Entry</span><b>${px(g.entry)}</b></div><div><span>SL abhi</span><b>${px(g.stop)}</b></div><div><span>TP1 ${g.half?'(mil gaya)':'(aadhi band)'}</span><b>${px(g.tp1)}</b></div></div>
+   <span class="mute" style="font-size:13px">${at(g.opened)} · qeemat ${px(P[g.coin]||g.last)} · $100 pe position ~$${(50/g.r/100).toFixed(0)}</span></section>`}).join('')||'<section class="panel card"><b>Abhi koi signal nahi.</b><br><span class="mute">Sahi mauqa na ho to intezar hi sahi hai. Aath coins mila kar aam taur pe roz ~1 signal banta hai.</span></section>';
+  $('#seg').innerHTML=C.map(c=>`<button data-c="${c}" aria-pressed="${c==SEL}">${c}</button>`).join('');
+  $('#watch').innerHTML=['4h','1h'].map(tf=>{const w=D.watch[SEL+'-'+tf];if(!w)return'';const p=P[SEL]||w.close,busy=op.some(g=>g.coin==SEL&&g.tf==tf);
+   const side=(d,l,s)=>{const ok=d>0?(l||p)>=w.ema:(l||p)<=w.ema,n=d>0?'LONG':'SHORT';return `<div class="${l&&ok&&!busy?'':'off'}"><span class="${d>0?'up':'down'}" style="font-weight:700">${n}</span><b>${l?px(l):'—'}</b><span class="mute">${!l?'Naye swing ka intezar':busy?'Signal pehle se chal raha hai':!ok?`Trend ke khilaf (800 EMA ${px(w.ema)}), signal nahi banega`:`${tf.toUpperCase()} candle is ke ${d>0?'upar':'neeche'} band ho, zor ke volume ke sath. ${pc(l/p-1)} door. SL ~${px(s)}`}</span></div>`};
+   return `<section class="panel" style="margin-bottom:10px"><div style="padding:11px 14px"><b>${SEL} ${tf.toUpperCase()}</b> <span class="mute">· qeemat ${px(p)} · bara trend ${p>=w.ema?'<span class="up">upar</span>':'<span class="down">neeche</span>'}</span></div><div class="w">${side(1,w.up,w.up_stop)}${side(-1,w.dn,w.dn_stop)}</div></section>`}).join('');
+  const n=cl.length,win=cl.filter(g=>g.R>0).length,s=cl.reduce((a,g)=>a+g.R,0)*.5;
+  $('#stats').innerHTML=`<div><b>${n}</b><span>signals khatam</span></div><div><b>${n?Math.round(win/n*100)+'%':'—'}</b><span>jeet</span></div><div><b class="${cls(s)}">${n?usd(s):'—'}</b><span>kul nateeja</span></div><div><b>${op.length}</b><span>abhi chal rahe</span></div>`;
+  $('#hist').innerHTML=cl.slice(0,60).map(g=>`<tr><td><b>${g.coin}</b> <span class="${g.side>0?'up':'down'}">${g.side>0?'LONG':'SHORT'}</span> ${g.tf.toUpperCase()}</td><td>${at(g.opened)}</td><td class="r">${px(g.entry)}</td><td class="r">${px(g.exit)}</td><td class="r ${cls(g.R)}"><b>${usd(g.R*.5)}</b></td></tr>`).join('')||'<tr><td colspan="5" class="mute">Abhi koi signal khatam nahi hua.</td></tr>'}
+async function load(){try{const r=await fetch(U+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();P={...D.prices,...P};render()}catch(e){if(!D)$('#sync').textContent='Pehla update abhi nahi aaya'}}
+async function live(){try{const r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(C.map(c=>c+'USDT'))));if(r.ok){for(const x of await r.json())P[x.symbol.slice(0,-4)]=+x.price;render()}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('#seg button');if(b){SEL=b.dataset.c;render()}});
+load().then(live);setInterval(load,60000);setInterval(live,10000);
+</script>
+</body>
+</html>

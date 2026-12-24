@@ -5,6 +5,7 @@
 #define MN(a,b) ((a)<(b)?(a):(b))
 // type 0 S/R bounce 1 BOS breakout 2 BOS retest 3 demand/supply zone(order block) 4 FVG 5 liquidity sweep 6 fib .618 7 double-touch S/R bounce
 // filt 0 none 1 EMA800 trend 2 volume>1.5x 3 both ; tpm>0: RR ; tpm=0: opposite swing(min 1R) ; tpm<0: structure trailing
+static double HR; static int HD;
 int run(int nb,const double*o,const double*h,const double*l,const double*c,int M,const double*O,const double*H,const double*L,const double*C,const double*V,int nt,int n,int type,int filt,double tpm,
         double fm,double ft,double fund,int*ei,int*xi,int*sd,double*R,double*rk){
   double atr=0,ema=C[0],va=V[0],sh=NAN,sl=NAN,psh=NAN,psl=NAN; int shi=-1,sli=-1,shb=1,slb=1,k=0;
@@ -33,11 +34,11 @@ int run(int nb,const double*o,const double*h,const double*l,const double*c,int M
     if(pend&&t>pexp)pend=0;
     for(int j=(t+1)*M;j<(t+2)*M&&j<nb;j++){
       if(pend&&!pos){ int fill=0; if(mk){en=o[j];fill=1;ef=ft;} else if(ps>0?l[j]<pe:h[j]>pe){en=ps>0?MN(o[j],pe):MX(o[j],pe);fill=1;ef=fm;}
-        if(fill){ pend=0; r0=(en-pst)*ps/en; if(r0>.002&&r0<.15){ pos=ps;pi=j;st=ist=pst; tp=tpm>0?en+ps*tpm*r0*en:ps*1e18; if(tpm==0){double d=(ptp-en)*ps/en; tp=d>=r0?ptp:en+ps*r0*en;}
+        if(fill){ pend=0; r0=(en-pst)*ps/en; if(r0>.002&&r0<.15){ pos=ps;pi=j;st=ist=pst;HD=0;HR=0; tp=tpm>0?en+ps*tpm*r0*en:ps*1e18; if(tpm==0){double d=(ptp-en)*ps/en; tp=d>=r0?ptp:en+ps*r0*en;}
             if(pos>0?l[j]<=st:h[j]>=st){ei[k]=pi;xi[k]=j;sd[k]=pos;rk[k]=r0;R[k++]=-1-(ef+ft)/r0;pos=0;} } }
         continue; }
-      if(pos){ double ex=0,xf=0; if(pos>0?l[j]<=st:h[j]>=st){ex=pos>0?MN(o[j],st):MX(o[j],st);xf=ft;} else if(pos>0?h[j]>tp:l[j]<tp){ex=tp;xf=fm;}
-        if(ex){double g=(ex-en)*pos/en-ef-xf-(pos>0?fund*(j-pi)/32.:0); ei[k]=pi;xi[k]=j;sd[k]=pos;rk[k]=r0;R[k++]=g/r0;pos=0;} } } }
+      if(pos){ double ex=0,xf=0; if(tpm<-1&&!HD){double hp=en*(1-pos*tpm*r0); if(!(pos>0?l[j]<=st:h[j]>=st)&&(pos>0?h[j]>hp:l[j]<hp)){HD=1;HR=(-tpm*r0-ef-fm-(pos>0?fund*(j-pi)/32.:0))/r0;}} if(pos>0?l[j]<=st:h[j]>=st){ex=pos>0?MN(o[j],st):MX(o[j],st);xf=ft;} else if(pos>0?h[j]>tp:l[j]<tp){ex=tp;xf=fm;}
+        if(ex){double g=(ex-en)*pos/en-ef-xf-(pos>0?fund*(j-pi)/32.:0); ei[k]=pi;xi[k]=j;sd[k]=pos;rk[k]=r0;R[k++]=HD?.5*HR+.5*g/r0:g/r0;pos=0;} } } }
   return k; }
 // same stop size / RR / side but random entry time (luck control)
 void rnd(int nb,const double*o,const double*h,const double*l,int K,const int*ei,const int*sd,const double*rk,double rr,double fm,double ft,double fund,int span,unsigned seed,double*R){ srand(seed);
