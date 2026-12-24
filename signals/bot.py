@@ -11,13 +11,16 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from engine import notify  # noqa: E402
 from signals.rules import scan, valid  # noqa: E402
+from signals.votes import NAMES, votes  # noqa: E402
 
 COINS = ["BTC", "ETH", "BNB", "SOL", "XRP", "DOGE", "ADA", "LINK"]
-TFS = {"1h": 3600, "4h": 14400}
+TFS = {"1h": 3600, "4h": 14400}; SEC = {**TFS, "1d": 86400}
 API = "https://data-api.binance.vision/api/v3/"
 BARS, LATE = 3000, 900                       # history per chart; a signal older than 15 min is not sent
 FEE_M, FEE_T, FUND = .0002, .0008, .0001     # same costs as the backtest
 TP1_R, RISK = 3., .005
+STRONG = 9                                   # notify only when 9+ of the 10 tools agree; weaker signals are recorded silently
+BIGGER = {"1h": "4h", "4h": "1d"}
 OWNER, REPO = (os.environ.get("GITHUB_REPOSITORY", "imtanan-m/trading-bot").split("/") + [""])[:2]
 PAGE = f"https://{OWNER}.github.io/{REPO}/signals.html"
 
@@ -36,10 +39,10 @@ def get(path, **q):
     raise RuntimeError(f"{path}: {err}")
 
 
-def candles(coin, tf, now):
+def candles(coin, tf, now, bars=None):
     """Closed candles only: lists ts,O,H,L,C,V."""
-    sec, out = TFS[tf], {}
-    for a in range(int(now) // sec * sec - BARS * sec, int(now), 1000 * sec):
+    sec, out = SEC[tf], {}; bars = bars or BARS
+    for a in range(int(now) // sec * sec - bars * sec, int(now), 1000 * sec):
         for k in get("klines", symbol=coin + "USDT", interval=tf, startTime=a * 1000, limit=1000):
             if k[0] // 1000 + sec <= now: out[k[0] // 1000] = [float(x) for x in k[1:6]]
     ts = sorted(out); return [ts] + [[out[t][i] for t in ts] for i in range(5)]
@@ -85,11 +88,11 @@ def text(g, kind):
     w, d = ("LONG (buy)", "🟢") if g["side"] > 0 else ("SHORT (sell)", "🔴"); h = f"{g['coin']} {w} · {g['tf'].upper()}"
     if kind == "new":
         pos = 100 * RISK / g["r"]
-        return f"{d} {h} · Entry {px(g['entry'])} · SL {px(g['stop'])} · TP1 {px(g['tp1'])}", (
-            f"Entry: {px(g['entry'])} (abhi, market)\nSL: {px(g['stop'])} ({g['r']*100:.1f}% door)\nTP1: {px(g['tp1'])} pe aadhi position band\n"
+        return f"{d} {h} · {len(g.get('yes', []))}/10 · Entry {px(g['entry'])} · SL {px(g['stop'])} · TP1 {px(g['tp1'])}", (
+            f"{len(g.get('yes', []))}/10 tools raazi: {', '.join(g.get('yes', []))}\n" + (f"Raazi nahi: {', '.join(g['no'])}\n" if g.get("no") else "") + f"\nEntry: {px(g['entry'])} (abhi, market)\nSL: {px(g['stop'])} ({g['r']*100:.1f}% door)\nTP1: {px(g['tp1'])} pe aadhi position band\n"
             f"Baqi aadhi: SL aage barhate jao, main har dafa bataunga\n\n$100 account pe position ~${pos:.0f}, SL lage to nuqsan ~$0.50\n"
             f"Agar qeemat entry se {px(abs(g['entry'] - g['stop0']) * .25)} se zyada aage nikal chuki ho to chhor dein.\n\n"
-            f"Backtest mein aise 100 signals mein se taqreeban {'44' if g['tf'] == '4h' else '35'} jeete (2025-26). Pehle farzi paise se dekhein.")
+            f"Backtest mein aise 100 signals mein se taqreeban {'44' if g['tf'] == '4h' else '36'} jeete (2025-26). Pehle farzi paise se dekhein.")
     if kind == "stop": return f"🔧 {h}: SL ab {px(g['stop'])}", f"SL {px(g['stop'])} pe le jayein. Entry {px(g['entry'])}, abhi qeemat {px(g['last'])}."
     if kind == "tp1": return f"🎯 {h}: TP1 mil gaya {px(g['tp1'])}", f"Aadhi position band karein. Baqi ka SL {px(g['stop'])}."
     return f"{'✅' if g['R'] > 0 else '❌'} {h}: band {px(g['exit'])} ({g['R']:+.2f}R)", f"Trade khatam. Entry {px(g['entry'])}, nikle {px(g['exit'])}. $100 pe 0.5% risk se {'+' if g['R'] > 0 else '-'}${abs(g['R']) * .5:.2f}."
@@ -114,7 +117,7 @@ def tell(g, kind, title=None, body=None):
         try:
             full = f"@{OWNER}\n\n{body}\n\n[Signals page]({PAGE})"
             if g is None or not g.get("issue"):
-                n = gh("POST", "issues", title=title, body=full)["number"]
+                n = gh("POST", "issues", title=title, body=full, assignees=[OWNER])["number"]
                 if g is not None: g["issue"] = n
                 else: gh("PATCH", f"issues/{n}", state="closed")
             else:
@@ -144,7 +147,7 @@ def save(S):
 
 
 # ---------------------------------------------------------------- one step
-def on_close(S, coin, tf, k, now, price):
+def on_close(S, coin, tf, k, now, price, big=None):
     """A new candle closed on this chart: move stops, look for a setup, refresh the watch levels. -> [(signal, kind)]"""
     ts, ev = k[0], []; end = ts[-1] + TFS[tf]; setups, trail, st = scan(*k[1:]); S["watch"][f"{coin}-{tf}"] = dict(st, bar_end=end, vol=k[5][-1])
     g = next((g for g in S["signals"] if g["status"] == "open" and g["coin"] == coin and g["tf"] == tf), None)
@@ -152,14 +155,17 @@ def on_close(S, coin, tf, k, now, price):
         if end > g["bar_end"] and move_stop(g, trail[-1]): ev.append((g, "stop"))
     elif setups[-1] and now - end <= LATE:
         g = open_signal(coin, tf, end, setups[-1], price, now)
-        if g: S["signals"].append(g); ev.append((g, "new"))
+        if g:
+            b = big or candles(coin, BIGGER[tf], now, 300); v = votes(g["side"], *[x[-1200:] for x in k[1:]], [x[-300:] for x in b[1:]], g["r"])
+            g["yes"] = [n for n in NAMES if v[n]]; g["no"] = [n for n in NAMES if not v[n]]; g["strong"] = len(g["yes"]) >= STRONG
+            S["signals"].append(g); ev.append((g, "new"))
     elif setups[-1]: log("late setup skipped", coin, tf, int(now - end), "s")
     S["done"][f"{coin}-{tf}"] = end; return ev
 
 
 def main():
     end = time.time() + float(os.environ.get("RUN_MINUTES", "330")) * 60; S = load(); S.setdefault("watch", {}); S.setdefault("done", {}); saved = 0
-    if os.environ.get("SEND_TEST") == "true": S["channels"] = tell(None, "test", "🔔 Test: signals chalu hain", "Ye sirf test hai, koi trade nahi. Asli signal isi tarah aayega.")
+    if os.environ.get("SEND_TEST") == "true" or S.get("tested") != 2: S["tested"] = 2; S["channels"] = tell(None, "test", "🔔 Test 2: mazboot signals chalu hain", "Ye sirf test hai, koi trade nahi. Asli signal isi tarah app pe aayega.")
     while time.time() < end:
         ev = []
         try:
@@ -179,7 +185,8 @@ def main():
             if ev or now - saved > 300:
                 closed = [g for g in S["signals"] if g["status"] != "open"][-300:]; S["signals"] = closed + [g for g in S["signals"] if g["status"] == "open"]
                 save(S); saved = now                                                          # saved first: a crash can't send the same signal twice
-            for g, kind in ev: tell(g, kind)
+            for g, kind in ev:
+                if g.get("strong"): tell(g, kind)
             if any(k == "new" for _, k in ev): save(S)                                         # keeps the issue number
         except Exception as e:  # noqa: BLE001
             log("error", repr(e)[:300]); time.sleep(20)
