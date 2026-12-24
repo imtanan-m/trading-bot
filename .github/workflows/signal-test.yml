@@ -16,4 +16,4 @@ jobs:
       - run: pip install -q requests
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: python -c "from signals.bot import tell; assert tell(None, 'test', '🔔 Test 3 - phone check', 'Ye sirf test hai, koi trade nahi. Agar ye phone pe push aaya hai to sab set hai.')"
+        run: python -c "from signals.bot import tell; assert tell(None, 'test', '🔔 Test 4 - phone check', 'Ye sirf test hai, koi trade nahi. Agar ye phone pe push aaya hai to sab set hai.')"
