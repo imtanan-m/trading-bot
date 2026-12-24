@@ -23,7 +23,7 @@ jobs:
           import time
           from signals.bot import tell
           g = {}
-          print(tell(g, "test", "🔔 Test 5 - phone check", "Ye sirf test hai, koi trade nahi."))
+          print(tell(g, "test", "🔔 Test 6 - phone check", "Ye sirf test hai, koi trade nahi."))
           time.sleep(40)
-          print(tell(g, "test", "🔔 Test 5 - doosri koshish", "Ye bhi sirf test hai, koi trade nahi."))
+          print(tell(g, "test", "🔔 Test 6 - doosri koshish", "Ye bhi sirf test hai, koi trade nahi."))
           PY
