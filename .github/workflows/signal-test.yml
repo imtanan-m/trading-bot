@@ -14,16 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - name: GitHub (issue stays open, then a comment) and ntfy if its secret is set
+      - name: Same path as a real signal
         env:
-          GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           python - <<'PY'
-          import time
           from signals.bot import tell
-          g = {}
-          print(tell(g, "test", "🔔 Test 6 - phone check", "Ye sirf test hai, koi trade nahi."))
-          time.sleep(40)
-          print(tell(g, "test", "🔔 Test 6 - doosri koshish", "Ye bhi sirf test hai, koi trade nahi."))
+          ok = tell(None, "new", "🔔 Test: bot jur gaya", "Ye sirf test hai, koi trade nahi. Asli signal isi tarah aayega.")
+          assert "ntfy" in ok, "ntfy did not accept the message, or NTFY_TOPIC is not set"
           PY

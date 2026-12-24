@@ -3,7 +3,7 @@ There is no order code and no exchange key here.
 
 Rule: BOS breakout + volume 1.5x + 800 EMA side (research/smc). Half is closed at 3R, the rest follows a trailing stop.
 State/output: branch `sig-live` -> signals.json (read by docs/signals.html)
-Notifications: a GitHub issue that mentions the owner (no setup), plus ntfy (secret NTFY_TOPIC) and Telegram if configured."""
+Notifications: ntfy (secret NTFY_TOPIC) and Telegram if configured; a GitHub issue only when ntfy is missing or fails."""
 import json, os, subprocess, sys, time
 
 import requests
@@ -113,7 +113,7 @@ def tell(g, kind, title=None, body=None):
             r = requests.post("https://ntfy.sh/", json=dict(topic=os.environ["NTFY_TOPIC"], title=title, message=body, priority=5 if kind == "new" else 3, click=PAGE), timeout=15); r.raise_for_status(); ok.append("ntfy")
         except requests.RequestException as e: log("ntfy failed", type(e).__name__)      # never log the topic
     if notify.enabled() and notify.send(f"<b>{title}</b>\n{body}"): ok.append("telegram")
-    if os.environ.get("GH_TOKEN"):
+    if os.environ.get("GH_TOKEN") and "ntfy" not in ok:                              # backup only, so GitHub sends no extra e-mails
         try:
             full = f"@{OWNER}\n\n{body}\n\n[Signals page]({PAGE})"
             if g is None or not g.get("issue"):
