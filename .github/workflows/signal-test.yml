@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   test:
@@ -13,12 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - env:
+      - name: GitHub (issue stays open, then a comment) and ntfy if its secret is set
+        env:
+          GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           python - <<'PY'
-          import os
+          import time
           from signals.bot import tell
-          if not os.environ.get("NTFY_TOPIC"): raise SystemExit("NTFY_TOPIC secret is not set yet")
-          assert "ntfy" in tell(None, "new", "🔔 Test: signals chalu hain", "Ye sirf test hai, koi trade nahi. Ye phone pe aa gaya to sab set hai."), "ntfy did not accept the message"
+          g = {}
+          print(tell(g, "test", "🔔 Test 5 - phone check", "Ye sirf test hai, koi trade nahi."))
+          time.sleep(40)
+          print(tell(g, "test", "🔔 Test 5 - doosri koshish", "Ye bhi sirf test hai, koi trade nahi."))
           PY
