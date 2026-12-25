@@ -205,7 +205,8 @@ class MemeCollector:
         for p in due:
             try:
                 js = self.get(f"/networks/solana/pools/{p['address']}/ohlcv/minute",
-                              {"aggregate": 1, "limit": 1000, "currency": "usd"})
+                              {"aggregate": 1, "limit": 1000, "currency": "usd",
+                               "before_timestamp": int(p["seen"] + (HOLD_H + 1) * 3600)})
                 ol = (((js.get("data") or {}).get("attributes") or {}).get("ohlcv_list")) or []
                 p["candles"] = sorted([[int(k[0])] + [float(x) for x in k[1:6]] for k in ol
                                        if p["seen"] - 300 <= k[0] <= p["seen"] + (HOLD_H + 1) * 3600])
@@ -320,7 +321,7 @@ class MemeCollector:
         while True:
             try:
                 now = time.time()
-                if not self.stop_discovery() and now - last_disc > 120:
+                if not self.stop_discovery() and now - last_disc > (120 if len(self.pending) < 2500 else 600):    # catch up when behind
                     self.discover()
                     last_disc = now
                 self.finalize_due()

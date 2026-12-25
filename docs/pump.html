@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pump.fun Radar · Paper Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.paperband{position:sticky;top:0;z-index:30;background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;
+  padding:calc(5px + env(safe-area-inset-top)) 10px 5px;letter-spacing:.2px}
+.top{border-bottom:1px solid var(--grid2);padding:10px 16px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px;font-weight:750;font-stretch:115%;letter-spacing:-.2px}
+.back{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:4px 10px;background:var(--sheet);font-size:14px}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.sync b{font-weight:600;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+h2{font-size:13.5px;font-weight:650;color:var(--mute);margin:26px 0 10px}
+.panel{background:var(--sheet);border:1px solid var(--grid2);border-radius:var(--rad);box-shadow:var(--shadow)}
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px,16px 16px;background-position:-1px -1px}
+
+.hero{padding:16px 18px}
+.hero .big{font-size:clamp(20px,5vw,28px);font-weight:740;font-stretch:112%;line-height:1.2;margin:0 0 6px;max-width:36ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--grid2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td.r,th.r{text-align:right}
+td:first-child{white-space:normal;min-width:150px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:10px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2)}
+.stats b{display:block;font-size:17px;font-weight:720}
+.stats span{font-size:12px;color:var(--mute)}
+details{border-top:1px solid var(--grid2);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);max-width:70ch}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pick button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--mute)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.card{padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--grid2)}.card.L{border-left-color:var(--up)}.card.S{border-left-color:var(--down)}
+.card h3{margin:0;font-size:19px;font-weight:740;font-stretch:112%;display:flex;justify-content:space-between;gap:10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}.lv span{display:block;font-size:12px;color:var(--mute)}.lv b{font-size:17px;font-weight:700}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid2)}.w>div{padding:11px 14px;border-bottom:1px solid var(--grid2);font-size:13.5px}.w>div:nth-child(odd){border-right:1px solid var(--grid2)}
+.w b{display:block;font-size:17px;font-weight:700}.w .off{opacity:.55}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.seg button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.warn{background:var(--mark);color:var(--markInk);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:12px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--grid2);border-radius:8px;overflow:hidden;margin-bottom:18px}.sw a{padding:10px;text-align:center;font-weight:650;text-decoration:none;color:var(--mute);background:var(--sheet)}.sw a[aria-current]{background:var(--ink);color:var(--paper)}
+</style>
+</head>
+<body>
+<div class="paperband" role="note">SIRF PAPER · koi asli khareed nahi hoti</div>
+<header class="top"><div class="top-in"><a class="back" href="index.html">‹ Paper Desk</a><h1>Pump.fun Radar</h1><div class="sync" id="sync">Load ho raha hai…</div></div></header>
+<main>
+  <nav class="sw" aria-label="Signals ki qisam"><a href="signals.html">BTC / Futures</a><a href="pump.html" aria-current="page">Pump.fun</a></nav>
+  <div id="stale" class="warn" hidden></div>
+  <h2>Live record (har coin pe farzi $10)</h2><section class="panel"><div class="stats" id="stats"></div></section><p class="mute" id="verdict" style="font-size:14px"></p>
+  <h2>Abhi nazar mein</h2><div id="open"></div>
+  <h2>Khatam hue</h2><section class="panel tw"><table><thead><tr><th>Coin</th><th>Kab</th><th class="r">Sab se upar</th><th class="r">$10 pe</th></tr></thead><tbody id="hist"></tbody></table></section>
+  <h2>Samajhne ke liye</h2><section class="panel" style="padding:4px 14px">
+    <details><summary>Coin kaise chuna jata hai?</summary><p id="how"></p></details>
+    <details><summary>Farzi trade kaise chalti hai?</summary><p>Chunne ke 60 second baad ki qeemat pe khareed, kyunke insaan ko itna waqt lagta hai. 2x pe becho, -50% pe niklo, warna 6 ghante baad. Fees aur qeemat ka asar shamil hai.</p></details>
+    <details><summary>Khatre</summary><p>Chune hue coins mein se bhi aadhe se zyada nuqsan dete hain, aur taqreeban har 4 mein se 1 aadhe se zyada paisa kha jata hai. Kuch coins mein liquidity ek second mein nikal jati hai aur stop loss kaam nahi karta.</p></details>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),gh=location.hostname.endsWith('github.io'),OWNER=gh?location.hostname.split('.')[0]:'imtanan-m',REPO=gh?location.pathname.split('/')[1]:'trading-bot';
+const U=Q.get('src')||`https://raw.githubusercontent.com/${OWNER}/${REPO}/pump-live/pump.json`;let D=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=v=>(v>=0?'+$':'−$')+Math.abs(v).toFixed(2),cls=v=>v>0?'up':v<0?'down':'',k=v=>v==null?'—':'$'+(v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'k');
+const at=s=>new Date(s*1000).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),link=g=>`https://www.geckoterminal.com/solana/pools/${encodeURIComponent(g.address)}`;
+function render(){const age=Math.max(0,Date.now()/1000-D.updated),st=D.stats,m=D.model||{},op=D.picks.filter(g=>g.status=='open').reverse(),cl=D.picks.filter(g=>g.status=='closed').sort((a,b)=>b.closed-a.closed);
+ $('#sync').innerHTML=`Update: <b>${age<90?'abhi':Math.round(age/60)+' min pehle'}</b>`;$('#stale').hidden=age<1200;$('#stale').textContent='Radar ka update '+Math.round(age/60)+' minute purana hai.';
+ $('#stats').innerHTML=`<div><b>${st.n}</b><span>coins khatam</span></div><div><b>${st.n?Math.round(st.big/st.n*100)+'%':'—'}</b><span>2x tak gaye</span></div><div><b class="${cls(st.sum)}">${st.n?usd(st.sum):'—'}</b><span>kul nateeja</span></div><div><b class="${cls(st.sum)}">${st.n?usd(st.sum/st.n):'—'}</b><span>ausat har $10 pe</span></div>`;
+ $('#verdict').textContent=st.n<300?`Abhi faisla na karein. Kam az kam 300 coins khatam hone pe pata chalega ke ye faida deta hai ya nahi (${st.n}/300).`:st.sum>0?'300 se zyada coins ke baad faide mein hai, lekin asli khareed mein deri aur fees zyada ho sakti hain.':'300 se zyada coins ke baad nuqsan mein hai. Asli paisa na lagayein.';
+ $('#open').innerHTML=op.slice(0,25).map(g=>{const x=g.entry?g.last/g.entry-1:null;return `<section class="panel card"><h3><span>${esc(g.name)} ${g.notified?'<span title="notification gayi">🔔</span>':''}</span><span class="${cls(x)}">${x==null?'khareed ka intezar':(x>=0?'+':'−')+Math.abs(x*100).toFixed(0)+'%'}</span></h3><div class="lv"><div><span>Pump chance</span><b>${Math.round(g.score*100)}%</b></div><div><span>Market cap</span><b>${k(g.fdv)}</b></div><div><span>Liquidity</span><b>${k(g.reserve)}</b></div></div><span class="mute" style="font-size:13px">${at(g.t)} · ${g.buyers??'?'} khareedar · <a href="${link(g)}" target="_blank" rel="noopener">Chart</a></span></section>`}).join('')||'<section class="panel card"><b>Abhi koi coin pass nahi hua.</b></section>';
+ $('#hist').innerHTML=cl.slice(0,80).map(g=>`<tr><td><a href="${link(g)}" target="_blank" rel="noopener"><b>${esc(g.name)}</b></a>${g.notified?' 🔔':''}</td><td>${at(g.t)}</td><td class="r">${g.peak.toFixed(1)}x</td><td class="r ${cls(g.ret)}"><b>${usd(g.ret*10)}</b></td></tr>`).join('')||'<tr><td colspan="4" class="mute">Abhi koi coin khatam nahi hua.</td></tr>';
+ $('#how').textContent=`Har minute naye Solana coins aate hain. Model ne ${(m.coins||0).toLocaleString('en-US')} purane coins se seekha ke 2x se pehle coin kaisa dikhta hai: liquidity, market cap, khareedar, volume. Sirf upar ke 1% chune jate hain. Purane data mein in ke ${Math.round((m.top_hit||0)*100)}% 2x tak gaye, jabke aam coin ke ${Math.round((m.base||0)*100)}%. Ab tak ${D.scanned.toLocaleString('en-US')} coins dekhe.`}
+async function load(){try{const r=await fetch(U+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}catch(e){if(!D)$('#sync').textContent='Pehla update abhi nahi aaya'}}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
