@@ -10,6 +10,7 @@ a = g(); B.step(a, 1., 2e4, 61); assert B.step(a, .2, 2e4, 99) == "closed" and a
 a = g(); B.step(a, 1., 2e4, 61); assert B.step(a, 1., 50, 99) == "closed" and a["why"] == "liquidity gayi" and a["ret"] < -.2
 a = g(); B.step(a, 1., 2e4, 61); assert B.step(a, 1.1, 2e4, 6 * 3600 + 99) == "closed" and a["why"] == "6 ghante"
 a = g(); B.step(a, 1., 2e4, 700); assert a["status"] == "skipped"
+a = g(); B.step(a, 1., 2e4, 61); B.step(a, .004, 2e4, 99); assert a["why"].startswith("RUG")
 assert B.clean("<img onerror=x> / SOL") == "img onerrorx"
 c = lambda *k: dict(seen=1000, candles=[list(x) for x in k])
 assert M.doubled(c([1080, 1, 1, 1, 1, 99], [1140, 1, 2.1, 1, 2, 99])) == 1 and M.doubled(c([1080, 1, 1, 1, 1, 99], [1140, 1, 2.1, 1, 2, 5])) == 0 and M.doubled(c()) is None

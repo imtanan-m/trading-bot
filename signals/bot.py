@@ -186,7 +186,11 @@ def main():
                 closed = [g for g in S["signals"] if g["status"] != "open"][-300:]; S["signals"] = closed + [g for g in S["signals"] if g["status"] == "open"]
                 save(S); saved = now                                                          # saved first: a crash can't send the same signal twice
             for g, kind in ev:
-                if g.get("strong"): tell(g, kind)
+                if not g.get("strong"): continue
+                if kind == "stop":                                                            # tiny stop moves stay on the page, no phone alert
+                    if abs(g["stop"] - g.get("told", g["stop0"])) < .25 * abs(g["entry"] - g["stop0"]): continue
+                    g["told"] = g["stop"]
+                tell(g, kind)
             if any(k == "new" for _, k in ev): save(S)                                         # keeps the issue number
         except Exception as e:  # noqa: BLE001
             log("error", repr(e)[:300]); time.sleep(20)

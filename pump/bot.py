@@ -56,7 +56,7 @@ def step(g, price, res, now):
         if now > g["t"] + 600: g.update(status="skipped"); return None
         g.update(entry=price, entry_t=int(now), last=price, peak=1.); return None
     x = price / g["entry"]; g["last"] = price; g["peak"] = max(g["peak"], x)
-    why = "2x" if x >= TP else "stop" if x <= SL else "6 ghante" if now > g["entry_t"] + HOLD else None
+    why = "2x" if x >= TP else "RUG, liquidity nikal gayi" if x <= .1 else "stop" if x <= SL else "6 ghante" if now > g["entry_t"] + HOLD else None
     if res is not None and res < 300 and why is None: why = "liquidity gayi"
     if not why: return None
     im = impact(res if why == "liquidity gayi" else g["reserve"]); g.update(status="closed", why=why, closed=int(now), exit=price, ret=min(x, TP) * (1 - COST - im) / (1 + COST + impact(g["reserve"])) - 1); return "closed"
@@ -108,7 +108,7 @@ def main():
                 g = dict(id=p["id"], address=p["address"], token=p["token"], name=clean(p["name"]), dex=p["dex"], t=int(time.time()), score=s, price0=p["price"], reserve=p["reserve"], fdv=p["fdv"], buyers=p["buyers_m5"], entry=None, status="open", notified=False)
                 S["sent"] = [v for v in S["sent"] if v > g["t"] - 86400]
                 if len(S["sent"]) < PER_DAY and (not S["sent"] or g["t"] - S["sent"][-1] >= GAP):
-                    g["notified"] = push(f"🚀 {g['name']}: pump ka chance", f"Aise coins mein se backtest mein ~{L['top_hit']*100:.0f}% 2x tak gaye (aam coin {L['base']*100:.0f}%). Baqi zyada tar gir gaye.\nMarket cap ${(p['fdv'] or 0)/1000:.0f}k, liquidity ${p['reserve']/1000:.0f}k, 5 min mein {p['buyers_m5']} khareedar\nPlan: 2x pe becho, -50% pe niklo, 6 ghante max\nToken: {g['token']}\nSIRF PAPER TEST. 3 minute se purana ho to chhor dein.",
+                    g["notified"] = push(f"🚀 {g['name']}: pump ka chance", f"Aise coins mein se backtest mein ~{L['top_hit']*100:.0f}% 2x tak gaye (aam coin {L['base']*100:.0f}%). Baqi zyada tar gir gaye.\nMarket cap ${(p['fdv'] or 0)/1000:.0f}k, liquidity ${p['reserve']/1000:.0f}k, 5 min mein {p['buyers_m5']} khareedar\nPlan: 2x pe becho, -50% pe niklo, 6 ghante max\nToken: {g['token']}\nHar 4 mein se ~1 rug hota hai (poora paisa gaya). Chart pe achanak lakhon % ka spike aksar rug ki nishani hai, profit nahi.\nSIRF PAPER TEST. 3 minute se purana ho to chhor dein.",
                                          f"https://www.geckoterminal.com/solana/pools/{p['address']}", 4)
                     if g["notified"]: S["sent"].append(g["t"])
                 S["picks"].append(g); ch = True; log("PICK", g["name"], round(s, 3), "notified" if g["notified"] else "")
