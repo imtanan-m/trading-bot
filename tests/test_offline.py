@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import pandas as pd
+import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -81,6 +82,11 @@ def ok(c, m):
     print("  ok -", m)
 
 
+def have(b):
+    """The bot's coins that have offline candles (the simulated runs traded exactly these)."""
+    return [x for x in b["symbols"] if os.path.exists(os.path.join(ROOT, "data", f"{x.replace('/', '_')}_{b['timeframe']}.csv"))]
+
+
 with tempfile.TemporaryDirectory() as d:
     run_cycle.STATE_DIR, run_cycle.OUT = os.path.join(d, "state"), os.path.join(d, "out")
     start = pd.Timestamp("2024-02-01 00:05", tz="UTC")
@@ -88,9 +94,9 @@ with tempfile.TemporaryDirectory() as d:
         NOW["t"] = start + pd.Timedelta(hours=6 * i)
         run_cycle.main()
     summ = json.load(open(os.path.join(run_cycle.OUT, "summary.json")))
-    ok(len(summ["bots"]) == 9 and not summ["errors"], "9 bots ran without errors: " + str(summ["errors"]))
+    ok(len(summ["bots"]) == len(yaml.safe_load(open(os.path.join(ROOT, "bots.yaml")))["bots"]) and not summ["errors"], "all bots ran without errors: " + str(summ["errors"]))
     need = {"id", "name", "equity", "return_pct", "positions", "trades", "stats", "curve", "change_24h", "radar"}
-    ok(set(summ["coins"]) == {"BTC/USDT", "ETH/USDT", "SOL/USDT"} and summ["usd_pkr"], "market snapshot + PKR rate")
+    ok(set(summ["coins"]) >= {"BTC/USDT", "ETH/USDT", "SOL/USDT"} and summ["usd_pkr"], "market snapshot + PKR rate")
     ok(all(r["conditions"] for b in summ["bots"] if b["id"] != "hold" for r in b["radar"].values()), "signal radar filled")
     ok(all("score" in r for b in summ["bots"] if b["scanner"] for r in b["radar"].values()), "scanner bots rank coins")
     ok(all(need <= set(b) for b in summ["bots"]), "summary has all dashboard fields")
@@ -105,12 +111,12 @@ with tempfile.TemporaryDirectory() as d:
     st = json.load(open(os.path.join(run_cycle.STATE_DIR, "futures_swing.json")))
     from engine.portfolio import Portfolio, run_series
     from engine.strategies import build
-    import yaml
+
     cfg = yaml.safe_load(open(os.path.join(ROOT, "bots.yaml")))
     b = next(x for x in cfg["bots"] if x["id"] == "futures_swing")
     s = build(b["kind"], b["params"])
     first = pd.Timestamp(st["equity"][0][0])
-    pr = {sym: s.prepare(fake_klines(sym, "4h", 5000)) for sym in ["BTC/USDT", "ETH/USDT"]}
+    pr = {sym: s.prepare(fake_klines(sym, "4h", 5000)) for sym in have(b)}
     p = Portfolio(s, b["risk"], b["capital"], b["fee_pct"], b["slippage_pct"])
     run_series(p, pr, start=first)
     ok(abs(p.equity() - st["equity"][-1][1]) < 1.0 and len(p.st["trades"]) == len(st["trades"]),
@@ -121,7 +127,7 @@ with tempfile.TemporaryDirectory() as d:
     st = json.load(open(os.path.join(run_cycle.STATE_DIR, "momentum_ls.json")))
     b = next(x for x in cfg["bots"] if x["id"] == "momentum_ls")
     s = build(b["kind"], b["params"])
-    pr = {sym: s.prepare(fake_klines(sym, "1d", 5000)) for sym in ["BTC/USDT", "ETH/USDT", "SOL/USDT"]}
+    pr = {sym: s.prepare(fake_klines(sym, "1d", 5000)) for sym in have(b)}
     p = Portfolio(s, b["risk"], b["capital"], b["fee_pct"], b["slippage_pct"])
     run_series(p, pr, start=pd.Timestamp(st["equity"][0][0]))
     ok(abs(p.equity() - st["equity"][-1][1]) < 1.0 and len(p.st["trades"]) == len(st["trades"]),
@@ -148,7 +154,7 @@ with tempfile.TemporaryDirectory() as d:
     ok(fb["futures"] and fb["leverage"] == 5, "futures bot reported with 5x leverage")
     b = next(x for x in cfg["bots"] if x["id"] == "futures_swing")
     s = build(b["kind"], b["params"])
-    pr = {sym: s.prepare(fake_klines(sym, "4h", 50000)) for sym in ["BTC/USDT", "ETH/USDT", "SOL/USDT"]}
+    pr = {sym: s.prepare(fake_klines(sym, "4h", 50000)) for sym in have(b)}
     p = Portfolio(s, b["risk"], b["capital"], b["fee_pct"], b["slippage_pct"])
     run_series(p, pr, start=pd.Timestamp(st["equity"][0][0]))
     ok(abs(p.equity() - st["equity"][-1][1]) < 1.0 and len(p.st["trades"]) == len(st["trades"]),
@@ -165,6 +171,6 @@ with tempfile.TemporaryDirectory() as d:
     NOW["t"] += pd.Timedelta(hours=6)
     run_cycle.main()
     summ = json.load(open(os.path.join(run_cycle.OUT, "summary.json")))
-    ok(len(summ["bots"]) == 8 and len(summ["errors"]) == 1, "one failing bot is isolated and reported")
+    ok(len(summ["bots"]) == len(cfg["bots"]) - 1 and len(summ["errors"]) == 1, "one failing bot is isolated and reported")
 
 print(f"\nALL {ok_count} CHECKS PASSED")
