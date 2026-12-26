@@ -63,6 +63,7 @@ details p{color:var(--mute);max-width:70ch}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .warn{background:var(--mark);color:var(--markInk);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:12px}
 .sw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--grid2);border-radius:8px;overflow:hidden;margin-bottom:18px}.sw a{padding:10px;text-align:center;font-weight:650;text-decoration:none;color:var(--mute);background:var(--sheet)}.sw a[aria-current]{background:var(--ink);color:var(--paper)}
+.tw th,.tw td{padding-left:8px;padding-right:8px;font-size:13.5px}.tw td:nth-child(2){font-size:12.5px;white-space:normal}
 </style>
 </head>
 <body>
@@ -74,7 +75,7 @@ details p{color:var(--mute);max-width:70ch}
   <h2>Live record (har coin pe farzi $10)</h2><section class="panel"><div class="stats" id="stats"></div></section><p class="mute" id="verdict" style="font-size:14px"></p>
   <p class="mute" style="font-size:13px">Record 26 Dec ko naye sire se shuru hua. Purane record mein khaali pools ki nakli qeemat ke spikes jeet gin liye gaye thay, is liye wo hata diya.</p>
   <h2>Abhi nazar mein</h2><div id="open"></div>
-  <h2>Khatam hue</h2><section class="panel tw"><table><thead><tr><th>Coin</th><th>Kab</th><th class="r">Sab se upar</th><th class="r">$10 pe</th></tr></thead><tbody id="hist"></tbody></table></section>
+  <h2>Khatam hue</h2><section class="panel tw"><table><thead><tr><th>Coin</th><th>Kab</th><th class="r">Top</th><th class="r">$10 pe</th></tr></thead><tbody id="hist"></tbody></table></section>
   <h2>Samajhne ke liye</h2><section class="panel" style="padding:4px 14px">
     <details><summary>Coin kaise chuna jata hai?</summary><p id="how"></p></details>
     <details><summary>Farzi trade kaise chalti hai?</summary><p>Chunne ke 60 second baad ki qeemat pe khareed, kyunke insaan ko itna waqt lagta hai. 2x pe becho, -50% pe niklo, warna 6 ghante baad. Fees aur qeemat ka asar shamil hai.</p></details>
