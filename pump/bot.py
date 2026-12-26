@@ -75,7 +75,7 @@ def step(g, price, res, now):
     r = g["reserve"] if res is None else res
     why = "RUG, liquidity nikal gayi" if r < .25 * g["reserve"] or x <= .1 else "2x" if x >= TP and ok else "stop" if x <= SL else "6 ghante" if now > g["entry_t"] + HOLD else None
     if not why: return None
-    g.update(status="closed", why=why, closed=int(now), exit=price, res_exit=r, ret=net(proceeds(min(x, TP) if why == "2x" else x, r), g["reserve"])); return "closed"
+    g.update(status="closed", why=why, closed=int(now), exit=price, res_exit=r, ret=net(proceeds(min(x, TP) if why == "2x" else x if ok else min(x, 1.), r), g["reserve"])); return "closed"
 
 
 def clean(s): return re.sub(r"[^\w $.\-/]", "", s.split(" / ")[0])[:24].strip() or "?"

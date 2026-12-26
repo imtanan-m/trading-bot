@@ -1,0 +1,37 @@
+name: Trend coins (paper only)
+
+# Each run watches the market for ~5.5 h and then starts the next one. The schedule is only a safety net.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "53 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: trend-coins
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: python tests/test_trend.py
+      - name: Watch and alert (public data only, no wallet)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_MINUTES: "330"
+        run: python -u trend/bot.py
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run trend.yml --ref main --repo "$GITHUB_REPOSITORY"

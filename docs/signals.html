@@ -62,14 +62,14 @@ details p{color:var(--mute);max-width:70ch}
 .seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.seg button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .warn{background:var(--mark);color:var(--markInk);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:12px}
-.sw{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--grid2);border-radius:8px;overflow:hidden;margin-bottom:18px}.sw a{padding:10px;text-align:center;font-weight:650;text-decoration:none;color:var(--mute);background:var(--sheet)}.sw a[aria-current]{background:var(--ink);color:var(--paper)}
+.sw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--grid2);border-radius:8px;overflow:hidden;margin-bottom:18px}.sw a{padding:10px;text-align:center;font-weight:650;text-decoration:none;color:var(--mute);background:var(--sheet)}.sw a[aria-current]{background:var(--ink);color:var(--paper)}
 </style>
 </head>
 <body>
 <div class="paperband" role="note">SIRF SIGNAL · bot koi order nahi lagata</div>
 <header class="top"><div class="top-in"><a class="back" href="index.html">‹ Paper Desk</a><h1>Live Signals</h1><div class="sync" id="sync">Load ho raha hai…</div></div></header>
 <main>
-  <nav class="sw" aria-label="Signals ki qisam"><a href="signals.html" aria-current="page">BTC / Futures</a><a href="pump.html">Pump.fun</a></nav>
+  <nav class="sw" aria-label="Signals ki qisam"><a href="signals.html" aria-current="page">Futures</a><a href="pump.html">Pump.fun</a><a href="trend.html">Trends</a></nav>
   <div id="stale" class="warn" hidden></div>
   <h2 style="margin-top:4px">Abhi chalne wale signals</h2><div id="open"></div>
   <h2>Agla signal kahan ban sakta hai</h2><div class="seg" id="seg" aria-label="Coin chunein"></div><div id="watch"></div>
