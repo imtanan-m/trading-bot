@@ -15,7 +15,7 @@ from pump import bot as B  # noqa: E402
 EVENTS = [("New Year 2027", r"2027|newyear|happyny|fireworks|^nye", "2027-01-05"), ("Chinese New Year (Goat/Sheep)", r"sheep|goat|lunarnew|yearofthe", "2027-02-20")]
 SEARCH = [("New Year 2027", "2027"), ("New Year 2027", "new year"), ("Chinese New Year (Goat/Sheep)", "sheep"), ("Chinese New Year (Goat/Sheep)", "goat"), ("Chinese New Year (Goat/Sheep)", "lunar new year")]
 MAX_AGE, HOLD_A, HOLD_B, PER_DAY, GAP = 14 * 86400, 24 * 3600, 7 * 86400, 6, 1200
-CHECKS = ["30 min se purana", "Liquidity $20k+", "Market cap sahi", "Asli volume", "50+ alag khareedar", "Bechne wale bhi hain", "200+ holders", "Top 10 ke paas 40% se kam", "Mint/freeze band", "Naam mein sab se bara"]
+CHECKS = ["30 min se purana", "Liquidity $20k+", "Pool banane wale ka nahi", "Asli volume", "50+ alag khareedar", "Bechne wale bhi hain", "200+ holders", "Top 10 ke paas 40% se kam", "Mint/freeze band", "Naam mein sab se bara"]
 PAGE = B.PAGE.replace("pump.html", "trend.html")
 f = lambda x: None if x in (None, "") else float(x)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
@@ -73,7 +73,7 @@ def checks(c, peers, now):
     """Ten yes/no answers; None = not looked up yet."""
     i = c.get("info"); h = (i or {}).get("holders") or {}; n = f(h.get("count")); t10 = f((h.get("distribution_percentage") or {}).get("top_10"))
     lead = all(c["res"] >= p["res"] for p in peers if p["id"] != c["id"] and norm(p["name"]) == norm(c["name"]))
-    return [now - c["created"] >= 1800, c["res"] >= 20000, 20000 <= c["mc"] <= 40 * c["res"], c["v1"] >= 10000 and not frozen(c), c["buyers"] >= 50, c["sells"] >= max(10, .25 * c["buys"]),
+    return [now - c["created"] >= 1800, c["res"] >= 20000, max(20000, c["res"]) <= c["mc"] <= 40 * c["res"], c["v1"] >= 10000 and not frozen(c), c["buyers"] >= 50, c["sells"] >= max(10, .25 * c["buys"]),
             None if i is None else (n or 0) >= 200, None if i is None else t10 is not None and t10 <= 40, None if i is None else not B.danger(i) and i.get("mint_authority") == "no", lead]
 
 

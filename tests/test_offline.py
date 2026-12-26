@@ -141,14 +141,14 @@ with tempfile.TemporaryDirectory() as d:
        f"scanner incremental == continuous (${p.equity():.2f} vs ${st['equity'][-1][1]:.2f})")
 
     # futures bot: trades both sides, uses leverage, survives restarts identically
-    st = json.load(open(os.path.join(run_cycle.STATE_DIR, "futures_scalper.json")))
+    st = json.load(open(os.path.join(run_cycle.STATE_DIR, "futures_swing.json")))
     sides = {t["side"] for t in st["trades"]}
     ok(len(st["trades"]) > 3 and sides <= {"long", "short"}, f"futures bot traded: {len(st['trades'])} trades, sides {sides}")
-    fb = next(x for x in summ["bots"] if x["id"] == "futures_scalper")
+    fb = next(x for x in summ["bots"] if x["id"] == "futures_swing")
     ok(fb["futures"] and fb["leverage"] == 5, "futures bot reported with 5x leverage")
-    b = next(x for x in cfg["bots"] if x["id"] == "futures_scalper")
+    b = next(x for x in cfg["bots"] if x["id"] == "futures_swing")
     s = build(b["kind"], b["params"])
-    pr = {sym: s.prepare(fake_klines(sym, "1h", 50000)) for sym in ["BTC/USDT", "ETH/USDT", "SOL/USDT"]}
+    pr = {sym: s.prepare(fake_klines(sym, "4h", 50000)) for sym in ["BTC/USDT", "ETH/USDT", "SOL/USDT"]}
     p = Portfolio(s, b["risk"], b["capital"], b["fee_pct"], b["slippage_pct"])
     run_series(p, pr, start=pd.Timestamp(st["equity"][0][0]))
     ok(abs(p.equity() - st["equity"][-1][1]) < 1.0 and len(p.st["trades"]) == len(st["trades"]),

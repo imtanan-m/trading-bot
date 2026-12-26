@@ -1,8 +1,8 @@
 """pump.fun radar. ALERTS + PAPER ONLY: reads GeckoTerminal public data, no wallet, no order code.
 
-Every minute: newest Solana pools -> pump-chance score (pump/model.py, retrained at each start) -> the top 1% become paper trades,
-bought at the first price at least 60 s after the alert (the time a person needs), sold at 2x / -50% / after 6 h.
-At most one phone alert per hour and 10 per day; every pick is recorded.   State: branch pump-live -> pump.json (docs/pump.html)"""
+Every minute: newest Solana pools -> pump-chance score (pump/model.py, retrained at each start) -> the best 3% become paper trades,
+bought at the first price at least 60 s after the alert (the time a person needs), sold at 2x / -50% / after 30 min.
+No phone alerts until the record itself proves a profit (proven()); then at most one per hour and 10 per day.   State: branch pump-live -> pump.json (docs/pump.html)"""
 import json, os, re, subprocess, sys, tempfile, time
 
 import requests
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pump import model as M  # noqa: E402
 
 API, HDR = "https://api.geckoterminal.com/api/v2", {"Accept": "application/json;version=20230302"}
-STAKE, COST, TP, SL, HOLD, WAIT = 10., .015, 2., .5, 6 * 3600, 60
+STAKE, COST, TP, SL, HOLD, WAIT = 10., .015, 2., .5, 1800, 60
 NOTIFY_RES = 12000                             # thinner pools are recorded but not sent to the phone
 MIN_RES, GAP, PER_DAY, MAX_OPEN = 5000, 3600, 10, 60
 PAGE = "https://{}.github.io/{}/pump.html".format(*os.environ.get("GITHUB_REPOSITORY", "imtanan-m/trading-bot").split("/"))
@@ -73,9 +73,16 @@ def step(g, price, res, now):
     x = price / g["entry"]; g["last"] = price; ok = real_gain(x, res, g["reserve"])
     if ok: g["peak"] = max(g["peak"], x)
     r = g["reserve"] if res is None else res
-    why = "RUG, liquidity nikal gayi" if r < .25 * g["reserve"] or x <= .1 else "2x" if x >= TP and ok else "stop" if x <= SL else "6 ghante" if now > g["entry_t"] + HOLD else None
+    why = "RUG, liquidity nikal gayi" if r < .25 * g["reserve"] or x <= .1 else "2x" if x >= TP and ok else "stop" if x <= SL else "30 minute" if now > g["entry_t"] + HOLD else None
     if not why: return None
     g.update(status="closed", why=why, closed=int(now), exit=price, res_exit=r, ret=net(proceeds(min(x, TP) if why == "2x" else x if ok else min(x, 1.), r), g["reserve"])); return "closed"
+
+
+def proven(st):
+    """Phone alerts only after 100+ finished coins whose average profit is clearly above zero (95%)."""
+    n = st["n"]
+    if n < 100: return False
+    m = st["sum"] / n; return m - 1.96 * (max(st.get("sq", 0) / n - m * m, 0) / n) ** .5 > 0
 
 
 def clean(s): return re.sub(r"[^\w $.\-/]", "", s.split(" / ")[0])[:24].strip() or "?"
@@ -105,10 +112,10 @@ def save(S):
 
 def main():
     end = time.time() + float(os.environ.get("RUN_MINUTES", "330")) * 60; S = load()
-    if S.get("rules") != 2:                                                      # 26 Dec: fake spikes in emptied pools had been booked as wins; start a clean record
-        S.update(rules=2, old=S["stats"], since=int(time.time()), stats=dict(n=0, wins=0, sum=0., big=0, days={}), picks=[])
+    if S.get("rules") != 3:                                                      # 26 Dec: fake spikes in emptied pools had been booked as wins; start a clean record
+        S.update(rules=3, old=S["stats"], since=int(time.time()), stats=dict(n=0, wins=0, sum=0., big=0, days={}), picks=[])
     d = tempfile.mkdtemp(); git("fetch", "-q", "--depth", "1", "origin", "meme-data"); subprocess.run("git archive FETCH_HEAD pools | tar -x -C " + d, shell=True, check=True)
-    mdl, S["model"] = M.train(M.load(d)); L = S["model"]; log("model", L); score = lambda p: float(mdl.predict_proba([M.feats(p)])[0, 1])
+    mdl, S["model"] = M.train(M.load(d)); L = S["model"]; log("model", L); score = lambda p: float(mdl.predict([M.feats(p)])[0])
     seen, saved, err = {g["id"] for g in S["picks"]}, 0, 0
     while time.time() < end:
         t0 = time.time(); ch = False
@@ -125,8 +132,8 @@ def main():
                 if danger(p["info"]) or sum(g["status"] == "open" for g in S["picks"]) >= MAX_OPEN: continue
                 g = dict(id=p["id"], address=p["address"], token=p["token"], name=clean(p["name"]), dex=p["dex"], t=int(time.time()), score=s, price0=p["price"], reserve=p["reserve"], fdv=p["fdv"], buyers=p["buyers_m5"], entry=None, status="open", notified=False)
                 S["sent"] = [v for v in S["sent"] if v > g["t"] - 86400]
-                if g["reserve"] >= NOTIFY_RES and len(S["sent"]) < PER_DAY and (not S["sent"] or g["t"] - S["sent"][-1] >= GAP):
-                    g["notified"] = push(f"🚀 {g['name']}: pump ka chance", f"Aise coins mein se backtest mein ~{L['top_hit']*100:.0f}% 2x tak gaye (aam coin {L['base']*100:.0f}%). Baqi zyada tar gir gaye.\nMarket cap ${(p['fdv'] or 0)/1000:.0f}k, liquidity ${p['reserve']/1000:.0f}k, 5 min mein {p['buyers_m5']} khareedar\nPlan: 2x pe becho, -50% pe niklo, 6 ghante max\nToken: {g['token']}\nHar 4 mein se ~1 rug hota hai (poora paisa gaya). Chart pe achanak lakhon % ka spike aksar rug ki nishani hai, profit nahi.\nSIRF PAPER TEST. 3 minute se purana ho to chhor dein.",
+                if proven(S["stats"]) and g["reserve"] >= NOTIFY_RES and len(S["sent"]) < PER_DAY and (not S["sent"] or g["t"] - S["sent"][-1] >= GAP):
+                    g["notified"] = push(f"🚀 {g['name']}: pump ka chance", f"Live record: {S['stats']['n']} coins, ausat {S['stats']['sum']/S['stats']['n']:+.2f} har $10 pe.\nMarket cap ${(p['fdv'] or 0)/1000:.0f}k, liquidity ${p['reserve']/1000:.0f}k, 5 min mein {p['buyers_m5']} khareedar\nPlan: 2x pe becho, -50% pe niklo, 30 minute max\nToken: {g['token']}\nHar 4 mein se ~1 rug hota hai (poora paisa gaya). Chart pe achanak lakhon % ka spike aksar rug ki nishani hai, profit nahi.\nSIRF PAPER TEST. 3 minute se purana ho to chhor dein.",
                                          f"https://www.geckoterminal.com/solana/pools/{p['address']}", 4)
                     if g["notified"]: S["sent"].append(g["t"])
                 S["picks"].append(g); ch = True; log("PICK", g["name"], round(s, 3), "notified" if g["notified"] else "")
@@ -136,7 +143,7 @@ def main():
                 for g in op[i:i+30]:
                     a = px.get(g["id"]) or {}; f = lambda v: None if v is None else float(v)
                     if step(g, f(a.get("base_token_price_usd")), f(a.get("reserve_in_usd")), now) == "closed":
-                        ch = True; st = S["stats"]; st["n"] += 1; st["wins"] += g["ret"] > 0; st["sum"] += STAKE * g["ret"]; st["big"] += g["why"] == "2x"; k = time.strftime("%Y-%m-%d", time.gmtime(now)); v = st["days"].setdefault(k, [0, 0.]); v[0] += 1; v[1] += STAKE * g["ret"]
+                        ch = True; st = S["stats"]; st["n"] += 1; st["wins"] += g["ret"] > 0; st["sum"] += STAKE * g["ret"]; st["sq"] = st.get("sq", 0) + (STAKE * g["ret"]) ** 2; st["big"] += g["why"] == "2x"; k = time.strftime("%Y-%m-%d", time.gmtime(now)); v = st["days"].setdefault(k, [0, 0.]); v[0] += 1; v[1] += STAKE * g["ret"]
                         if g["notified"]: push(f"{'✅' if g['ret'] > 0 else '❌'} {g['name']}: {g['why']} ({g['ret']*100:+.0f}%)", f"Paper trade khatam. $10 ka nateeja {'+' if g['ret'] > 0 else '-'}${abs(STAKE*g['ret']):.2f}.", PAGE, 3)
             S["updated"] = int(time.time()); S["_ids"] = {k: v for k, v in S.get("_ids", {}).items() if v > t0 - 3600}; err = 0
             if ch or time.time() - saved > 300: S["picks"] = [g for g in S["picks"] if g["status"] == "open"] + [g for g in S["picks"] if g["status"] == "closed"][-300:]; S["picks"].sort(key=lambda g: g["t"]); save(S); saved = time.time()

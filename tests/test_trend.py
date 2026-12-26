@@ -8,7 +8,7 @@ assert th("harrypotter coin") == "X: Harry Potter" and th("BILLS") == "X: Bills"
 now = 10000; ok = dict(id="a", name="2027", created=0, res=3e4, mc=3e5, v1=5e4, buys=200, sells=150, buyers=90, info=dict(holders=dict(count=900, distribution_percentage=dict(top_10="25")), mint_authority="no", freeze_authority="no"))
 assert T.checks(ok, [ok], now) == [True] * 10
 bad = lambda **k: T.checks(dict(ok, **k), [ok], now)
-assert not bad(mc=6.8e8, res=2e4)[2] and not bad(sells=1)[5] and not bad(info=dict(holders=None, mint_authority="yes"))[8] and bad(info=None)[6] is None
+assert not bad(mc=2.1e4, res=4e4)[2] and not bad(mc=6.8e8, res=2e4)[2] and not bad(sells=1)[5] and not bad(info=dict(holders=None, mint_authority="yes"))[8] and bad(info=None)[6] is None
 assert not T.checks(ok, [ok, dict(ok, id="b", res=9e4)], now)[9]                       # a bigger coin with the same name exists
 assert not bad(hist=[[0, 1.], [600, 1.001], [900, 1.], [1300, 1.002]])[3] and bad(hist=[[0, 1.], [600, 1.2], [900, 1.1], [1300, 1.3]])[3]      # wash trading: volume without movement
 g = lambda: dict(t=0, res0=3e4, entry=None, status="open", a=None, b=None, half=None)

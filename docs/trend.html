@@ -86,7 +86,7 @@ details p{color:var(--mute);max-width:70ch}
 </main>
 <script>
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),gh=location.hostname.endsWith('github.io'),OWNER=gh?location.hostname.split('.')[0]:'imtanan-m',REPO=gh?location.pathname.split('/')[1]:'trading-bot';
-const U=Q.get('src')||`https://raw.githubusercontent.com/${OWNER}/${REPO}/trend-live/trend.json`,CK=["30 min se purana", "Liquidity $20k+", "Market cap sahi", "Asli volume, qeemat hil rahi hai", "50+ alag khareedar", "Bechne wale bhi hain", "200+ holders", "Top 10 ke paas 40% se kam", "Mint/freeze band", "Naam mein sab se bara"];let D=null;
+const U=Q.get('src')||`https://raw.githubusercontent.com/${OWNER}/${REPO}/trend-live/trend.json`,CK=["30 min se purana", "Liquidity $20k+", "Pool banane wale ka nahi", "Asli volume, qeemat hil rahi hai", "50+ alag khareedar", "Bechne wale bhi hain", "200+ holders", "Top 10 ke paas 40% se kam", "Mint/freeze band", "Naam mein sab se bara"];let D=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=v=>(v>=0?'+$':'−$')+Math.abs(v).toFixed(2),cls=v=>v>0?'up':v<0?'down':'',k=v=>v==null?'—':'$'+(v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'k'),link=g=>`https://www.geckoterminal.com/solana/pools/${encodeURIComponent(g.address)}`;
 const old=s=>{const h=(Date.now()/1000-s)/3600;return h<1?Math.max(0,Math.round(h*60))+' min':h<48?Math.round(h)+' ghante':Math.round(h/24)+' din'};
 const ad=t=>`<button class="addr" data-a="${esc(t)}">${esc(t)}</button>`;
