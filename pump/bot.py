@@ -12,6 +12,7 @@ from pump import model as M  # noqa: E402
 
 API, HDR = "https://api.geckoterminal.com/api/v2", {"Accept": "application/json;version=20230302"}
 STAKE, COST, TP, SL, HOLD, WAIT = 10., .015, 2., .5, 6 * 3600, 60
+NOTIFY_RES = 12000                             # thinner pools are recorded but not sent to the phone
 MIN_RES, GAP, PER_DAY, MAX_OPEN = 5000, 3600, 10, 60
 PAGE = "https://{}.github.io/{}/pump.html".format(*os.environ.get("GITHUB_REPOSITORY", "imtanan-m/trading-bot").split("/"))
 
@@ -46,20 +47,35 @@ def danger(i): return i.get("is_honeypot") == "yes" or i.get("mint_authority") =
 def impact(res): return min(.25, STAKE / ((res or 0) / 2 + STAKE))
 
 
+def proceeds(x, res):
+    """What $STAKE of coins, now worth x times as much on paper, really brings when sold into this pool (as a multiple of STAKE)."""
+    v, side = STAKE * x, max(res or 0, 0) / 2
+    return side * v / (side + v) / STAKE if side + v > 0 else 0.
+
+
+def real_gain(x, res, res0):
+    """A true rise also lifts the pool's own dollars (about with the square root). A price spike in an emptied pool does not."""
+    return res is not None and res >= .5 * res0 * x ** .5
+
+
+def net(m, res0): return m * (1 - COST) / (1 + COST + impact(res0)) - 1
+
+
 def step(g, price, res, now):
     """One new price for a paper trade -> 'closed' or None."""
     if not price or price <= 0:
-        if now > g["t"] + HOLD: price = g.get("last") or 0
-        else: return None
+        if now <= g["t"] + HOLD: return None
+        price, res = g.get("last") or 0, 0
     if g["entry"] is None:
         if now < g["t"] + WAIT: return None
-        if now > g["t"] + 600: g.update(status="skipped"); return None
+        if now > g["t"] + 600 or (res is not None and res < .5 * g["reserve"]): g.update(status="skipped"); return None
         g.update(entry=price, entry_t=int(now), last=price, peak=1.); return None
-    x = price / g["entry"]; g["last"] = price; g["peak"] = max(g["peak"], x)
-    why = "2x" if x >= TP else "RUG, liquidity nikal gayi" if x <= .1 else "stop" if x <= SL else "6 ghante" if now > g["entry_t"] + HOLD else None
-    if res is not None and res < 300 and why is None: why = "liquidity gayi"
+    x = price / g["entry"]; g["last"] = price; ok = real_gain(x, res, g["reserve"])
+    if ok: g["peak"] = max(g["peak"], x)
+    r = g["reserve"] if res is None else res
+    why = "RUG, liquidity nikal gayi" if r < .25 * g["reserve"] or x <= .1 else "2x" if x >= TP and ok else "stop" if x <= SL else "6 ghante" if now > g["entry_t"] + HOLD else None
     if not why: return None
-    im = impact(res if why == "liquidity gayi" else g["reserve"]); g.update(status="closed", why=why, closed=int(now), exit=price, ret=min(x, TP) * (1 - COST - im) / (1 + COST + impact(g["reserve"])) - 1); return "closed"
+    g.update(status="closed", why=why, closed=int(now), exit=price, res_exit=r, ret=net(proceeds(min(x, TP) if why == "2x" else x, r), g["reserve"])); return "closed"
 
 
 def clean(s): return re.sub(r"[^\w $.\-/]", "", s.split(" / ")[0])[:24].strip() or "?"
@@ -89,6 +105,8 @@ def save(S):
 
 def main():
     end = time.time() + float(os.environ.get("RUN_MINUTES", "330")) * 60; S = load()
+    if S.get("rules") != 2:                                                      # 26 Dec: fake spikes in emptied pools had been booked as wins; start a clean record
+        S.update(rules=2, old=S["stats"], since=int(time.time()), stats=dict(n=0, wins=0, sum=0., big=0, days={}), picks=[])
     d = tempfile.mkdtemp(); git("fetch", "-q", "--depth", "1", "origin", "meme-data"); subprocess.run("git archive FETCH_HEAD pools | tar -x -C " + d, shell=True, check=True)
     mdl, S["model"] = M.train(M.load(d)); L = S["model"]; log("model", L); score = lambda p: float(mdl.predict_proba([M.feats(p)])[0, 1])
     seen, saved, err = {g["id"] for g in S["picks"]}, 0, 0
@@ -107,7 +125,7 @@ def main():
                 if danger(p["info"]) or sum(g["status"] == "open" for g in S["picks"]) >= MAX_OPEN: continue
                 g = dict(id=p["id"], address=p["address"], token=p["token"], name=clean(p["name"]), dex=p["dex"], t=int(time.time()), score=s, price0=p["price"], reserve=p["reserve"], fdv=p["fdv"], buyers=p["buyers_m5"], entry=None, status="open", notified=False)
                 S["sent"] = [v for v in S["sent"] if v > g["t"] - 86400]
-                if len(S["sent"]) < PER_DAY and (not S["sent"] or g["t"] - S["sent"][-1] >= GAP):
+                if g["reserve"] >= NOTIFY_RES and len(S["sent"]) < PER_DAY and (not S["sent"] or g["t"] - S["sent"][-1] >= GAP):
                     g["notified"] = push(f"🚀 {g['name']}: pump ka chance", f"Aise coins mein se backtest mein ~{L['top_hit']*100:.0f}% 2x tak gaye (aam coin {L['base']*100:.0f}%). Baqi zyada tar gir gaye.\nMarket cap ${(p['fdv'] or 0)/1000:.0f}k, liquidity ${p['reserve']/1000:.0f}k, 5 min mein {p['buyers_m5']} khareedar\nPlan: 2x pe becho, -50% pe niklo, 6 ghante max\nToken: {g['token']}\nHar 4 mein se ~1 rug hota hai (poora paisa gaya). Chart pe achanak lakhon % ka spike aksar rug ki nishani hai, profit nahi.\nSIRF PAPER TEST. 3 minute se purana ho to chhor dein.",
                                          f"https://www.geckoterminal.com/solana/pools/{p['address']}", 4)
                     if g["notified"]: S["sent"].append(g["t"])
