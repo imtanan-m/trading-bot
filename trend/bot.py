@@ -57,11 +57,23 @@ def view(d, now):
                 v1=f(v.get("h1")) or 0, v24=f(v.get("h24")) or 0, buys=tx.get("buys") or 0, sells=tx.get("sells") or 0, buyers=tx.get("buyers") or 0, chg=f((a.get("price_change_percentage") or {}).get("h24")), seen=int(now))
 
 
+def frozen(c):
+    """Busy trading but the price stands still for 20+ minutes: one operator buying from himself (wash trading)."""
+    h = c.get("hist") or []
+    return len(h) >= 4 and h[-1][0] - h[0][0] >= 1200 and max(x[1] for x in h) < 1.03 * min(x[1] for x in h)
+
+
+def remember(c, now):
+    h = [x for x in c.get("hist") or [] if x[0] > now - 2700]
+    if c["price"] and (not h or now - h[-1][0] >= 240): h.append([int(now), c["price"]])
+    c["hist"] = h
+
+
 def checks(c, peers, now):
     """Ten yes/no answers; None = not looked up yet."""
     i = c.get("info"); h = (i or {}).get("holders") or {}; n = f(h.get("count")); t10 = f((h.get("distribution_percentage") or {}).get("top_10"))
     lead = all(c["res"] >= p["res"] for p in peers if p["id"] != c["id"] and norm(p["name"]) == norm(c["name"]))
-    return [now - c["created"] >= 1800, c["res"] >= 20000, 20000 <= c["mc"] <= 40 * c["res"], c["v1"] >= 10000, c["buyers"] >= 50, c["sells"] >= max(10, .25 * c["buys"]),
+    return [now - c["created"] >= 1800, c["res"] >= 20000, 20000 <= c["mc"] <= 40 * c["res"], c["v1"] >= 10000 and not frozen(c), c["buyers"] >= 50, c["sells"] >= max(10, .25 * c["buys"]),
             None if i is None else (n or 0) >= 200, None if i is None else t10 is not None and t10 <= 40, None if i is None else not B.danger(i) and i.get("mint_authority") == "no", lead]
 
 
@@ -111,7 +123,7 @@ def consider(S, d, now):
     """Put a pool on the watch list when its name fits a theme."""
     c = view(d, now); th = theme(c["name"], S["trends"], time.strftime("%Y-%m-%d", time.gmtime(now)))
     if not th or not c["price"] or now - c["created"] > MAX_AGE: return
-    old = S["watch"].get(c["id"]) or {}; c.update(theme=old.get("theme", th), token=d["relationships"]["base_token"]["data"]["id"].split("_", 1)[1]); c.update({k: old[k] for k in ("info", "info_t", "first") if k in old}); c.setdefault("first", int(now)); S["watch"][c["id"]] = c
+    old = S["watch"].get(c["id"]) or {}; c.update(theme=old.get("theme", th), token=d["relationships"]["base_token"]["data"]["id"].split("_", 1)[1]); c.update({k: old[k] for k in ("info", "info_t", "first", "hist") if k in old}); c.setdefault("first", int(now)); S["watch"][c["id"]] = c
 
 
 def main():
@@ -130,14 +142,15 @@ def main():
             if due:
                 got = {x["id"]: x for x in B.get("/networks/solana/pools/multi/" + ",".join(c["address"] for c in due)).get("data") or []}; now = time.time()
                 for c in due:
-                    if c["id"] in got: v = view(got[c["id"]], now); c.update({k: v[k] for k in ("price", "res", "mc", "v1", "v24", "buys", "sells", "buyers", "chg", "seen")})
+                    if c["id"] in got: v = view(got[c["id"]], now); c.update({k: v[k] for k in ("price", "res", "mc", "v1", "v24", "buys", "sells", "buyers", "chg", "seen")}); remember(c, now)
             now = time.time(); looked = 0
             for c in sorted(W.values(), key=lambda c: -c["res"]):
                 k = checks(c, W.values(), now)
-                if looked < 2 and all(k[:6]) and k[9] and now - c.get("info_t", 0) > 1800:
+                if looked < 2 and all(k[:6]) and len(c.get("hist") or []) >= 4 and k[9] and now - c.get("info_t", 0) > 1800:
                     c["info"] = {x: v for x, v in (B.get(f"/networks/solana/tokens/{c['token']}/info")["data"]["attributes"]).items() if x in ("holders", "mint_authority", "freeze_authority", "is_honeypot", "twitter_handle", "websites", "gt_score")}; c["info_t"] = int(now); looked += 1; k = checks(c, W.values(), now)
                 c["ok"] = k; c["n"] = sum(v is True for v in k)
-                if c["n"] == 10 and c["id"] not in had and now - c["seen"] < 300:
+                c["frozen"] = frozen(c)
+                if c["n"] == 10 and len(c.get("hist") or []) >= 4 and c["hist"][-1][0] - c["hist"][0][0] >= 1200 and c["id"] not in had and now - c["seen"] < 300:
                     g = dict(id=c["id"], address=c["address"], token=c["token"], name=B.clean(c["name"]), theme=c["theme"], t=int(now), res0=c["res"], mc=c["mc"], price0=c["price"], entry=None, status="open", a=None, b=None, half=None); had.add(c["id"]); g["notified"] = alert(S, g, c); S["picks"].append(g); ch = True; B.log("PICK", g["name"], g["theme"], g["notified"])
             op = [g for g in S["picks"] if g["status"] == "open"][:60]
             for i in range(0, len(op), 30):
