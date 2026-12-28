@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Up / Down Demo · Paper Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.band{background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}
+.head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--grid2)}
+.head a{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;background:var(--sheet);font-size:14px;white-space:nowrap}
+.head h1{margin:0;font-size:17px;font-weight:740}.bal{margin-left:auto;text-align:right;font-size:12px;color:var(--mute);line-height:1.2}.bal b{display:block;font-size:16px;color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:12px 14px calc(90px + env(safe-area-inset-bottom))}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--grid2);border-radius:9px;overflow:hidden;background:var(--sheet)}
+.seg button{background:none;border:0;padding:10px 6px;font-weight:650;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:16px 0 10px}
+.title h2{margin:0;font-size:19px;font-weight:740;line-height:1.2}.title p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.clock{font-size:27px;font-weight:760;line-height:1;text-align:right}.clock small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:4px}.clock.hot{color:var(--down)}
+.px{display:grid;grid-template-columns:1fr 1fr;gap:12px}.px span{font-size:12.5px;color:var(--mute)}.px b{display:block;font-size:19px;font-weight:720}.px i{font-style:normal;font-size:13px;font-weight:650}
+#cv{display:block;width:100%;height:168px;margin:8px 0 4px}
+.past{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:12px;min-height:20px}.past i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--paper)}.past i.U{background:var(--up)}.past i.D{background:var(--down)}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side button{border:2px solid var(--c);background:none;border-radius:11px;padding:10px 8px;color:var(--c);line-height:1.2}.side button b{display:block;font-size:18px;font-weight:740}.side button span{font-size:13px}
+.side button[aria-pressed=true]{background:var(--c);color:var(--paper)}#bU{--c:var(--up)}#bD{--c:var(--down)}
+.bar{height:5px;border-radius:3px;background:var(--down);margin:9px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--up);width:50%}
+.box{background:var(--sheet);border:1px solid var(--grid2);border-radius:12px;padding:12px}
+.fld{display:flex;align-items:center;border:1px solid var(--grid2);border-radius:9px;background:var(--paper);margin-top:10px;padding:0 12px}.fld label{color:var(--mute);font-size:13.5px;white-space:nowrap}
+.fld input{flex:1;min-width:0;border:0;background:none;padding:12px 8px;text-align:right;font-size:18px;font-weight:700;outline:0}.fld:focus-within{border-color:var(--focus)}.fld em{font-style:normal;color:var(--mute);font-size:13px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.chips button{border:1px solid var(--grid2);background:none;border-radius:8px;padding:9px 0;font-size:13.5px;font-weight:600}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:12px 0;font-size:14px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:620}
+.slide{position:relative;height:52px;border-radius:26px;background:color-mix(in srgb,var(--c) 22%,transparent);width:100%;border:0;padding:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;font-weight:680;color:var(--ink)}
+.slide i{position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center}.slide i svg{width:20px;height:20px;stroke:var(--paper);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.slide:disabled{opacity:.45}
+.warn{background:var(--mark);color:var(--markInk);border-radius:9px;padding:10px 12px;font-weight:600;font-size:14px;margin:10px 0}
+h3{font-size:14px;color:var(--mute);font-weight:650;margin:22px 0 8px}
+.row{background:var(--sheet);border:1px solid var(--grid2);border-radius:11px;padding:11px 12px;margin-bottom:8px;font-size:14px}.row .t{display:flex;justify-content:space-between;gap:10px;font-weight:680}.row .d{color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:10px;margin-top:3px}
+.row button{border:1px solid var(--grid2);background:none;border-radius:8px;padding:8px 14px;font-weight:650;margin-top:8px}
+.empty{color:var(--mute);font-size:14px;padding:4px 0}
+.ob{width:100%;border-collapse:collapse;font-size:13.5px}.ob td,.ob th{padding:4px 0;text-align:right}.ob th{color:var(--mute);font-weight:500;font-size:12px}.ob td:first-child,.ob th:first-child{text-align:left}
+details{border-top:1px solid var(--grid2);padding:12px 0}summary{cursor:pointer;font-weight:640}details p,details li{color:var(--mute);font-size:14px}
+.st{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}.st div{padding:11px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2);background:var(--sheet)}.st b{display:block;font-size:19px;font-weight:720}.st span{font-size:12.5px;color:var(--mute)}
+.btn{width:100%;border:1px solid var(--grid2);background:var(--sheet);border-radius:10px;padding:12px;font-weight:650;margin-top:8px}
+nav.foot{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--grid2);padding:0 0 env(safe-area-inset-bottom);display:flex;justify-content:center;z-index:5}nav.foot button{flex:1;max-width:190px;background:none;border:0;padding:15px 4px;font-weight:650;color:var(--mute);border-top:3px solid transparent}nav.foot button[aria-current=page]{color:var(--ink);border-top-color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:10px;padding:11px 16px;font-weight:640;font-size:14px;width:max-content;max-width:90vw;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="band" role="note">DEMO · nakli paisa, koi asli trade nahi</div>
+<header class="head"><a href="index.html">‹ Wapas</a><h1>Up / Down</h1><div class="bal">Demo balance<b id="cash">—</b></div></header>
+<main>
+<section id="vTrade">
+  <div class="two"><div class="seg" id="coin" role="group" aria-label="Coin"><button data-v="btc">BTC</button><button data-v="eth">ETH</button></div><div class="seg" id="tf" role="group" aria-label="Round"><button data-v="5">5 min</button><button data-v="15">15 min</button></div></div>
+  <div class="title"><div><h2 id="ttl"></h2><p id="when"></p></div><div class="clock" id="clk">—<small>baqi</small></div></div>
+  <div class="px"><div><span>Baseline price</span><b id="base">—</b><i class="mute" id="bnote"></i></div><div><span>Abhi ki price</span><b id="now">—</b><i id="gap"></i></div></div>
+  <canvas id="cv" role="img" aria-label="Is round ki price ka chart"></canvas>
+  <div class="past" id="past"></div>
+  <div id="net" class="warn" role="status" hidden></div>
+  <div class="side" role="group" aria-label="Simt"><button id="bU" type="button"><b>Up —</b><span></span></button><button id="bD" type="button"><b>Down —</b><span></span></button></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="box">
+    <div class="two"><div class="seg" id="bs" role="group" aria-label="Khareedna ya bechna"><button data-v="buy">Buy</button><button data-v="sell">Sell</button></div><div class="seg" id="ot" role="group" aria-label="Order ki qisam"><button data-v="market">Market</button><button data-v="limit">Limit</button></div></div>
+    <div class="fld" id="fP"><label for="iP">Limit price</label><input id="iP" inputmode="numeric" autocomplete="off"><em>¢</em></div>
+    <div class="fld"><label for="iA" id="lA">Amount</label><input id="iA" inputmode="decimal" autocomplete="off"><em id="uA">USDT</em></div>
+    <div class="chips" id="chips"></div>
+    <dl id="sum"></dl>
+    <button class="slide" id="go" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M12 5l7 7-7 7"/></svg></i><span id="goT"></span></button>
+  </div>
+  <h3>Khuli positions</h3><div id="open"></div><div id="ords"></div>
+  <details id="obd"><summary>Order book (live)</summary><table class="ob" id="ob"></table></details>
+</section>
+<section id="vPort" hidden>
+  <h3 style="margin-top:6px">Demo account</h3><div class="st" id="st"></div>
+  <h3>Mukammal trades</h3><div id="hist"></div>
+  <button class="btn" id="copy" type="button">Record copy karein</button>
+</section>
+<section id="vHelp" hidden>
+  <details open><summary>Ye kaise chalta hai</summary><p>Up ya Down chunein, amount likhein, aur slide karein. Aap ki simt sahi nikli to har share ka 1 USDT milta hai, ghalat nikli to 0. Round khatam hone se pehle Sell bhi kar sakte hain.</p></details>
+  <details open><summary>Kya asli hai aur kya nahi</summary><p>Odds aur order book asli aur live hain, lekin Polymarket ke isi BTC/ETH round ke. MEXC apni prediction order book bahar nahi deta, is liye MEXC pe price thori alag ho sakti hai. Nateeja bhi Polymarket ka official nateeja hai (aakhri 60 second ki ausat price). Bohat kareebi round mein MEXC ka nateeja alag aa sakta hai.</p><p>Abhi ki price Coinbase se hai, is liye official price se chand dollar ka farq hota hai.</p></details>
+  <details><summary>Limit order</summary><p>Limit order tab hi bharta hai jab asli book mein price aap ki price tak aa jaye, aur jab tak ye page khula ho. Page band ho to order us dauran nahi bharega. Round khatam hone par baqi paisa wapas aa jata hai.</p></details>
+  <h3>Settings</h3>
+  <div class="box"><div class="fld" style="margin-top:0"><label for="sS">Shuru ka balance</label><input id="sS" inputmode="decimal"><em>USDT</em></div><div class="fld"><label for="sF">Taker fee</label><input id="sF" inputmode="decimal"><em>%</em></div><p class="mute" style="font-size:13px;margin:8px 0 0">MEXC ki Up/Down taker fee 2.5% likhi hui hai (August 2026 se), limit order ki 0%. Apne MEXC order pe jo fee nazar aaye wo yahan likh dein. Fee har khareed aur har becho pe lagti hai.</p>
+  <button class="btn" id="saveF" type="button">Fee save karein</button><button class="btn" id="reset" type="button">Naya account shuru karein</button></div>
+</section>
+</main>
+<nav class="foot" aria-label="Demo"><button data-t="Trade" aria-current="page">Trade</button><button data-t="Port">Portfolio</button><button data-t="Help">Help</button></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="demo-engine.js"></script>
+<script src="demo.js"></script>
+</body></html>
