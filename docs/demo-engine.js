@@ -64,8 +64,8 @@
   // Crossing part fills now as taker, the rest waits in the book (maker, 0% fee). Money for a waiting buy is set aside.
   function limit(A, m, buy, price, shares, book) {
     if (m.now >= m.end) return no("Round khatam ho gaya");
-    price = r(price, 2); shares = r(shares, 2);
-    if (!(price >= .01 && price <= .99)) return no("Price 1¢ se 99¢ ke darmiyan rakhein");
+    price = r(price, 3); shares = r(shares, 2);
+    if (!(price >= .001 && price <= .999)) return no("Price 0.1¢ se 99.9¢ ke darmiyan rakhein");
     if (!(shares >= MIN && shares <= MAX)) return no("Shares 1 se 10,000 ke darmiyan rakhein");
     const f = A.fee / 100;
     if (buy) {

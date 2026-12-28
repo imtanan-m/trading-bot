@@ -73,10 +73,11 @@ nav.foot{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-t
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div class="box">
     <div class="two"><div class="seg" id="bs" role="group" aria-label="Khareedna ya bechna"><button data-v="buy">Buy</button><button data-v="sell">Sell</button></div><div class="seg" id="ot" role="group" aria-label="Order ki qisam"><button data-v="market">Market</button><button data-v="limit">Limit</button></div></div>
-    <div class="fld" id="fP"><label for="iP">Limit price</label><input id="iP" inputmode="numeric" autocomplete="off"><em>¢</em></div>
+    <div class="fld" id="fP"><label for="iP">Limit price</label><input id="iP" inputmode="decimal" autocomplete="off"><em>¢</em></div>
     <div class="fld"><label for="iA" id="lA">Amount</label><input id="iA" inputmode="decimal" autocomplete="off"><em id="uA">USDT</em></div>
     <div class="chips" id="chips"></div>
     <dl id="sum"></dl>
+    <div id="bad" class="warn" hidden></div>
     <button class="slide" id="go" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M12 5l7 7-7 7"/></svg></i><span id="goT"></span></button>
   </div>
   <h3>Khuli positions</h3><div id="open"></div><div id="ords"></div>

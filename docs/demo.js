@@ -96,6 +96,8 @@ function summary() {
       if (buy) L.push(["Jeetne par milega", usd(w.shares) + " USDT"], ["Faida / Nuqsan", `${sg(w.shares - w.value - fee)} / ${sg(-(w.value + fee))}`]); else L.push(["Haath mein aayega", usd(w.value - fee) + " USDT"]) }
     else { const p = num("iP") / 100, w = Demo.walk(buy ? bk.asks : bk.bids, { shares: x }, p, buy), rest = Math.max(0, x - w.shares), fee = w.value * f, cost = w.value + rest * p;
       L.push(["Foran bharega", usd(w.shares) + " shares"], ["Intezar karega", usd(rest) + " shares"], ["Fee", usd(fee) + " USDT"]); if (buy) L.push(["Kul lagega", usd(cost + fee) + " USDT"], ["Jeetne par faida", sg(x - cost - fee)]); else L.push(["Haath mein aayega", usd(cost - fee) + " USDT"]) } }
+  let w0 = ""; if (ok && buy && x > 0 && U.ot === "market") { const w = Demo.walk(b[U.side].asks, { value: x }, null, true); if (w.avg && w.shares <= w.value * (1 + f)) w0 = "Is price pe jeet kar bhi nuqsan hoga: fee faide se zyada hai." }
+  $("bad").hidden = !w0; $("bad").textContent = w0;
   if (!buy) L.unshift(["Aap ke paas", usd(own) + " shares"]);
   $("sum").replaceChildren(...L.flatMap(([a, c]) => [el("dt", "", a), el("dd", "", c)]));
   $("go").disabled = !ok || !(x > 0) || (!buy && !(own > 0)) || sending; $("go").style.setProperty("--c", `var(--${U.side === "UP" ? "up" : "down"})`);
@@ -115,17 +117,17 @@ function controls() {
   for (const [i, k] of [["coin", "coin"], ["tf", "tf"], ["bs", "bs"], ["ot", "ot"]]) for (const b of $(i).children) b.setAttribute("aria-pressed", b.dataset.v === U[k]); $("bU").setAttribute("aria-pressed", U.side === "UP"); $("bD").setAttribute("aria-pressed", U.side === "DOWN");
   const sh = U.ot === "limit" || U.bs === "sell"; $("fP").hidden = U.ot !== "limit"; $("lA").textContent = sh ? "Shares" : "Amount"; $("uA").textContent = sh ? "" : "USDT";
   const c = U.bs === "sell" ? [["25%", .25], ["50%", .5], ["75%", .75], ["100%", 1]] : sh ? [["10", 10], ["50", 50], ["100", 100], ["Max", "max"]] : [["10", 10], ["50", 50], ["100", 100], ["Max", "max"]];
-  $("chips").replaceChildren(...c.map(([t, v]) => { const b = el("button", "", t); b.type = "button"; b.onclick = () => { const f = 1 + A.fee / 100, fl = x => String(Math.max(0, Math.floor(x * 100) / 100)); $("iA").value = U.bs === "sell" ? fl((Demo.held(A, info()) - Demo.reserved(A, info())) * v) : v === "max" ? (sh ? fl(Math.min(10000, A.cash / f / Math.max(.01, num("iP") / 100))) : fl(A.cash / f)) : String(v); summary() }; return b })); saveUI();
+  $("chips").replaceChildren(...c.map(([t, v]) => { const b = el("button", "", t); b.type = "button"; b.onclick = () => { const f = 1 + A.fee / 100, fl = x => String(Math.max(0, Math.floor(x * 100) / 100)); $("iA").value = U.bs === "sell" ? fl((Demo.held(A, info()) - Demo.reserved(A, info())) * v) : v === "max" ? (sh ? fl(Math.min(10000, A.cash / f / Math.max(.001, num("iP") / 100))) : fl(A.cash / f)) : String(v); summary() }; return b })); saveUI();
 }
-function setLimit() { const q = best(mkt(), startOf(mkt()), U.side), p = U.bs === "buy" ? q.bid : q.ask; if (p) $("iP").value = String(Math.round(p * 100)) }
+function setLimit() { const q = best(mkt(), startOf(mkt()), U.side), p = U.bs === "buy" ? q.bid : q.ask; if (p) $("iP").value = String(Math.round(p * 1000) / 10) }
 let lastS = 0;
 function paint() {
   const m = mkt(), P = sec(m), s = startOf(m), l = Math.max(0, s + P - now()); if (lastS && lastS !== m + s && lastS.startsWith(m)) { if (U.bs === "sell") { U.bs = "buy"; controls() } meta() } lastS = m + s;
   $("ttl").textContent = `${U.coin === "btc" ? "Bitcoin" : "Ethereum"} Up ya Down?`; $("when").textContent = `${hm(s)} – ${hm(s + P)}`; $("clk").firstChild.data = `${Math.floor(l / 60)}:${String(Math.floor(l % 60)).padStart(2, "0")}`; $("clk").classList.toggle("hot", l <= 30);
   const p = spot(), [b, sure] = baseline(); $("base").textContent = usd(b); $("bnote").textContent = b && !sure ? "andaza, official aa raha hai" : ""; $("now").textContent = usd(p); $("gap").textContent = p && b ? `${p - b > 0 ? "▲" : "▼"} ${usd(Math.abs(p - b))}` : ""; $("gap").className = p && b ? p - b > 0 ? "up" : "down" : "";
-  const ok = live(), u = ok ? best(m, s, "UP") : {}, d = ok ? best(m, s, "DOWN") : {}; for (const [i, n, q] of [["bU", "Up", u], ["bD", "Down", d]]) { $(i).firstChild.textContent = `${n} ${ct(q.ask)}`; $(i).lastChild.textContent = q.ask ? `1 USDT lagao, ${usd(1 / q.ask)} milega` : "" }
+  const ok = live(), u = ok ? best(m, s, "UP") : {}, d = ok ? best(m, s, "DOWN") : {}; for (const [i, n, q] of [["bU", "Up", u], ["bD", "Down", d]]) { $(i).firstChild.textContent = `${n} ${ct(q.ask)}`; $(i).lastChild.textContent = q.ask ? `Jeet par ${1 / q.ask >= 100 ? Math.round(1 / q.ask) : usd(1 / q.ask)}x` : "" }
   const mid = u.ask && u.bid ? (u.ask + u.bid) / 2 : u.ask ? u.ask : u.bid || null; $("bar").style.width = (mid == null ? 50 : mid * 100) + "%";
-  const bad = !ok && bookErr > 3; $("net").hidden = !bad; if (bad) $("net").textContent = "Live order book nahi mil rahi, is liye trading ruki hui hai. Internet check karein. Agar ye rahe to VPN ya doosra network aazmayein.";
+  const bad = !ok && bookErr > 3; $("net").hidden = !bad; if (bad) $("net").textContent = "Live order book nahi mil rahi, is liye trading ruki hui hai. Internet check karein. Agar ye rahe to mujhe chat mein batayein.";
   if ($("obd").open) { const k = B[m + s], t = el("tr"); ["Up: price", "shares", "Down: price", "shares"].forEach(x => t.append(el("th", "", x))); const R = [t]; if (ok) { const top = (sd, buy) => [...k[sd][buy ? "bids" : "asks"]].sort((x, y) => buy ? y[0] - x[0] : x[0] - y[0]).slice(0, 5); for (const z of [false, true]) { const a = top("UP", z), c = top("DOWN", z); if (!z) { a.reverse(); c.reverse() } for (let i = 0; i < Math.max(a.length, c.length); i++) { const r = el("tr"); for (const q of [a[i], c[i]]) r.append(el("td", z ? "up" : "down", q ? ct(q[0]) : ""), el("td", "", q ? usd(q[1], 0) : "")); R.push(r) } } } $("ob").replaceChildren(...R) }
   summary(); lists(); chart();
 }

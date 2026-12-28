@@ -17,7 +17,7 @@ with sync_playwright() as p:
     g.screenshot(path="research/demo_trade.png", full_page=True)
     print("tap only:", (g.locator("#go").tap(), g.wait_for_timeout(300), g.inner_text("#toast"))[2], len(acc(g)["pos"]) if acc(g) else 0)
     print("buy up:", slide(g)); g.tap("#bD"); g.fill("#iA", "25"); print("buy down:", slide(g)); a = acc(g); print("cash", a["cash"], a["pos"])
-    g.tap("#bU"); g.tap("#ot button[data-v=limit]"); g.fill("#iP", "3"); g.fill("#iA", "40"); print("limit low:", slide(g)); a = acc(g); print("orders", a["orders"], "cash", a["cash"])
+    g.tap("#bU"); g.tap("#ot button[data-v=limit]"); g.fill("#iP", "0.1"); g.fill("#iA", "40"); print("limit low:", slide(g)); a = acc(g); print("orders", a["orders"], "cash", a["cash"])
     g.tap("#ot button[data-v=market]"); g.tap("#open .row button"); g.fill("#iA", "3"); print("sell 3:", slide(g)); a = acc(g); print("cash", a["cash"], [(x["side"], x["shares"], x["cost"]) for x in a["pos"]])
     g.tap("#obd summary"); g.wait_for_timeout(700); print("BOOK", g.inner_text("#ob").replace("\n", " / ")); g.screenshot(path="research/demo_open.png", full_page=True)
     for m, sel in (("eth", "#coin button[data-v=eth]"), ("15", "#tf button[data-v='15']")): g.tap(sel); g.wait_for_timeout(5000); print(m, g.inner_text(".title").replace("\n", " | "), g.inner_text(".px").replace("\n", " | "), g.inner_text(".side").replace("\n", " | "), g.inner_text("#past").replace("\n", " "))
