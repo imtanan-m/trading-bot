@@ -9,3 +9,6 @@ red4_strategy/results/trades_*
 !red4_strategy/results/trades_REAL*
 __pycache__/
 red4_strategy/big_candle/*.pkl
+research/macro/nowcast_month.json
+research/macro/nowcast_year.json
+research/macro/nowcast_quarter.json

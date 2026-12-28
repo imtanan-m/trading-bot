@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khabron ka record · Paper Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.paperband{position:sticky;top:0;z-index:30;background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;
+  padding:calc(5px + env(safe-area-inset-top)) 10px 5px;letter-spacing:.2px}
+.top{border-bottom:1px solid var(--grid2);padding:10px 16px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px;font-weight:750;font-stretch:115%;letter-spacing:-.2px}
+.back{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:4px 10px;background:var(--sheet);font-size:14px}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.sync b{font-weight:600;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+h2{font-size:13.5px;font-weight:650;color:var(--mute);margin:26px 0 10px}
+.panel{background:var(--sheet);border:1px solid var(--grid2);border-radius:var(--rad);box-shadow:var(--shadow)}
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px,16px 16px;background-position:-1px -1px}
+
+.hero{padding:16px 18px}
+.hero .big{font-size:clamp(20px,5vw,28px);font-weight:740;font-stretch:112%;line-height:1.2;margin:0 0 6px;max-width:36ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--grid2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td.r,th.r{text-align:right}
+td:first-child{white-space:normal;min-width:150px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:10px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2)}
+.stats b{display:block;font-size:17px;font-weight:720}
+.stats span{font-size:12px;color:var(--mute)}
+details{border-top:1px solid var(--grid2);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);max-width:70ch}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pick button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--mute)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.card{padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--grid2)}.card.L{border-left-color:var(--up)}.card.S{border-left-color:var(--down)}
+.card h3{margin:0;font-size:19px;font-weight:740;font-stretch:112%;display:flex;justify-content:space-between;gap:10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}.lv span{display:block;font-size:12px;color:var(--mute)}.lv b{font-size:17px;font-weight:700}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid2)}.w>div{padding:11px 14px;border-bottom:1px solid var(--grid2);font-size:13.5px}.w>div:nth-child(odd){border-right:1px solid var(--grid2)}
+.w b{display:block;font-size:17px;font-weight:700}.w .off{opacity:.55}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.seg button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.warn{background:var(--mark);color:var(--markInk);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:12px}
+.sw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--grid2);border-radius:8px;overflow:hidden;margin-bottom:18px}.sw a{padding:10px;text-align:center;font-weight:650;text-decoration:none;color:var(--mute);background:var(--sheet)}.sw a[aria-current]{background:var(--ink);color:var(--paper)}
+.tw th,.tw td{padding-left:8px;padding-right:8px;font-size:13.5px}.tw td:nth-child(2){font-size:12.5px;white-space:normal}
+.sw.four{grid-template-columns:repeat(4,1fr)}
+#sum td:first-child{min-width:0}#sum th,#sum td{padding:9px 6px;font-size:13px}#sum td:first-child,#sum th:first-child{padding-left:12px}#sum td:last-child,#sum th:last-child{padding-right:12px}
+.pick button{padding:9px 13px}.ev{padding:12px 14px;margin-bottom:8px;border-left:4px solid var(--grid2)}.ev.lo{border-left-color:var(--up)}.ev.hi{border-left-color:var(--down)}
+.ev h3{margin:0 0 6px;font-size:15.5px;font-weight:700;display:flex;justify-content:space-between;gap:10px}.ev h3 span{font-weight:600;font-size:13.5px;color:var(--mute)}
+.ev dl{display:grid;grid-template-columns:1fr auto auto;gap:2px 16px;margin:0 0 8px;font-size:14px}.ev dt{color:var(--mute)}.ev dd{margin:0;text-align:right}.ev dl .h{font-size:12px;color:var(--mute)}
+.mv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--grid2);padding-top:7px;font-size:12.5px;color:var(--mute)}.mv b{display:block;font-size:16px;font-weight:700}
+.sw.four a{padding:10px 4px;font-size:14px}.more{width:100%;padding:12px;background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;font-weight:650;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="paperband" role="note">SIRF RECORD · ye trade signal nahi hai</div>
+<header class="top"><div class="top-in"><a class="back" href="index.html">‹ Paper Desk</a><h1>Khabron ka record</h1><div class="sync">28 Dec 2026 tak</div></div></header>
+<main>
+  <nav class="sw four" aria-label="Signals ki qisam"><a href="signals.html">Futures</a><a href="pump.html">Pump.fun</a><a href="trend.html">Trends</a><a href="news.html" aria-current="page">Khabrain</a></nav>
+  <div class="pick" id="kind" role="group" aria-label="Khabar"></div>
+  <div class="pick" id="yrs" role="group" aria-label="Saal"></div>
+  <h2 id="sumh"></h2><section class="panel tw"><table id="sum"></table></section><p class="mute" id="note" style="font-size:14px"></p>
+  <h2>Har mahine ka record</h2><div id="list"></div><button class="more" id="more" type="button">Aur dikhao</button>
+  <h2>Samajhne ke liye</h2>
+  <details open><summary>Is se trade kyun nahi lena</summary><p>2022 se BTC ki 1 ghante ki harkat ka taqreeban 76% hissa CPI aane ke pehle hi minute mein ho gaya. 2 minute baad entry lene par 50 CPI mein sirf 52% trades jeete, aur kharcha nikal kar taqreeban kuch nahi bacha.</p></details>
+  <details><summary>Rang aur alfaaz ka matlab</summary><p>Hari line: data forecast se naram aaya (kam mehngai ya kam jobs), jo aam tor pe crypto ke liye achha hai. Laal line: forecast se garam aaya. BTC ki harkat khabar se theek pehle ki price se napi gayi hai. 2012 se pehle minute ka data nahi hai, is liye sirf us poore din ki harkat hai.</p></details>
+  <details><summary>Data kahan se aaya</summary><p>Forecast aur nateeja: Forex Factory calendar. December 2026 ke numbers khabron se bhare gaye. BTC price: Bitstamp 1 minute (2012 se), us se pehle Coin Metrics.</p></details>
+</main>
+<script>
+const $=i=>document.getElementById(i),K={CPI:"CPI mehngai",NFP:"Jobs (NFP)",FOMC:"FOMC rate",PCE:"PCE"},Y=[["2022","2026","2022 se ab"],["2024","2026","2024 se ab"],["2017","2021","2017-21"],["2010","2016","2010-16"],["2010","2026","Sab"]];
+let D=[],k="CPI",y=0,n=12;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},pc=v=>v==null?"—":(v>0?"+":"")+v.toFixed(2)+"%",cl=v=>v==null||v===0?"mute":v>0?"up":"down";
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],dt=s=>{const a=s.split("-");return +a[2]+" "+M[a[1]-1]+" "+a[0]};
+function groups(){return k==="FOMC"?[["Rate barhaya",e=>e.dec>0],["Rate waisa hi",e=>e.dec===0],["Rate ghataya",e=>e.dec<0]]:k==="NFP"?[["Jobs kam aayin",e=>e.s<0],["Jobs zyada aayin",e=>e.s>0]]:[["Forecast se kam",e=>e.s<0],["Forecast ke barabar",e=>e.s===0],["Forecast se zyada",e=>e.s>0]]}
+function draw(){
+  const pick=(box,arr,cur,fn)=>{$(box).replaceChildren(...arr.map((x,i)=>{const b=el("button","",x[1]);b.type="button";b.setAttribute("aria-pressed",x[0]===cur);b.onclick=()=>{fn(x[0]);n=12;draw()};return b}))};
+  pick("kind",Object.entries(K),k,v=>k=v);pick("yrs",Y.map((x,i)=>[i,x[2]]),y,v=>y=v);
+  const E=D.filter(e=>e.g===k&&e.d.slice(0,4)>=Y[y][0]&&e.d.slice(0,4)<=Y[y][1]);
+  $("sumh").textContent=K[k]+": BTC kitni dafa upar gaya ("+E.length+" khabrain)";
+  const h=el("tr");["Nateeja","Kitni","5 min","1 gh.","24 gh."].forEach((x,i)=>h.append(el("th",i?"r":"",x)));
+  const up=(a,j)=>{const v=a.map(e=>e.r[j]).filter(x=>x!=null&&x!==0);return v.length?Math.round(100*v.filter(x=>x>0).length/v.length)+"%":"—"};
+  $("sum").replaceChildren(h,...groups().map(([nm,f])=>{const a=E.filter(f),r=el("tr");r.append(el("td","",nm),el("td","r",a.length));[0,1,2].forEach(j=>r.append(el("td","r",up(a,j))));return r}));
+  $("note").textContent="50% ka matlab sikka uchhalna. Jahan ginti 15 se kam ho, us number pe bharosa na karein.";
+  $("list").replaceChildren(...E.slice(0,n).map(e=>{const s=k==="FOMC"?0:e.s,c=el("article","panel ev "+(s<0?"lo":s>0?"hi":"")),t=el("h3","",dt(e.d));
+    t.append(el("span","",k==="FOMC"?(e.dec>0?"Barhaya":e.dec<0?"Ghataya":"Waisa hi"):e.s==null?"Forecast nahi tha":s<0?"Forecast se kam":s>0?"Forecast se zyada":"Forecast ke barabar"));c.append(t);
+    const l=el("dl");l.append(el("dt","h",""),el("dd","h","Forecast"),el("dd","h","Asal"));e.v.forEach(v=>l.append(el("dt","",v[0]),el("dd","",v[1]||"—"),el("dd","",v[2]||"—")));c.append(l);
+    const m=el("div","mv");["BTC 5 min","1 ghanta",e.r[0]==null?"Us din":"24 ghante"].forEach((x,j)=>{const q=el("div","",x);q.prepend(el("b",cl(e.r[j]),pc(e.r[j])));m.append(q)});c.append(m);return c}));
+  $("more").hidden=E.length<=n;
+}
+$("more").onclick=()=>{n+=24;draw()};
+fetch("data/macro_events.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;draw()}).catch(()=>{$("sumh").textContent="Record load nahi hua. Page dobara kholein."});
+</script>
+</body></html>

@@ -1,0 +1,116 @@
+k          lag
+CPI        1      158
+CPIyy      1      157
+           2        1
+CoreCPI    1      158
+CoreCPIyy  1      157
+           2        1
+PCE        1      132
+           2       23
+           3        3
+rounded nowcast equals actual / consensus equals actual
+CPI 158 nowcast exact 37% consensus exact 41% | MAE nowcast 0.101 consensus 0.084
+CPIyy 158 nowcast exact 35% consensus exact 37% | MAE nowcast 0.106 consensus 0.088
+CoreCPI 158 nowcast exact 36% consensus exact 35% | MAE nowcast 0.099 consensus 0.087
+CoreCPIyy 158 nowcast exact 38% consensus exact 41% | MAE nowcast 0.105 consensus 0.083
+PCE 158 nowcast exact 49% consensus exact 61% | MAE nowcast 0.065 consensus 0.043
+
+surprise side when the nowcast differs from consensus: right / in line / wrong
+CPI       gap>0.03 2013-2026 n111 right  40% inline  37% wrong  23%  of-surprises  63%
+CPI       gap>0.05 2013-2019 n 28 right  50% inline  43% wrong   7%  of-surprises  88%
+CPI       gap>0.05 2020-2023 n 34 right  21% inline  32% wrong  47%  of-surprises  30%
+CPI       gap>0.05 2024-2026 n 14 right  50% inline  29% wrong  21%  of-surprises  70%
+CPI       gap>0.05 2013-2026 n 76 right  37% inline  36% wrong  28%  of-surprises  57%
+CPI       gap>0.08 2013-2026 n 43 right  40% inline  30% wrong  30%  of-surprises  57%
+CPI       gap>0.10 2013-2019 n  7 right  71% inline  29% wrong   0%  of-surprises 100%
+CPI       gap>0.10 2020-2023 n 20 right  10% inline  35% wrong  55%  of-surprises  15%
+CPI       gap>0.10 2024-2026 n  4 right  75% inline  25% wrong   0%  of-surprises 100%
+CPI       gap>0.10 2013-2026 n 31 right  32% inline  32% wrong  35%  of-surprises  48%
+CPI       gap>0.15 2013-2026 n 12 right  33% inline  42% wrong  25%  of-surprises  57%
+CPIyy     gap>0.03 2013-2026 n112 right  38% inline  34% wrong  28%  of-surprises  58%
+CPIyy     gap>0.05 2013-2019 n 27 right  41% inline  44% wrong  15%  of-surprises  73%
+CPIyy     gap>0.05 2020-2023 n 34 right  26% inline  26% wrong  47%  of-surprises  36%
+CPIyy     gap>0.05 2024-2026 n 16 right  56% inline  25% wrong  19%  of-surprises  75%
+CPIyy     gap>0.05 2013-2026 n 77 right  38% inline  32% wrong  30%  of-surprises  56%
+CPIyy     gap>0.08 2013-2026 n 49 right  35% inline  29% wrong  37%  of-surprises  49%
+CPIyy     gap>0.10 2013-2019 n  6 right  17% inline  50% wrong  33%  of-surprises  33%
+CPIyy     gap>0.10 2020-2023 n 21 right  19% inline  24% wrong  57%  of-surprises  25%
+CPIyy     gap>0.10 2024-2026 n  8 right  62% inline  12% wrong  25%  of-surprises  71%
+CPIyy     gap>0.10 2013-2026 n 35 right  29% inline  26% wrong  46%  of-surprises  38%
+CPIyy     gap>0.15 2013-2026 n 11 right  27% inline  18% wrong  55%  of-surprises  33%
+CoreCPI   gap>0.03 2013-2026 n100 right  42% inline  31% wrong  27%  of-surprises  61%
+CoreCPI   gap>0.05 2013-2019 n 19 right  53% inline  32% wrong  16%  of-surprises  77%
+CoreCPI   gap>0.05 2020-2023 n 31 right  29% inline  26% wrong  45%  of-surprises  39%
+CoreCPI   gap>0.05 2024-2026 n 13 right  62% inline  23% wrong  15%  of-surprises  80%
+CoreCPI   gap>0.05 2013-2026 n 63 right  43% inline  27% wrong  30%  of-surprises  59%
+CoreCPI   gap>0.08 2013-2026 n 25 right  32% inline  20% wrong  48%  of-surprises  40%
+CoreCPI   gap>0.10 2020-2023 n 16 right  31% inline  25% wrong  44%  of-surprises  42%
+CoreCPI   gap>0.10 2013-2026 n 16 right  31% inline  25% wrong  44%  of-surprises  42%
+CoreCPI   gap>0.15 2013-2026 n  9 right  33% inline  22% wrong  44%  of-surprises  43%
+CoreCPIyy gap>0.03 2013-2026 n102 right  36% inline  38% wrong  25%  of-surprises  59%
+CoreCPIyy gap>0.05 2013-2019 n 25 right  52% inline  40% wrong   8%  of-surprises  87%
+CoreCPIyy gap>0.05 2020-2023 n 33 right  24% inline  30% wrong  45%  of-surprises  35%
+CoreCPIyy gap>0.05 2024-2026 n 15 right  47% inline  27% wrong  27%  of-surprises  64%
+CoreCPIyy gap>0.05 2013-2026 n 73 right  38% inline  33% wrong  29%  of-surprises  57%
+CoreCPIyy gap>0.08 2013-2026 n 43 right  40% inline  30% wrong  30%  of-surprises  57%
+CoreCPIyy gap>0.10 2013-2019 n  7 right  29% inline  71% wrong   0%  of-surprises 100%
+CoreCPIyy gap>0.10 2020-2023 n 18 right  28% inline  28% wrong  44%  of-surprises  38%
+CoreCPIyy gap>0.10 2024-2026 n 10 right  50% inline  20% wrong  30%  of-surprises  62%
+CoreCPIyy gap>0.10 2013-2026 n 35 right  34% inline  34% wrong  31%  of-surprises  52%
+CoreCPIyy gap>0.15 2013-2026 n 13 right  23% inline  54% wrong  23%  of-surprises  50%
+PCE       gap>0.03 2013-2026 n 82 right  21% inline  57% wrong  22%  of-surprises  49%
+PCE       gap>0.05 2013-2019 n 17 right  41% inline  47% wrong  12%  of-surprises  78%
+PCE       gap>0.05 2020-2023 n 18 right  11% inline  39% wrong  50%  of-surprises  18%
+PCE       gap>0.05 2024-2026 n 17 right   6% inline  76% wrong  18%  of-surprises  25%
+PCE       gap>0.05 2013-2026 n 52 right  19% inline  54% wrong  27%  of-surprises  42%
+PCE       gap>0.08 2013-2026 n 14 right  21% inline  57% wrong  21%  of-surprises  50%
+PCE       gap>0.10 2013-2019 n  2 right 100% inline   0% wrong   0%  of-surprises 100%
+PCE       gap>0.10 2020-2023 n  1 right   0% inline 100% wrong   0%  of-surprises   0%
+PCE       gap>0.10 2024-2026 n  5 right   0% inline  80% wrong  20%  of-surprises   0%
+PCE       gap>0.10 2013-2026 n  8 right  25% inline  62% wrong  12%  of-surprises  67%
+PCE       gap>0.15 2013-2026 n  2 right   0% inline 100% wrong   0%  of-surprises   0%
+
+TRADE: nowcast below consensus -> long before the release, above -> short. cost 0.15%
+headline m/m       -60->5     13-19: n28 18% -0.42% t-2.4 | 20-21: n16 31% -0.13% t-0.9 | 22-23: n18 44% -0.47% t-0.9 | 24-26: n14 57% -0.10% t-0.6 | 13-26: n76 34% -0.31% t-2.1
+headline m/m        -5->15    13-19: n28 39% -0.14% t-1.3 | 20-21: n16 44% +0.05% t+0.3 | 22-23: n18 39% -0.58% t-1.0 | 24-26: n14 57% -0.25% t-1.3 | 13-26: n76 43% -0.22% t-1.5
+headline m/m        -5->60    13-19: n28 54% -0.04% t-0.2 | 20-21: n16 44% +0.00% t+0.0 | 22-23: n18 44% -0.65% t-0.9 | 24-26: n14 43% -0.42% t-1.7 | 13-26: n76 47% -0.25% t-1.2
+headline m/m     -1440->60    13-19: n28 39% -0.84% t-1.5 | 20-21: n16 81% +1.86% t+3.2 | 22-23: n18 33% -1.77% t-1.5 | 24-26: n14 43% -0.00% t-0.0 | 13-26: n76 47% -0.34% t-0.8
+headline m/m        -5->1440  13-19: n28 54% -1.68% t-1.4 | 20-21: n16 31% -0.27% t-0.2 | 22-23: n18 39% -0.47% t-0.4 | 24-26: n14 64% +0.61% t+1.1 | 13-26: n76 47% -0.68% t-1.1
+core m/m           -60->5     13-19: n19 47% -0.15% t-1.0 | 20-21: n16 31% -0.17% t-1.0 | 22-23: n15 47% -0.07% t-0.2 | 24-26: n13 69% +0.08% t+0.5 | 13-26: n63 48% -0.09% t-0.7
+core m/m            -5->15    13-19: n19 42% -0.37% t-1.8 | 20-21: n16 44% +0.05% t+0.3 | 22-23: n15 53% +0.19% t+0.4 | 24-26: n13 77% +0.13% t+1.2 | 13-26: n63 52% -0.03% t-0.2
+core m/m            -5->60    13-19: n19 58% -0.16% t-0.6 | 20-21: n16 44% -0.05% t-0.2 | 22-23: n15 60% +0.22% t+0.3 | 24-26: n13 62% +0.19% t+1.7 | 13-26: n63 56% +0.03% t+0.1
+core m/m         -1440->60    13-19: n19 42% +0.21% t+0.2 | 20-21: n16 75% +1.61% t+2.6 | 22-23: n15 47% -0.75% t-0.5 | 24-26: n13 38% -0.57% t-1.2 | 13-26: n63 51% +0.18% t+0.3
+core m/m            -5->1440  13-19: n19 53% -0.33% t-0.3 | 20-21: n16 44% -0.99% t-1.1 | 22-23: n15 53% +0.35% t+0.3 | 24-26: n13 69% +1.07% t+1.9 | 13-26: n63 54% -0.05% t-0.1
+headline y/y       -60->5     13-19: n27 37% -0.16% t-0.6 | 20-21: n15 33% -0.19% t-1.3 | 22-23: n19 47% -0.57% t-1.2 | 24-26: n16 62% -0.04% t-0.2 | 13-26: n77 44% -0.24% t-1.6
+headline y/y        -5->15    13-19: n27 37% -0.16% t-1.7 | 20-21: n15 40% -0.14% t-0.7 | 22-23: n19 42% -0.39% t-0.8 | 24-26: n16 69% +0.00% t+0.0 | 13-26: n77 45% -0.18% t-1.3
+headline y/y        -5->60    13-19: n27 41% -0.18% t-1.3 | 20-21: n15 47% -0.07% t-0.2 | 22-23: n19 47% -0.58% t-0.9 | 24-26: n16 50% -0.30% t-1.3 | 13-26: n77 45% -0.28% t-1.5
+headline y/y     -1440->60    13-19: n27 56% +0.35% t+0.5 | 20-21: n15 67% +1.14% t+1.6 | 22-23: n19 37% -1.56% t-1.4 | 24-26: n16 50% -0.43% t-0.8 | 13-26: n77 52% -0.13% t-0.3
+headline y/y        -5->1440  13-19: n27 52% +1.11% t+1.1 | 20-21: n15 27% -1.02% t-0.6 | 22-23: n19 42% -1.01% t-1.1 | 24-26: n16 62% -0.03% t-0.1 | 13-26: n77 47% -0.06% t-0.1
+core y/y           -60->5     13-19: n25 24% -0.18% t-2.7 | 20-21: n14 29% -0.22% t-1.1 | 22-23: n19 42% -0.31% t-0.7 | 24-26: n15 53% -0.33% t-1.6 | 13-26: n73 36% -0.25% t-1.8
+core y/y            -5->15    13-19: n25 28% -0.23% t-3.0 | 20-21: n14 36% -0.07% t-0.4 | 22-23: n19 47% +0.22% t+0.5 | 24-26: n15 53% -0.17% t-0.9 | 13-26: n73 40% -0.07% t-0.5
+core y/y            -5->60    13-19: n25 20% -0.31% t-3.1 | 20-21: n14 36% -0.24% t-1.5 | 22-23: n19 58% +0.38% t+0.6 | 24-26: n15 47% -0.30% t-1.0 | 13-26: n73 38% -0.11% t-0.6
+core y/y         -1440->60    13-19: n25 24% -0.48% t-0.8 | 20-21: n14 57% +1.40% t+1.9 | 22-23: n19 58% +0.69% t+1.1 | 24-26: n15 27% -1.37% t-2.6 | 13-26: n73 40% +0.00% t+0.0
+core y/y            -5->1440  13-19: n25 48% -0.56% t-0.6 | 20-21: n14 43% -2.22% t-2.0 | 22-23: n19 58% +0.58% t+0.6 | 24-26: n15 47% -0.35% t-0.5 | 13-26: n73 49% -0.54% t-1.1
+avg of 4           -60->5     13-19: n30 30% -0.18% t-1.5 | 20-21: n17 29% -0.14% t-1.0 | 22-23: n18 44% -0.50% t-1.0 | 24-26: n21 57% -0.10% t-0.5 | 13-26: n86 40% -0.22% t-1.7
+avg of 4            -5->15    13-19: n30 40% -0.23% t-2.3 | 20-21: n17 47% -0.03% t-0.2 | 22-23: n18 44% -0.25% t-0.5 | 24-26: n21 67% -0.03% t-0.2 | 13-26: n86 49% -0.14% t-1.1
+avg of 4            -5->60    13-19: n30 43% -0.13% t-1.0 | 20-21: n17 41% -0.11% t-0.4 | 22-23: n18 56% -0.28% t-0.4 | 24-26: n21 48% -0.24% t-1.2 | 13-26: n86 47% -0.19% t-1.1
+avg of 4         -1440->60    13-19: n30 43% -0.14% t-0.2 | 20-21: n17 71% +1.34% t+2.0 | 22-23: n18 39% -1.26% t-1.0 | 24-26: n21 43% -0.34% t-0.6 | 13-26: n86 48% -0.13% t-0.3
+avg of 4            -5->1440  13-19: n30 53% +0.28% t+0.4 | 20-21: n17 35% -0.47% t-0.3 | 22-23: n18 50% +0.16% t+0.1 | 24-26: n21 67% +0.26% t+0.5 | 13-26: n86 52% +0.10% t+0.2
+avg of 4 strong    -60->5     13-19: n6 50% -0.29% t-1.4 | 20-21: n14 29% -0.11% t-0.6 | 22-23: n16 50% -0.39% t-0.7 | 24-26: n11 73% +0.06% t+0.4 | 13-26: n47 49% -0.19% t-0.9
+avg of 4 strong     -5->15    13-19: n6 50% -0.02% t-0.1 | 20-21: n14 50% +0.09% t+0.4 | 22-23: n16 44% -0.07% t-0.1 | 24-26: n11 82% +0.17% t+1.2 | 13-26: n47 55% +0.04% t+0.2
+avg of 4 strong     -5->60    13-19: n6 33% -0.35% t-1.2 | 20-21: n14 50% +0.10% t+0.4 | 22-23: n16 56% -0.06% t-0.1 | 24-26: n11 64% -0.04% t-0.2 | 13-26: n47 53% -0.05% t-0.2
+avg of 4 strong  -1440->60    13-19: n6 33% -0.56% t-0.9 | 20-21: n14 71% +1.67% t+2.4 | 22-23: n16 44% -1.07% t-0.8 | 24-26: n11 45% -0.65% t-0.9 | 13-26: n47 51% -0.09% t-0.2
+avg of 4 strong     -5->1440  13-19: n6 50% -2.12% t-0.9 | 20-21: n14 36% -1.79% t-2.1 | 22-23: n16 50% +0.18% t+0.1 | 24-26: n11 73% +0.94% t+1.4 | 13-26: n47 51% -0.52% t-0.9
+PCE                -60->5     13-19: n31 32% -0.17% t-1.3 | 20-21: n14 36% -0.56% t-2.4 | 22-23: n14 36% -0.26% t-1.1 | 24-26: n23 35% -0.20% t-1.6 | 13-26: n82 34% -0.26% t-3.1
+PCE                 -5->15    13-19: n31 19% -0.17% t-2.8 | 20-21: n14 29% -0.26% t-2.1 | 22-23: n14 29% -0.33% t-2.2 | 24-26: n23 39% -0.30% t-2.6 | 13-26: n82 28% -0.25% t-4.8
+PCE                 -5->60    13-19: n31 35% -0.16% t-1.3 | 20-21: n14 36% -0.22% t-0.9 | 22-23: n14 29% -0.30% t-1.2 | 24-26: n23 30% -0.17% t-1.2 | 13-26: n82 33% -0.20% t-2.3
+PCE              -1440->60    13-19: n31 55% +0.03% t+0.1 | 20-21: n14 57% +0.06% t+0.1 | 22-23: n14 29% +0.43% t+0.5 | 24-26: n23 57% +0.67% t+1.1 | 13-26: n82 51% +0.28% t+0.8
+PCE                 -5->1440  13-19: n31 42% -0.39% t-0.5 | 20-21: n14 50% +0.77% t+0.5 | 22-23: n14 43% +0.35% t+0.6 | 24-26: n23 35% -0.83% t-2.0 | 13-26: n82 41% -0.19% t-0.5
+
+upcoming (latest nowcast):
+               k    ref        day         v
+16058    CoreCPI  24324 2026-12-28  0.240733
+16077        PCE  24324 2026-12-28  0.280097
+16039        CPI  24324 2026-12-28  0.021636
+25560      CPIyy  24324 2026-12-28  3.404929
+25579  CoreCPIyy  24324 2026-12-28  2.926460
