@@ -1,29 +1,29 @@
 width 390
-TOP: Bitcoin Up ya Down? |  | 2:45 AM – 2:50 AM |  | 2:29 | baqi || Baseline price | 48,719.32 | Abhi ki price | 48,629.32 | ▼ 90.00 || Up 0.3¢ | 1 USDT lagao, 333.33 milega | Down 99.8¢ | 1 USDT lagao, 1.00 milega || Pichle nateeje
-U
-D
-U
+TOP: Bitcoin Up ya Down? |  | 3:00 AM – 3:05 AM |  | 4:30 | baqi || Baseline price | 48,621.13 | Abhi ki price | 48,603.94 | ▼ 17.19 || Up 37¢ | Jeet par 2.70x | Down 64¢ | Jeet par 1.56x || Pichle nateeje
 U
 D
 D
 D
 U
-SUM: Ausat price 0.7¢ Shares 1,431.63 Fee (2.5%) 0.25 USDT Jeetne par milega 1,431.63 USDT Faida / Nuqsan +1,421.38 / −10.25
+D
+D
+U
+SUM: Ausat price 37¢ Shares 27.03 Fee (2.5%) 0.25 USDT Jeetne par milega 27.03 USDT Faida / Nuqsan +16.78 / −10.25
 tap only: Order lagane ke liye button ko daayein taraf slide karein 0
-buy up: Khareeda: 1,361.5 Up @ 0.7¢
-buy down: Khareeda: 25.1 Down @ 99.8¢
-cash 964.125 [{'mkt': 'btc5', 'start': 1798494300, 'end': 1798494600, 'side': 'UP', 'shares': 1361.469, 'cost': 10.25, 'fees': 0.25, 'bought': 1361.469, 'spent': 10.25, 'got': 0, 'base': 48719.31555240981, 'at': 1798494451.748, 'sold': 0, 'how': 'taker'}, {'mkt': 'btc5', 'start': 1798494300, 'end': 1798494600, 'side': 'DOWN', 'shares': 25.0501, 'cost': 25.625, 'fees': 0.625, 'bought': 25.0501, 'spent': 25.625, 'got': 0, 'base': 48719.31555240981, 'at': 1798494453.774, 'sold': 0, 'how': 'taker'}]
-limit low: Khareeda: 40.0 Up @ 0.7¢
-orders [] cash 963.822625
-sell 3: Becha: 3.0 Up @ 0.5¢
-cash 963.83725 [('UP', 1398.469, 10.529786), ('DOWN', 25.0501, 25.625)]
-BOOK Up: price	shares	Down: price	shares / 1.8¢	7	99.9¢	1,075 / 1.3¢	346	99.8¢	118 / 1¢	1,051		 / 0.6¢	1,016		 / 0.4¢	27		 / 0.2¢	118	99.6¢	27 / 0.1¢	1,075	99.4¢	1,016 / 		99¢	1,051 / 		98.7¢	346 / 		98.2¢	7
-eth Ethereum Up ya Down? |  | 2:45 AM – 2:50 AM |  | 2:14 | baqi Baseline price | 1,559.87 | Abhi ki price | 1,555.80 | ▼ 4.06 Up 0.3¢ | 1 USDT lagao, 333.33 milega | Down 99.9¢ | 1 USDT lagao, 1.00 milega Pichle nateeje U D U U D D D U
-15 Ethereum Up ya Down? |  | 2:45 AM – 3:00 AM |  | 12:09 | baqi Baseline price | 1,559.87 | Abhi ki price | 1,555.90 | ▼ 3.97 Up 9¢ | 1 USDT lagao, 11.11 milega | Down 92¢ | 1 USDT lagao, 1.09 milega Pichle nateeje U U U D U U U D
-settled 30 s after the end; hist [{"mkt": "btc5", "start": 1798494300, "end": 1798494600, "side": "DOWN", "shares": 25.0501, "avg": 1.02295, "spent": 25.625, "fees": 0.625, "got": 25.0501, "pnl": -0.5749, "res": "DOWN", "base": 48719.31555240981, "final": 48621.43553084877, "at": 1798494453.774, "done": 1798494626.878}, {"mkt": "btc5", "start": 1798494300, "end": 1798494600, "side": "UP", "shares": 1401.469, "avg": 0.00753, "spent": 10.552375, "fees": 0.25775, "got": 0.014625, "pnl": -10.53775, "res": "DOWN", "base": 48719.31555240981, "final": 48621.43553084877, "at": 1798494451.748, "done": 1798494626.878}]
-OFFICIAL ["Up", "Down"] ["0.165", "0.835"] {'priceToBeat': 48719.31555240981}
-cash 988.88735 start+pnl 988.88735
-baseline changes (second of round, text) [[172, '48,719.32 '], [1, '48,620.23 andaza, official aa raha hai'], [2, '48,620.35 andaza, official aa raha hai'], [25, '48,621.44 ']]
-buy before closing: Khareeda: 32.3 Up @ 62¢
-after reopening: [] {'mkt': 'btc5', 'start': 1798494600, 'end': 1798494900, 'side': 'UP', 'shares': 32.258065, 'avg': 0.6355, 'spent': 20.5, 'fees': 0.5, 'got': 0, 'pnl': -20.5, 'res': 'DOWN', 'base': 48621.43553084877, 'final': 48603.9300261038, 'at': 1798494631.003, 'done': 1798495030.275} cash check -0.0
+buy up: Khareeda: 31.3 Up @ 32¢
+buy down: Khareeda: 34.2 Down @ 73¢
+cash 964.125 [{'mkt': 'btc5', 'start': 1798495200, 'end': 1798495500, 'side': 'UP', 'shares': 31.25, 'cost': 10.25, 'fees': 0.25, 'bought': 31.25, 'spent': 10.25, 'got': 0, 'base': 48621.12579506472, 'at': 1798495230.676, 'sold': 0, 'how': 'taker'}, {'mkt': 'btc5', 'start': 1798495200, 'end': 1798495500, 'side': 'DOWN', 'shares': 34.246575, 'cost': 25.625, 'fees': 0.625, 'bought': 34.246575, 'spent': 25.625, 'got': 0, 'base': 48621.12579506472, 'at': 1798495232.714, 'sold': 0, 'how': 'taker'}]
+limit low: Limit order lag gaya, intezar mein hai
+orders [{'id': 1, 'mkt': 'btc5', 'start': 1798495200, 'end': 1798495500, 'side': 'UP', 'base': 48621.12579506472, 'buy': True, 'price': 0.001, 'shares': 40, 'left': 40, 'hold': 0.04, 'at': 1798495234.81}] cash 964.085
+sell 3: Becha: 3.0 Up @ 27¢
+cash 964.87475 [('UP', 28.25, 9.266), ('DOWN', 34.246575, 25.625)]
+BOOK Up: price	shares	Down: price	shares / 31¢	432	78¢	299 / 30¢	406	77¢	229 / 29¢	496	76¢	328 / 28¢	551	75¢	523 / 27¢	892	74¢	30 / 26¢	30	73¢	892 / 25¢	523	72¢	551 / 24¢	328	71¢	496 / 23¢	229	70¢	406 / 22¢	299	69¢	432
+eth Ethereum Up ya Down? |  | 3:00 AM – 3:05 AM |  | 4:16 | baqi Baseline price | 1,554.72 | Abhi ki price | 1,553.75 | ▼ 0.97 Up 33¢ | Jeet par 3.03x | Down 69¢ | Jeet par 1.45x Pichle nateeje U D D D U D D U
+15 Ethereum Up ya Down? |  | 3:00 AM – 3:15 AM |  | 14:11 | baqi Baseline price | 1,554.72 | Abhi ki price | 1,553.61 | ▼ 1.11 Up 41¢ | Jeet par 2.44x | Down 61¢ | Jeet par 1.64x Pichle nateeje U U D U U U D D
+settled 32 s after the end; hist [{"mkt": "btc5", "start": 1798495200, "end": 1798495500, "side": "DOWN", "shares": 34.246575, "avg": 0.74825, "spent": 25.625, "fees": 0.625, "got": 34.246575, "pnl": 8.621575, "res": "DOWN", "base": 48621.12579506472, "final": 48614.48922580731, "at": 1798495232.714, "done": 1798495530.684}, {"mkt": "btc5", "start": 1798495200, "end": 1798495500, "side": "UP", "shares": 71.25, "avg": 0.144421, "spent": 10.29, "fees": 0.27025, "got": 0.78975, "pnl": -9.50025, "res": "DOWN", "base": 48621.12579506472, "final": 48614.48922580731, "at": 1798495230.676, "done": 1798495530.684}]
+OFFICIAL ["Up", "Down"] ["0.0025", "0.9975"] {'priceToBeat': 48621.12579506472}
+cash 999.121325 start+pnl 999.121325
+baseline changes (second of round, text) [[50, '48,621.13 '], [1, '48,612.34 andaza, official aa raha hai'], [22, '48,614.49 ']]
+buy before closing: Khareeda: 29.9 Up @ 66.8¢
+after reopening: [] {'mkt': 'btc5', 'start': 1798495500, 'end': 1798495800, 'side': 'UP', 'shares': 29.934419, 'avg': 0.68483, 'spent': 20.5, 'fees': 0.5, 'got': 29.934419, 'pnl': 9.434419, 'res': 'UP', 'base': 48614.48922580731, 'final': 48652.16499479136, 'at': 1798495532.945, 'done': 1798495930.349} cash check 0.0
 page errors [] | failed requests {}
