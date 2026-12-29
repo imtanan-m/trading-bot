@@ -81,8 +81,8 @@ function baseline() { const m = mkt(), s = startOf(m), k = META[m + s]; if (k &&
 const SEEN = new Set(); let tapeK = "", tapeN = 0, tapeBusy = false;
 async function tape() {
   const k = mkt() + startOf(mkt()); if (tapeBusy || document.hidden || U.tab !== "Trade" || !CID[k]) return; tapeBusy = true;
-  try { const js = await get(`https://data-api.polymarket.com/trades?market=${CID[k]}&limit=30&takerOnly=true&_=${Date.now()}`, { ms: 4000 }), first = tapeK !== k; if (first) { tapeK = k; SEEN.clear(); $("tape").replaceChildren() }
-    const fresh = js.filter(x => { const id = x.transactionHash + x.asset + x.size + x.price; if (SEEN.has(id)) return false; SEEN.add(id); return true }).slice(0, 8).reverse();
+  try { const js = (await get(`https://data-api.polymarket.com/v2/trades?condition=${CID[k]}&limit=30&_=${Date.now()}`, { ms: 4000 })).data, first = tapeK !== k; if (first) { tapeK = k; SEEN.clear(); $("tape").replaceChildren() }
+    const fresh = js.filter(x => { const id = x.transaction_hash + x.token_id + x.size + x.price; if (SEEN.has(id)) return false; SEEN.add(id); return true }).slice(0, 8).reverse();
     for (const x of fresh) { const up = (x.outcome === "Up") === (x.side === "BUY"), v = x.size * x.price; if (v < 1) continue; tapeN++; $("tape").append(el("div", up ? "up" : "down", "$+" + Math.round(v).toLocaleString("en-US"))) } while ($("tape").children.length > 8) $("tape").firstChild.remove() } catch (e) { } finally { tapeBusy = false }
 }
 const VIEW = {};
