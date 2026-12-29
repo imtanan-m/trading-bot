@@ -47,12 +47,12 @@
     const f = A.fee / 100;
     if (buy) {
       if (!(amt > 0)) return no("Amount likhein");
-      if (amt * (1 + f) > A.cash + 1e-6) return no("Balance kam hai (fee samet)");
-      const w = walk(book.asks, { value: amt }, null, true);
+      if (amt > A.cash + 1e-6) return no("Balance kam hai");
+      const v = amt / (1 + f), w = walk(book.asks, { value: v }, null, true);                 // the amount is all-in: the fee comes out of it, as on the exchange's ticket
       if (w.shares < MIN) return no("Kam se kam 1 share banna chahiye, ya bechne wala koi nahi");
       if (held(A, m) + resting(A, m) + w.shares > MAX + E) return no("Ek taraf zyada se zyada 10,000 shares");
       const fee = r(w.value * f); A.cash = r(A.cash - w.value - fee); addPos(A, m, w.shares, w.value, fee, "taker");
-      return { ok: true, ...w, fee, partial: w.value < amt - .01 };
+      return { ok: true, ...w, fee, partial: w.value < v - .01 };
     }
     const free = r(held(A, m) - reserved(A, m));
     if (!(amt > 0) || amt > free + 1e-6) return no("Itne shares nahi hain");
@@ -96,8 +96,9 @@
   function cancel(A, id) { const o = A.orders.find(x => x.id === id); if (!o) return false; if (o.buy) A.cash = r(A.cash + o.hold); A.orders = A.orders.filter(x => x !== o); return true }
   function expire(A, now) { const x = A.orders.filter(o => now >= o.end); x.forEach(o => cancel(A, o.id)); return x.length }
   function settle(A, mkt, start, res, now, extra) { const p = A.pos.filter(q => q.mkt === mkt && q.start === start); p.forEach(q => close(A, q, res, now, extra)); return p.length ? A.hist.slice(0, p.length) : [] }
+  function resetBalance(A, start) { A.start = start; A.cash = start; A.pos = []; A.orders = [] }   // finished trades stay
   function equity(A, bidOf) { return r(A.cash + A.orders.reduce((s, o) => s + (o.buy ? o.hold : 0), 0) + A.pos.reduce((s, p) => { const b = bidOf(p); return s + p.shares * (b == null ? p.cost / p.shares : b) }, 0)) }
   function stats(A) { const h = A.hist.filter(x => x.res !== "VOID"), w = h.filter(x => x.pnl > 0).length; return { n: h.length, w, rate: h.length ? w / h.length : null, pnl: r(A.hist.reduce((s, x) => s + x.pnl, 0)), fees: r([...A.hist, ...A.pos].reduce((s, x) => s + x.fees, 0)) } }
-  const api = { fresh, walk, market, limit, onBook, cancel, expire, settle, equity, stats, held, reserved, r, MAX, MIN };
+  const api = { fresh, walk, market, limit, onBook, cancel, expire, settle, equity, resetBalance, stats, held, reserved, r, MAX, MIN };
   if (typeof module !== "undefined") module.exports = api; else root.Demo = api;
 })(this);
