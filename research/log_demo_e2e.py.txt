@@ -1,12 +1,12 @@
-BTC 5min · $48,981.49 target Live To Beat | $48,981.49 | 11:15 | Now | $48,956.84 | −$24.66 (−0.050%) | 04:12 || Up 31% | 3.23x | Down 70% | 1.43x || $5 | Est Payout 15.74 | $25 | Est Payout 78.68 | $100 | Est Payout 314.71 || past {"btc5":{"1798522500":"UP","1798522800":"DOWN","1798523100":"DOWN","1798523400":"DOWN","1798523700":"DOWN","1798524000":"UP","1798524300":"DOWN","1798524600":"UP"}}
-live trades seen 0 
-confirm: BTC 5 min · Up | Amount | 5.00 USDT | Ausat price | 31¢ | Fee (2.5%), amount mein shamil | 0.12 | Shares | 15.74 | Est Payout | 15.74 USDT | $5 ka Up khareedeinCancel
-Khareeda: 15.7 Up @ 31¢ 995.00 BTC 5 min · Up | −0.28 | 15.74 shares, lagat 5.00 | ab 30¢ | 11:15 – 11:20 | 4:10 baqi | Abhi bech dein
-one tap: Khareeda: 33.0 Down @ 74¢ 970.00
-sell: BTC 5 min · Up bechein | 25% | 50% | 75% | 100% | Shares | 7.87 | Ausat price | 28¢ | Fee (2.5%) | 0.06 | Haath mein aayega | 2.15 USDT | Faida / Nuqsan | −0.35 | Abhi bech deinCancel
-Becha: 7.9 Up @ 28¢ 972.15
-limit: Limit order lag gaya, intezar mein hai [{'id': 1, 'mkt': 'btc5', 'start': 1798524900, 'end': 1798525200, 'side': 'DOWN', 'base': 48981.49441657071, 'buy': True, 'price': 0.001, 'shares': 40, 'left': 40, 'hold': 0.04, 'at': 1798524954.436}]
-ETH 15min · $1,573.82 target To Beat | $1,573.82 | 11:15 | Now | $1,572.25 | −$1.58 (−0.100%) | 13:55 Up 41% | 2.44x | Down 60% | 1.67x $5 | Est Payout 8.13 | $25 | Est Payout 40.65 | $100 | Est Payout 160.18
-settled 26 s after the end [('DOWN', 'DOWN', 48981.49441657071, 48951.11478864256, 7.959789), ('UP', 'DOWN', 48981.49441657071, 48951.11478864256, -2.852085)] cash 1005.107704 check 0.0
+BTC 5min · $48,974.29 target Live To Beat | $48,974.29 | 11:25 | Now | $48,939.42 | −$34.87 (−0.071%) | 04:12 || Up 21% | 4.76x | Down 80% | 1.25x || $5 | Est Payout 23.23 | $25 | Est Payout 116.14 | $100 | Est Payout 464.58 || past {"btc5":{"1798523100":"DOWN","1798523400":"DOWN","1798523700":"DOWN","1798524000":"UP","1798524300":"DOWN","1798524600":"UP","1798524900":"DOWN","1798525200":"UP"}}
+live trades seen 43 $+4 | $+7 | $+15 | $+25 | $+18 | $+35 | $+6 | $+69
+confirm: BTC 5 min · Up | Amount | 5.00 USDT | Ausat price | 21¢ | Fee (2.5%), amount mein shamil | 0.12 | Shares | 23.23 | Est Payout | 23.23 USDT | $5 ka Up khareedeinCancel
+Khareeda: 23.2 Up @ 21¢ 995.00 BTC 5 min · Up | −0.35 | 23.23 shares, lagat 5.00 | ab 20¢ | 11:25 – 11:30 | 4:10 baqi | Abhi bech dein
+one tap: Khareeda: 30.5 Down @ 80¢ 970.00
+sell: BTC 5 min · Up bechein | 25% | 50% | 75% | 100% | Shares | 11.61 | Ausat price | 20¢ | Fee (2.5%) | 0.06 | Haath mein aayega | 2.26 USDT | Faida / Nuqsan | −0.24 | Abhi bech deinCancel
+Becha: 11.6 Up @ 20¢ 972.26
+limit: Limit order lag gaya, intezar mein hai [{'id': 1, 'mkt': 'btc5', 'start': 1798525500, 'end': 1798525800, 'side': 'DOWN', 'base': 48974.28517291145, 'buy': True, 'price': 0.001, 'shares': 40, 'left': 40, 'hold': 0.04, 'at': 1798525554.469}]
+ETH 15min · $1,573.82 target To Beat | $1,573.82 | 11:15 | Now | $1,572.54 | −$1.28 (−0.081%) | 03:55 Up 22% | 4.55x | Down 80% | 1.25x $5 | Est Payout 6.10 | $25 | Est Payout 30.48 | $100 | Est Payout 120.73
+settled 32 s after the end [('DOWN', 'DOWN', 48974.28517291145, 48910.49079260446, 5.487805), ('UP', 'DOWN', 48974.28517291145, 48910.49079260446, -2.735192)] cash 1002.752613 check -0.0
 reset 1,000.00 history kept 2
-page errors [] | failed requests {'https://data-api.polymarket.com/trades': 'net::ERR_FAILED'}
+page errors [] | failed requests {}
