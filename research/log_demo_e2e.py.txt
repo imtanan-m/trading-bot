@@ -1,29 +1,12 @@
-width 390
-TOP: Bitcoin Up ya Down? |  | 3:00 AM – 3:05 AM |  | 4:30 | baqi || Baseline price | 48,621.13 | Abhi ki price | 48,603.94 | ▼ 17.19 || Up 37¢ | Jeet par 2.70x | Down 64¢ | Jeet par 1.56x || Pichle nateeje
-U
-D
-D
-D
-U
-D
-D
-U
-SUM: Ausat price 37¢ Shares 27.03 Fee (2.5%) 0.25 USDT Jeetne par milega 27.03 USDT Faida / Nuqsan +16.78 / −10.25
-tap only: Order lagane ke liye button ko daayein taraf slide karein 0
-buy up: Khareeda: 31.3 Up @ 32¢
-buy down: Khareeda: 34.2 Down @ 73¢
-cash 964.125 [{'mkt': 'btc5', 'start': 1798495200, 'end': 1798495500, 'side': 'UP', 'shares': 31.25, 'cost': 10.25, 'fees': 0.25, 'bought': 31.25, 'spent': 10.25, 'got': 0, 'base': 48621.12579506472, 'at': 1798495230.676, 'sold': 0, 'how': 'taker'}, {'mkt': 'btc5', 'start': 1798495200, 'end': 1798495500, 'side': 'DOWN', 'shares': 34.246575, 'cost': 25.625, 'fees': 0.625, 'bought': 34.246575, 'spent': 25.625, 'got': 0, 'base': 48621.12579506472, 'at': 1798495232.714, 'sold': 0, 'how': 'taker'}]
-limit low: Limit order lag gaya, intezar mein hai
-orders [{'id': 1, 'mkt': 'btc5', 'start': 1798495200, 'end': 1798495500, 'side': 'UP', 'base': 48621.12579506472, 'buy': True, 'price': 0.001, 'shares': 40, 'left': 40, 'hold': 0.04, 'at': 1798495234.81}] cash 964.085
-sell 3: Becha: 3.0 Up @ 27¢
-cash 964.87475 [('UP', 28.25, 9.266), ('DOWN', 34.246575, 25.625)]
-BOOK Up: price	shares	Down: price	shares / 31¢	432	78¢	299 / 30¢	406	77¢	229 / 29¢	496	76¢	328 / 28¢	551	75¢	523 / 27¢	892	74¢	30 / 26¢	30	73¢	892 / 25¢	523	72¢	551 / 24¢	328	71¢	496 / 23¢	229	70¢	406 / 22¢	299	69¢	432
-eth Ethereum Up ya Down? |  | 3:00 AM – 3:05 AM |  | 4:16 | baqi Baseline price | 1,554.72 | Abhi ki price | 1,553.75 | ▼ 0.97 Up 33¢ | Jeet par 3.03x | Down 69¢ | Jeet par 1.45x Pichle nateeje U D D D U D D U
-15 Ethereum Up ya Down? |  | 3:00 AM – 3:15 AM |  | 14:11 | baqi Baseline price | 1,554.72 | Abhi ki price | 1,553.61 | ▼ 1.11 Up 41¢ | Jeet par 2.44x | Down 61¢ | Jeet par 1.64x Pichle nateeje U U D U U U D D
-settled 32 s after the end; hist [{"mkt": "btc5", "start": 1798495200, "end": 1798495500, "side": "DOWN", "shares": 34.246575, "avg": 0.74825, "spent": 25.625, "fees": 0.625, "got": 34.246575, "pnl": 8.621575, "res": "DOWN", "base": 48621.12579506472, "final": 48614.48922580731, "at": 1798495232.714, "done": 1798495530.684}, {"mkt": "btc5", "start": 1798495200, "end": 1798495500, "side": "UP", "shares": 71.25, "avg": 0.144421, "spent": 10.29, "fees": 0.27025, "got": 0.78975, "pnl": -9.50025, "res": "DOWN", "base": 48621.12579506472, "final": 48614.48922580731, "at": 1798495230.676, "done": 1798495530.684}]
-OFFICIAL ["Up", "Down"] ["0.0025", "0.9975"] {'priceToBeat': 48621.12579506472}
-cash 999.121325 start+pnl 999.121325
-baseline changes (second of round, text) [[50, '48,621.13 '], [1, '48,612.34 andaza, official aa raha hai'], [22, '48,614.49 ']]
-buy before closing: Khareeda: 29.9 Up @ 66.8¢
-after reopening: [] {'mkt': 'btc5', 'start': 1798495500, 'end': 1798495800, 'side': 'UP', 'shares': 29.934419, 'avg': 0.68483, 'spent': 20.5, 'fees': 0.5, 'got': 29.934419, 'pnl': 9.434419, 'res': 'UP', 'base': 48614.48922580731, 'final': 48652.16499479136, 'at': 1798495532.945, 'done': 1798495930.349} cash check 0.0
-page errors [] | failed requests {}
+BTC 5min · $48,981.49 target Live To Beat | $48,981.49 | 11:15 | Now | $48,956.84 | −$24.66 (−0.050%) | 04:12 || Up 31% | 3.23x | Down 70% | 1.43x || $5 | Est Payout 15.74 | $25 | Est Payout 78.68 | $100 | Est Payout 314.71 || past {"btc5":{"1798522500":"UP","1798522800":"DOWN","1798523100":"DOWN","1798523400":"DOWN","1798523700":"DOWN","1798524000":"UP","1798524300":"DOWN","1798524600":"UP"}}
+live trades seen 0 
+confirm: BTC 5 min · Up | Amount | 5.00 USDT | Ausat price | 31¢ | Fee (2.5%), amount mein shamil | 0.12 | Shares | 15.74 | Est Payout | 15.74 USDT | $5 ka Up khareedeinCancel
+Khareeda: 15.7 Up @ 31¢ 995.00 BTC 5 min · Up | −0.28 | 15.74 shares, lagat 5.00 | ab 30¢ | 11:15 – 11:20 | 4:10 baqi | Abhi bech dein
+one tap: Khareeda: 33.0 Down @ 74¢ 970.00
+sell: BTC 5 min · Up bechein | 25% | 50% | 75% | 100% | Shares | 7.87 | Ausat price | 28¢ | Fee (2.5%) | 0.06 | Haath mein aayega | 2.15 USDT | Faida / Nuqsan | −0.35 | Abhi bech deinCancel
+Becha: 7.9 Up @ 28¢ 972.15
+limit: Limit order lag gaya, intezar mein hai [{'id': 1, 'mkt': 'btc5', 'start': 1798524900, 'end': 1798525200, 'side': 'DOWN', 'base': 48981.49441657071, 'buy': True, 'price': 0.001, 'shares': 40, 'left': 40, 'hold': 0.04, 'at': 1798524954.436}]
+ETH 15min · $1,573.82 target To Beat | $1,573.82 | 11:15 | Now | $1,572.25 | −$1.58 (−0.100%) | 13:55 Up 41% | 2.44x | Down 60% | 1.67x $5 | Est Payout 8.13 | $25 | Est Payout 40.65 | $100 | Est Payout 160.18
+settled 26 s after the end [('DOWN', 'DOWN', 48981.49441657071, 48951.11478864256, 7.959789), ('UP', 'DOWN', 48981.49441657071, 48951.11478864256, -2.852085)] cash 1005.107704 check 0.0
+reset 1,000.00 history kept 2
+page errors [] | failed requests {'https://data-api.polymarket.com/trades': 'net::ERR_FAILED'}
