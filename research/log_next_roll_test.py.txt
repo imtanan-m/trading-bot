@@ -1,0 +1,16 @@
+22:41:32 day 2026-12-29 candles 541 futures 530 of 541
+22:44:57 new coin 1000BONKUSDT 45 days
+22:44:57 new coin BANANAUSDT 45 days
+22:44:57 new coin TRUTHUSDT 45 days
+added True 2026-12-29 213 s
+compared 5365 different 0 | back: {'TRUTHUSDT': (45, 2085310000.0, 2085310000.0), 'BANANAUSDT': (45, 4340950.0, 4340950.0), '1000BONKUSDT': (45, 87994200000.0, 87994200000.0)} | new coins [] | gone []
+22:45:04 PICK fut SKYAIUSDT 2.86
+22:45:04 PICK fut INXUSDT 1.58
+22:45:04 PICK fut BULLAUSDT 1.57
+22:45:04 PICK fut HUSDT 1.55
+22:45:04 PICK fut LABUSDT 1.38
+22:45:04 PICK spot FFUSDT 1.32
+22:45:04 PICK spot ATUSDT 1.27
+22:45:04 PICK spot SCRUSDT 0.86
+picks [('fut', 'SKYAI', 1), ('fut', 'INX', 2), ('fut', 'BULLA', 3), ('fut', 'H', 4), ('fut', 'LAB', 5), ('spot', 'FF', 12), ('spot', 'AT', 16), ('spot', 'SCR', 35)]
+same day again, 1 day later: 8 {'fut': {'n': 0, 'open': 5, 'hit': 0, 'win': 0, 'avg': 0, 'sd': 0}, 'spot': {'n': 0, 'open': 3, 'hit': 0, 'win': 0, 'avg': 0, 'sd': 0}} [('SKYAI', 0.382, 0.001), ('INX', 0.125, 0.0), ('BULLA', 0.056, 0.0), ('H', 0.113, -0.0), ('LAB', 0.042, 0.0), ('FF', 0.16, 0.0), ('AT', 0.026, 0.0), ('SCR', 0.072, 0.0)]
