@@ -1,0 +1,108 @@
+== 90% wallets
+9s4ji7 linedoctopus817 sigs 1000 span_h 73.5 last 9.7 {'missing': 45} tokens 0 hold_s [] sold only 0 got+sold 0
+862TYS Wugi sigs 1000 span_h 2.8 last 16.6 {'none': 11, 'missing': 34} tokens 0 hold_s [] sold only 0 got+sold 0
+2F6p8T zzzzzzzsol sigs 1000 span_h 20.4 last 0.2 {'none': 24, 'missing': 9, 'sent': 10, 'buy': 2} tokens 3 hold_s [] sold only 0 got+sold 0
+Fvg7ne Fvg7ne sigs 1000 span_h 340.9 last 10.5 {'missing': 35, 'none': 10} tokens 0 hold_s [] sold only 0 got+sold 0
+7ncGa8 7ncGa8 sigs 1000 span_h 37.1 last 379.8 {'none': 21, 'received': 1, 'sell': 23} tokens 2 hold_s [] sold only 1 got+sold 0
+25Fd3s 25Fd3s sigs 1000 span_h 11.2 last 1.3 {'received': 1, 'none': 5, 'missing': 21} tokens 1 hold_s [] sold only 0 got+sold 0
+FcSCwP FcSCwP sigs 1000 span_h 23.5 last 0.0 {'missing': 45} tokens 0 hold_s [] sold only 0 got+sold 0
+2MpbvB 2MpbvB sigs 1000 span_h 269.6 last 2.7 {'missing': 43, 'none': 2} tokens 0 hold_s [] sold only 0 got+sold 0
+GeUnv1 Gladey sigs 1000 span_h 0.7 last 14.2 {'none': 8, 'sell': 7, 'buy': 2, 'missing': 28} tokens 3 hold_s [3, 4] sold only 1 got+sold 0
+CekgnQ CekgnQ sigs 1000 span_h 407.8 last 95.4 {'missing': 45} tokens 0 hold_s [] sold only 0 got+sold 0
+
+## Imagine EpFTb2XcGiMyGLykZ9VYmyPWz2AHEwAggqSbwJpypump mc 1650044 liq 123617.74 vol24 692530.42 chg {'m5': -6.33, 'h1': -13.45, 'h6': -16.94, 'h24': 93.34} txns {'buys': 3822, 'sells': 4997} pools 1 top accounts % [] sum10 0 RUG (1, [], 75.387426133713)
+    {'name': 'CzU8Ma', 'wr': -1, 'usd': 44070, 'txs': 8, 'first_days': 136.5, 'last_days': 1.36, 'bought_usd': 2500, 'sold_usd': 818, 'entry_vs_now': 16.13, 'received_pct': 0, 'miss': 4}
+    {'name': '4Hq9Uk', 'wr': 47, 'usd': 36126, 'txs': 10, 'first_days': 14.7, 'last_days': 6.11, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 9}
+    {'name': 'GFRjGN', 'wr': -1, 'usd': 27024, 'txs': 13, 'first_days': 6.5, 'last_days': 0.43, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 12}
+    {'name': '5FGoPP', 'wr': -1, 'usd': 22151, 'txs': 3, 'first_days': 6.7, 'last_days': 0.53, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 2}
+    {'name': 'Weaver', 'wr': 53, 'usd': 18172, 'txs': 56, 'first_days': 25.6, 'last_days': 0.24, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'H2QSGE', 'wr': -1, 'usd': 17028, 'txs': 2, 'first_days': 7.6, 'last_days': 7.64, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 1}
+    {'name': 'Gake', 'wr': 67, 'usd': 5453, 'txs': 4, 'first_days': 85.9, 'last_days': 0.15, 'bought_usd': 603, 'sold_usd': 2542, 'entry_vs_now': 14.72, 'received_pct': 0, 'miss': 0}
+
+## PINO 6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump mc 1309126 liq 97738.02 vol24 115273.32 chg {'m5': 0.96, 'h1': 3.44, 'h6': -3.35, 'h24': 3.03} txns {'buys': 892, 'sells': 1008} pools 1 top accounts % [] sum10 0 RUG (1, [], 75.57036992840987)
+    {'name': 'PortaP', 'wr': 43, 'usd': 25687, 'txs': 31, 'first_days': 22.3, 'last_days': 13.1, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 11}
+    {'name': 'x_x_x_x_x_x_x', 'wr': 44, 'usd': 24154, 'txs': 31, 'first_days': 91.5, 'last_days': 13.13, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'Chairman', 'wr': -1, 'usd': 15032, 'txs': 6, 'first_days': 13.1, 'last_days': 5.98, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 6}
+    {'name': 'daniworldwidee', 'wr': 65, 'usd': 7221, 'txs': 64, 'first_days': 19.2, 'last_days': 12.59, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'Orange', 'wr': 48, 'usd': 7177, 'txs': 26, 'first_days': 56.5, 'last_days': 9.82, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'yBwD8F', 'wr': 32, 'usd': 1457, 'txs': 128, 'first_days': 58.2, 'last_days': 4.44, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'MetaJeff_86 🇧🇪 |', 'wr': 28, 'usd': 1447, 'txs': 88, 'first_days': 61.8, 'last_days': 9.61, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'Clown', 'wr': 46, 'usd': 1069, 'txs': 6, 'first_days': 12.9, 'last_days': 12.89, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 6}
+
+## Pilly 5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump mc 640046 liq 111634.54 vol24 401242.07 chg {'m5': 3.21, 'h1': -0.41, 'h6': -7.1, 'h24': 4.81} txns {'buys': 3330, 'sells': 2883} pools 1 top accounts % [] sum10 0 RUG (1, [], 78.09001633174691)
+    {'name': '9BMzTp', 'wr': -1, 'usd': 24543, 'txs': 34, 'first_days': 6.6, 'last_days': 0.44, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 11}
+    {'name': 'CzU8Ma', 'wr': -1, 'usd': 16527, 'txs': 5, 'first_days': 7.5, 'last_days': 4.28, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 5}
+    {'name': 'Mitch', 'wr': 60, 'usd': 6010, 'txs': 2, 'first_days': 1.0, 'last_days': 0.98, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 1}
+    {'name': 'Trenchman', 'wr': 22, 'usd': 3971, 'txs': 6, 'first_days': 8.3, 'last_days': 6.2, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 6}
+    {'name': 'chrispaul3.sol', 'wr': 32, 'usd': 1640, 'txs': 4, 'first_days': 1.4, 'last_days': 0.45, 'bought_usd': 1250, 'sold_usd': 0, 'entry_vs_now': 0.94, 'received_pct': 0, 'miss': 2}
+    {'name': 'Profit - eca.th', 'wr': 32, 'usd': 494, 'txs': 2, 'first_days': 8.3, 'last_days': 8.26, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 2}
+
+## Cheese 5kMez1eEsZ8FVTaukwrn2vyuGLEXGBCpfK5SRkqPpump mc 80668 liq 23268.44 vol24 132048.79 chg {'m5': 1.23, 'h1': 2.71, 'h6': -9.68, 'h24': -15.21} txns {'buys': 1597, 'sells': 1641} pools 1 top accounts % [] sum10 0 RUG (1, [], 82.35495314997995)
+    {'name': 'Yogurt', 'wr': 44, 'usd': 1668, 'txs': 64, 'first_days': 9.6, 'last_days': 1.46, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 13}
+    {'name': 'Mitch', 'wr': 60, 'usd': 1463, 'txs': 4, 'first_days': 6.4, 'last_days': 2.44, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 2}
+    {'name': 'Euris', 'wr': 64, 'usd': 983, 'txs': 14, 'first_days': 9.4, 'last_days': 2.47, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 12}
+    {'name': 'Unipcs', 'wr': -1, 'usd': 846, 'txs': 1, 'first_days': 7.3, 'last_days': 7.34, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': '8f39Xh', 'wr': -1, 'usd': 275, 'txs': 2, 'first_days': 8.6, 'last_days': 8.62, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 2}
+
+## LEAN B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111 mc 381011 liq 51616.44 vol24 64355.87 chg {'m5': 0.02, 'h1': -2.1, 'h6': -0.65, 'h24': 13.44} txns {'buys': 724, 'sells': 863} pools 1 top accounts % [] sum10 0 RUG (1, [], 54.25723067439686)
+    {'name': 'lunarfang', 'wr': 38, 'usd': 12362, 'txs': 296, 'first_days': 32.3, 'last_days': 0.41, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'x_x_x_x_x_x_x', 'wr': 44, 'usd': 7792, 'txs': 43, 'first_days': 32.4, 'last_days': 1.49, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'PortaP', 'wr': 43, 'usd': 4488, 'txs': 62, 'first_days': 31.2, 'last_days': 2.47, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'Ramset ✟', 'wr': 53, 'usd': 2142, 'txs': 10, 'first_days': 19.3, 'last_days': 9.09, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 8}
+
+## ODALL BEQpYhrErmd7DkJ6mpQM3bqiqFk6bAinVDQvwZqVYBqR mc 491928 liq 49571.1 vol24 38825.03 chg {'h1': 21.44, 'h6': 1.64, 'h24': -13.63} txns {'buys': 247, 'sells': 153} pools 1 top accounts % [] sum10 0 RUG (1, [], 98.83024586687108)
+    {'name': 'BIGWARZ', 'wr': 65, 'usd': 14822, 'txs': 55, 'first_days': 14.5, 'last_days': 1.56, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 8}
+    {'name': 'copyvik', 'wr': 30, 'usd': 6524, 'txs': 33, 'first_days': 14.5, 'last_days': 7.6, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 9}
+    {'name': 'Profit - eca.th', 'wr': 32, 'usd': 4933, 'txs': 9, 'first_days': 14.5, 'last_days': 14.46, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 4}
+    {'name': 'MetaJeff_86 🇧🇪 |', 'wr': 28, 'usd': 990, 'txs': 5, 'first_days': 13.9, 'last_days': 13.87, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 4}
+
+## COLONY 8CkvUyhuGPnJj8pdMMhDEc7UkEbajSjLUTytvWMhpump mc 121260 liq 24058.36 vol24 152859.12 chg {'m5': -5.18, 'h1': -9.4, 'h6': -15.39, 'h24': -27.39} txns {'buys': 1734, 'sells': 1837} pools 1 top accounts % [] sum10 0 RUG (1, [], 100)
+    {'name': 'BnriGg', 'wr': 14, 'usd': 2646, 'txs': 9, 'first_days': 8.6, 'last_days': 5.59, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 9}
+    {'name': 'x_x_x_x_x_x_x', 'wr': 44, 'usd': 2011, 'txs': 7, 'first_days': 1.6, 'last_days': 1.13, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 6}
+    {'name': 'Loopierr', 'wr': 47, 'usd': 1197, 'txs': 2, 'first_days': 8.9, 'last_days': 1.13, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 2}
+    {'name': 'FBENxP', 'wr': 29, 'usd': 327, 'txs': 2, 'first_days': 5.0, 'last_days': 4.97, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 2}
+
+## pixel 7yV9JzdVQoE5NA6A9fpU82kHoZhYJ5YV7ejuND6Kpump mc 68889 liq 20189.89 vol24 34723.1 chg {'m5': 0.18, 'h1': -14.21, 'h6': 52.75, 'h24': 65.87} txns {'buys': 520, 'sells': 669} pools 1 top accounts % [] sum10 0 RUG (1, [], 99.06561547409142)
+    {'name': 'PortaP', 'wr': 43, 'usd': 1463, 'txs': 14, 'first_days': 12.0, 'last_days': 10.15, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 9}
+    {'name': 'x_x_x_x_x_x_x', 'wr': 44, 'usd': 1067, 'txs': 15, 'first_days': 12.0, 'last_days': 8.54, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'FBENxP', 'wr': 29, 'usd': 699, 'txs': 17, 'first_days': 12.1, 'last_days': 10.29, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 13}
+    {'name': 'Loopierr', 'wr': 47, 'usd': 471, 'txs': 2, 'first_days': 12.0, 'last_days': 11.6, 'bought_usd': 447, 'sold_usd': 0, 'entry_vs_now': 0.25, 'received_pct': 0, 'miss': 1}
+
+## MeiMei MsGDybWRSNdNXkdDZhEksgzugT5CbVWUG2wkhwgpump mc 375993 liq 64132.31 vol24 1857.68 chg {'h1': 1.65, 'h6': 1.5, 'h24': -5.94} txns {'buys': 34, 'sells': 32} pools 1 top accounts % [] sum10 0 RUG (1, [], 99.67590569538767)
+    {'name': 'Profit - eca.th', 'wr': 32, 'usd': 7539, 'txs': 122, 'first_days': 179.4, 'last_days': 129.64, 'bought_usd': 2480, 'sold_usd': 0, 'entry_vs_now': 0.86, 'received_pct': 0, 'miss': 0}
+    {'name': 'Samsrep', 'wr': 27, 'usd': 3885, 'txs': 84, 'first_days': 182.6, 'last_days': 6.21, 'bought_usd': 81, 'sold_usd': 67, 'entry_vs_now': 5.52, 'received_pct': 0, 'miss': 6}
+    {'name': '王小二', 'wr': 40, 'usd': 2545, 'txs': 1, 'first_days': 181.9, 'last_days': 181.91, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Teddy', 'wr': 35, 'usd': 161, 'txs': 356, 'first_days': 149.4, 'last_days': 27.09, 'bought_usd': 4, 'sold_usd': 3, 'entry_vs_now': 0.99, 'received_pct': 0, 'miss': 6}
+
+## Ibex DYxYsFH17cSfyNyxmQjo8hgZiLrYmrkeEzC1mX6Mpump mc 26892 liq 10815.65 vol24 4308.28 chg {'h1': -15.85, 'h6': -6.34, 'h24': 6.56} txns {'buys': 61, 'sells': 51} pools 1 top accounts % [] sum10 0 RUG (29, [('Copycat token', 'warn')], 99.99921600104949)
+    {'name': 'PortaP', 'wr': 43, 'usd': 583, 'txs': 5, 'first_days': 22.0, 'last_days': 21.05, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 4}
+    {'name': 'lunarfang', 'wr': 38, 'usd': 527, 'txs': 22, 'first_days': 26.4, 'last_days': 2.43, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 13}
+    {'name': 'chrispaul3.sol', 'wr': 32, 'usd': 516, 'txs': 1, 'first_days': 22.3, 'last_days': 22.26, 'bought_usd': 250, 'sold_usd': 0, 'entry_vs_now': 2.06, 'received_pct': 0, 'miss': 0}
+    {'name': 'x_x_x_x_x_x_x', 'wr': 44, 'usd': 114, 'txs': 8, 'first_days': 22.0, 'last_days': 20.2, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 8}
+
+## OOPS D2EHj2NzKguGZFt8MKqoct46WQtFiM2gb68RbfamZHtH mc 28836 liq 10995.89 vol24 74666.73 chg {'m5': -1.36, 'h1': -5.1, 'h6': -24.13, 'h24': 13.89} txns {'buys': 949, 'sells': 749} pools 1 top accounts % [] sum10 0 RUG (1, [], 99.80722684030238)
+    {'name': 'coco 🐌', 'wr': 17, 'usd': 888, 'txs': 16, 'first_days': 6.5, 'last_days': 1.24, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 14}
+    {'name': 'Cottage', 'wr': 72, 'usd': 462, 'txs': 3, 'first_days': 4.3, 'last_days': 4.31, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 3}
+    {'name': 'x_x_x_x_x_x_x', 'wr': 44, 'usd': 404, 'txs': 10, 'first_days': 4.3, 'last_days': 3.4, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 8}
+    {'name': 'PortaP', 'wr': 43, 'usd': 384, 'txs': 5, 'first_days': 4.3, 'last_days': 3.4, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 0, 'miss': 5}
+
+## VLTNX FBSJiVPQp6wL2cbninrT9R7MGAHb6gbQnBRfaZwrgge4 mc 37813 liq 22247.75 vol24 8.27 chg {'h24': -0.5} txns {'buys': 2, 'sells': 2} pools 1 top accounts % [] sum10 0 RUG (68, [('Creator history of rugged tokens', 'danger'), ('Large Amount of LP Unlocked', 'danger'), ('Low amount of LP Providers', 'warn')], 0)
+    {'name': 'Decu', 'wr': 69, 'usd': 1426, 'txs': 2, 'first_days': 1.7, 'last_days': 1.69, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Cented', 'wr': 60, 'usd': 1334, 'txs': 2, 'first_days': 1.7, 'last_days': 1.69, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'clukz', 'wr': 63, 'usd': 1237, 'txs': 2, 'first_days': 1.7, 'last_days': 1.69, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Gake', 'wr': 67, 'usd': 1158, 'txs': 2, 'first_days': 1.7, 'last_days': 1.69, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Nyhrox', 'wr': 85, 'usd': 974, 'txs': 2, 'first_days': 1.7, 'last_days': 1.69, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Meechie', 'wr': 45, 'usd': 963, 'txs': 2, 'first_days': 1.7, 'last_days': 1.69, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'theo', 'wr': 56, 'usd': 883, 'txs': 2, 'first_days': 1.7, 'last_days': 1.68, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Gh0stee', 'wr': 47, 'usd': 753, 'txs': 2, 'first_days': 1.7, 'last_days': 1.68, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+
+## OpenAI Go57tMWSc8Qaw1T3WCJQnF8B89HSNAuca74ygiTcA2Zf mc 2486822 liq 470212.87 vol24 2.29 chg {'h6': 0.81, 'h24': 0.81} txns {'buys': 1, 'sells': 2} pools 1 top accounts % [] sum10 0 RUG (69, [('Freeze Authority still enabled', 'danger'), ('Large Amount of LP Unlocked', 'danger'), ('Low Liquidity', 'danger'), ('Low amount of LP Providers', 'warn')], 0)
+    {'name': '2yXwy5', 'wr': -1, 'usd': 44748, 'txs': 1, 'first_days': 10.3, 'last_days': 10.3, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Unipcs', 'wr': -1, 'usd': 41839, 'txs': 2, 'first_days': 15.2, 'last_days': 10.3, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': '5FGoPP', 'wr': -1, 'usd': 40398, 'txs': 2, 'first_days': 15.2, 'last_days': 10.3, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'Beqv6d', 'wr': -1, 'usd': 38958, 'txs': 2, 'first_days': 15.2, 'last_days': 6.26, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': '9BMzTp', 'wr': -1, 'usd': 38352, 'txs': 1, 'first_days': 15.2, 'last_days': 15.23, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'GFRjGN', 'wr': -1, 'usd': 35667, 'txs': 1, 'first_days': 10.3, 'last_days': 10.31, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'DCeH3a', 'wr': -1, 'usd': 27215, 'txs': 1, 'first_days': 10.3, 'last_days': 10.31, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+    {'name': 'BnriGg', 'wr': 14, 'usd': 25658, 'txs': 1, 'first_days': 12.5, 'last_days': 12.48, 'bought_usd': 0, 'sold_usd': 0, 'entry_vs_now': None, 'received_pct': 100, 'miss': 0}
+done 2543 {"{'code': -32015, 'message': 'Transaction version (1) is not ": 694, '429': 157}
