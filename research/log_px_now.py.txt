@@ -1,0 +1,8 @@
+JSTUSDT now 0.1872 prev closes [0.16991, 0.16921, 0.17111, 0.183] high/low today 0.19527 0.18113 60d high before 29 Dec 0.1763 14d low 0.15527 vol M [0.58, 0.92, 2.23, 3.59]
+币安人生USDT now 0.5917 prev closes [0.5466, 0.5517, 0.5379, 0.5825] high/low today 0.6248 0.573 60d high before 29 Dec 0.5758 14d low 0.4527 vol M [0.92, 1.01, 3.12, 3.78]
+HOMEUSDT now 0.01419 prev closes [0.00771, 0.0092, 0.01424, 0.01471] high/low today 0.0179 0.01336 60d high before 29 Dec 0.01677 14d low 0.00293 vol M [10.45, 64.38, 44.27, 32.4]
+BANANAUSDT now 4.472 prev closes [2.382, 2.331, 2.536, 3.365] high/low today 7.349 3.241 60d high before 29 Dec 3.38 14d low 2.189 vol M [0.07, 3.15, 13.0, 44.73]
+DIAUSDT now 0.1458 prev closes [0.1474, 0.1556, 0.149, 0.1546] high/low today 0.1667 0.1435 60d high before 29 Dec 0.372 14d low 0.0983 vol M [2.35, 2.61, 3.95, 1.43]
+BANKUSDT now 0.0164 prev closes [0.0128, 0.0134, 0.0181, 0.0187] high/low today 0.0191 0.0156 60d high before 29 Dec 0.0271 14d low 0.0098 vol M [0.61, 13.39, 17.92, 3.36]
+CETUSUSDT now 0.0137 prev closes [0.01318, 0.01323, 0.01327, 0.01548] high/low today 0.02139 0.01348 60d high before 29 Dec 0.02152 14d low 0.01198 vol M [0.24, 0.61, 7.36, 7.65]
+BTCUSDT now 48350.88 prev closes [49345.75, 49282.2, 49024.35, 48074.98] high/low today 49249.99 47703.3 60d high before 29 Dec 81196.01 14d low 43817.8 vol M [755.16, 968.06, 903.09, 796.52]
