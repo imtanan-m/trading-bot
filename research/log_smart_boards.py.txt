@@ -1,0 +1,50 @@
+200 350654 https://kolscan.io/leaderboard
+kolscan rows 150 Counter({1: 50, 7: 50, 30: 50})
+200 350709 https://kolscan.io/leaderboard?timeframe=7
+7 Counter({1: 50, 7: 50, 30: 50}) [{'wallet_address': '5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij', 'name': 'slingoor', 'twitch': None, 'kick': None, 'telegram': 'https://t.me/slingdeez', 'twitter': 'https://x.com/slingoorio', 'profit': 2382.987128078167, 'wins': 2, 'losses': 6, 'timeframe': 1, 'currency': 'SOL'}]
+200 350711 https://kolscan.io/leaderboard?timeframe=30
+30 Counter({1: 50, 7: 50, 30: 50}) [{'wallet_address': '5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij', 'name': 'slingoor', 'twitch': None, 'kick': None, 'telegram': 'https://t.me/slingdeez', 'twitter': 'https://x.com/slingoorio', 'profit': 2382.987128078167, 'wins': 2, 'losses': 6, 'timeframe': 1, 'currency': 'SOL'}]
+200 325884 https://www.solanatracker.io/leaderboard/fomo
+   st_fomo flight 52278 addresses 26 ['winRate']
+      a-pnl-leaderboard-api","prefetch":false,"className":"inline-flex min-h-11 items-center rounded-md text-xs text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-focus sm:pointer-fine:min-h-8","children":[["$","span",null,{"className":"sm:hidden","children":"TypeScript guide"}],["$","span",null,{"className":"hidden sm:inline","children":"Build a leaderboard in TypeScript"}]]}]]}],["$","$L60",null,{"platform":"fomo","initialPage":{"traders":[{"wallet":"FhQt6Np3au733MExf7YYkpoNo6VVPmHXP4UExgb6Day2","period":{"realized":575469.68,"realizedRaw":575469.68,"volume":2250646.51,"tradingDays":30,"roi":42.67,"days":{"profitable":27,"losing":3,"maxSinglePnl":51358.17,"winRate":90}},"pnlAdjustments":{"mode":"strict","invalidPnl":2557.98,"adjustedCorrection":2557.98},"ending":{"pnl":{"realized":0,"total":0}},"invested":1348592.56,"proceeds":1952832.04,"counts":{"buys":14445,"sells":10445,"trades":24890,"tokensTraded":1399},"averages":{"buy":93.39,"sell":186.96},"tokens":{"profitable":495,"losing":898,"closed":1399},"winRate":35.38,"timing":{"firstTrade":1792912311000,"lastTrade":1798599516000},"lastSnapshotDate":"2026-12-30","updatedAt":"2026-12-30T02:58:36.998
+     links ['/leaderboard', '/leaderboard/axiom', '/leaderboard/bloom', '/leaderboard/compare', '/leaderboard/fomo', '/leaderboard/gmgn', '/leaderboard/kolscan', '/leaderboard/photon', '/leaderboard/pnl', '/leaderboard/pumpfun', '/leaderboard/terminal', '/resources/solana-pnl-leaderboard-api', '/wallet', '/wallet/24FWg5ThSFpvZDizeBezsSXCG1DvUUQbfdMerbj99WGC', '/wallet/25Fd3sGNqgwJ1uAmhvS64bKnxHdjRGkiQK877cARnjpn', '/wallet/3XjZf76QjyfkohQJW3bcGDYbQmMkbLrSnh928ohZXcCW', '/wallet/3uySfvaLzfp2w7zD47BGmoWXaU5GRCEpJLTPnzVsosak', '/wallet/5FcUWnCqTHVHhWq1hEpkFQMGZ68yMgNdTrBTNtaEKkP', '/wallet/5S8izhtVDvrr25hHWWnrhQNDBJscmUhXfH1K2xUSMF6G', '/wallet/5TM9wFitUN9TQ4swSjgLRVuK2jcFhSrhHZhioFUpeibA', '/wallet/7UBjMaYsE3tKcanfgGrtso6aHAMhVNSVHkkX5j3t7f5y', '/wallet/AjkTR1m5Uw6NiqZNBNgu4L3rQGZq365f7RR1xjokm4qi', '/wallet/BRkBJwZUmXBEp8CatYdTHGeuTHhsfmaGYVz8WadikL2f', '/wallet/BtvAzziCPrbv8L2bfDfd1RWriKPPNKfcpXajByTNGCdD', '/wallet/BzP9tFRUeAehDXxirEcpymJDEfKxh81zA15KFQchsQG']
+200 131673 https://www.solanatracker.io/leaderboard
+   st_board flight 20176 addresses 0 []
+      
+     links ['/leaderboard/axiom', '/leaderboard/bloom', '/leaderboard/compare', '/leaderboard/fomo', '/leaderboard/gmgn', '/leaderboard/kolscan', '/leaderboard/photon', '/leaderboard/pnl', '/leaderboard/pumpfun', '/leaderboard/terminal', '/wallet']
+200 362021 https://www.solanatracker.io/leaderboard/pumpfun
+   st_pump flight 59739 addresses 25 ['winRate']
+      derboard-api","prefetch":false,"className":"inline-flex min-h-11 items-center rounded-md text-xs text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-focus sm:pointer-fine:min-h-8","children":[["$","span",null,{"className":"sm:hidden","children":"TypeScript guide"}],["$","span",null,{"className":"hidden sm:inline","children":"Build a leaderboard in TypeScript"}]]}]]}],["$","$L61",null,{"platform":"pumpfun-app","initialPage":{"traders":[{"wallet":"bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa","period":{"realized":1546221.89,"realizedRaw":1546221.89,"volume":20198745.29,"tradingDays":30,"roi":1.02,"days":{"profitable":30,"losing":0,"maxSinglePnl":114163.36,"winRate":100}},"pnlAdjustments":{"mode":"strict","invalidPnl":12236942.62,"adjustedCorrection":12064539.49},"ending":{"pnl":{"realized":0,"total":0}},"invested":150940273.61,"proceeds":186233258.75,"counts":{"buys":286950,"sells":654721,"trades":941671,"tokensTraded":202978},"averages":{"buy":541.86,"sell":284.45},"tokens":{"profitable":73406,"losing":116338,"closed":201980},"winRate":36.34,"timing":{"firstTrade":1752550643000,"lastTrade":1798603808000},"lastSnapshotDate":"2026-12-30","updatedAt
+     links ['/leaderboard', '/leaderboard/axiom', '/leaderboard/bloom', '/leaderboard/compare', '/leaderboard/fomo', '/leaderboard/gmgn', '/leaderboard/kolscan', '/leaderboard/photon', '/leaderboard/pnl', '/leaderboard/pumpfun', '/leaderboard/terminal', '/resources/solana-pnl-leaderboard-api', '/wallet', '/wallet/2Bonf26MDnpJPwJkocnQLfHWjdeStLD5iCtV3yC7Q6z4', '/wallet/2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18', '/wallet/4W3fiTa3Rai2dh5USiXA71EymrPCeLxVmSeXeU8his5C', '/wallet/4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9', '/wallet/4xY9T1Q7foJzJsJ6YZDSsfp9zkzeZsXnxd45SixduMmr', '/wallet/5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV', '/wallet/5ZuV8eqkvzYFVEKbLvGBdexL2tFv7E5BCd2HZpjqbdg', '/wallet/733N2bbMV9EAwRsNkefQx17RCTPhwNzgdSi96e4eqfaU', '/wallet/8ZMLeKMVAY5qyKW4tCCpDiD8D2GsYcEkXV497zLWDN5s', '/wallet/8ZN71XTdVo8yRovnGLmNgW3Tgniw6A4J3JGLvPD686FP', '/wallet/8r6N8wnuFwk44LKbmMkoQbFhKjpG1J3E94nKS9Ag3c4W', '/wallet/9V48d8CRXFEbi8taJDQ7XiiD3jm9FFhL6cein2m1eSiQ']
+200 553988 https://kolexplorer.com/
+   kolexplorer flight 0 addresses 245 []
+      
+     links []
+526 7701 https://fomoradar.io/
+   fomoradar flight 0 addresses 0 []
+      
+     links []
+526 7701 https://fomoradar.io/leaderboard/30d
+   fomoradar30 flight 0 addresses 0 []
+      
+     links []
+200 28968 https://fomoapi.io/blog/top-fomo-traders-real-wallets-by-pnl
+   fomoapi flight 0 addresses 24 []
+      
+     links ['/blog/best-api-memecoin-trader-data-2026', '/blog/fomo-leaderboard-api-rank-memecoin-traders', '/blog/fomo-trader-track-record-24h-to-all-time', '/blog/fomo-wallet-finder']
+522 7235 https://provadata.com/
+   provadata flight 0 addresses 0 []
+      
+     links []
+200 33006 https://app.alphaalert.app/kol-wallets
+   alphaalert flight 0 addresses 0 ['winrate']
+      )">↻ Refresh</button> </div> </header> <section class="page" id="page-content"> <div class="checker-card"> <p class="muted small" style="margin:0 0 10px 0"> Public directory of <b>100 well-known Solana traders</b> sourced from <a href="https://kolscan.io/leaderboard" target="_blank" rel="noopener" class="link">kolscan.io</a>. Metrics refresh daily. Click <b>Inspect →</b> on any wallet for the full PnL breakdown, deep verification, and current holdings. </p> <div class="lb-filters"> <label>Sort: <select id="kol-sort"> <option value="rank" selected>📋 Kolscan rank</option> <option value="pnl_30d">💰 PnL 30d</option> <option value="winrate_30d">🎯 Winrate 30d</option> <option value="roi_30d">📈 ROI 30d</option> <option value="sol_balance">💎 SOL Balance</option> <option value="n_trades_30d">🔁 Trades 30d</option> <option value="hold">⏱️ Hold time</option> </select> </label> <label>Search: <input id="kol-search" type="search" placeholder="name or twitter…" style="background:#1c2230;border:1px solid #2a3245;color:#e6e9ef;padding:6px 10px;border-radius:8px;font-size:13px;min-wid
+     links ['/check-wallet', '/kol-wallets', '/leaderboard', '/smart-wallets-month', '/smart-wallets-week', '/top-wallets', '/wallet-clones', '/wallet-health']
+200 149747 https://madeonsol.com/
+   madeonsol flight 67142 addresses 2 []
+      
+     links ['/best/wallets', '/robinhood/wallet', '/solutions/wallet-tracking', '/wallet']
+200 23302 https://blog.bananagun.io/blog/fomo-copy-trading-top-wallets
+   bananagun flight 0 addresses 8 []
+      
+     links []
