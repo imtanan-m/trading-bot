@@ -13,3 +13,5 @@ research/macro/nowcast_month.json
 research/macro/nowcast_year.json
 research/macro/nowcast_quarter.json
 research/recent_pumps_days.pkl.gz
+research/fut_px.pkl.gz
+research/fut_metrics.pkl.gz
