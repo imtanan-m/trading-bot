@@ -19,6 +19,10 @@ for a in others: M.book(S, a, "C", 100, 220, now)
 c = S["coins"]["C"]; b, h, e = M.crowd(c, now); ok(len(h) == 3 and 2 <= e <= 2.2, "three groups"); c["m"] = dict(px=2.3, liq=30000, mc=200000, vol=50000, tx=900, born=now - 9000); c["safe"] = True; ok(all(M.checks(c, now)), "all pass")
 c["m"]["px"] = 3.5; ok(M.checks(c, now)[2] is False, "too far above their entry"); c["m"]["px"] = 2.3; c["m"]["mc"] = 30000; ok(M.checks(c, now)[5] is False, "creator-owned pool"); c["m"]["mc"] = 200000
 M.book(S, others[0], "C", -80, -100, now); ok(M.checks(c, now)[0] is False, "a seller no longer counts"); ok(not M.crowd(c, now + M.WINDOW + 9)[1], "old buys expire")
+M.note(S, "x", "C", True, 100, 1000); M.note(S, "x", "C", True, 50, 1100); M.note(S, "x", "C", False, 50, 1100); ok([f["usd"] for f in S["feed"]] == [50, 150], "one order, one line")
+R = {"getSignaturesForAddress": [], "getTransaction": dict(tx([], [tb("C", 100, one[5])], -4), blockTime=5)}; R["getTransaction"]["transaction"]["message"]["accountKeys"][0]["pubkey"] = one[5]
+M.rpc = lambda me, p, order=0: R[me]
+Z = M.fresh(); Z.update(sol=50., read=[0, 0], full={}, tx={}, bad=0); M.scan(Z, one[5]); R["getSignaturesForAddress"] = [{"signature": "s1", "err": None}]; M.scan(Z, one[5]); ok(Z["coins"]["C"]["w"][one[5]]["usd"] == 200 and Z["feed"][0]["usd"] == 200, "first trade of a quiet wallet is not missed")
 def g(): return dict(t=0, res0=30000, entry=None, half=None, status="open")
 x = g(); M.step(x, 1, 30000, 1, 30); ok(x["entry"] is None, "waits"); M.step(x, 1, 30000, 1, 70); ok(x["entry"] == 1, "enters"); ok(M.step(x, .45, 20000, 1, 90) and x["ret"] < -.5 and x["why"] == "stop", "stop")
 x = g(); M.step(x, 1, 30000, 1, 70); M.step(x, 2.1, 45000, 1, 90); ok(x["half"] > .9, "half at 2x"); M.step(x, 4, 60000, 1, 95); ok(M.step(x, 1.9, 40000, 1, 99) and .8 < x["ret"] < 1.0, "trail")

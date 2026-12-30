@@ -130,22 +130,30 @@ def save(S):
     B.git("push", "-q", "-f", "origin", f"{B.git('commit-tree', t, '-m', 'smart')}:refs/heads/smart-live")
 
 
+def note(S, n, m, buy, usd, t):
+    """Feed line; the pieces of one order (same trader, coin and side within 10 minutes) become one line."""
+    f = next((x for x in S["feed"][:30] if x["n"] == n and x["m"] == m and x["buy"] == buy and abs(t - x["t"]) < 600), None)
+    if f: f["usd"] = round(f["usd"] + usd); f["t"] = max(t, f["t"])
+    else: S["feed"].insert(0, dict(t=t, n=n, m=m, buy=buy, usd=round(usd)))
+
+
 def scan(S, a):
     """New transactions of one wallet -> how many could not be read."""
-    last = S["seen"].get(a); q = {"limit": 40}
+    last = S["seen"].get(a); q = {"limit": 1000}
     if last: q["until"] = last
     r = rpc("getSignaturesForAddress", [a, q])
     if r is None: S["bad"] = S.get("bad", 0) + 1; return
-    if r: S["seen"][a] = r[0]["signature"]
-    if not last: return                                                        # first visit: start from now, no look back
-    S["full"][a] = len(r) >= 40                                                # more trades than one visit can hold
-    for x in reversed(r):
-        if x.get("err"): continue
-        t = rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}]); S["read"][0] += 1
+    if r or last is None: S["seen"][a] = r[0]["signature"] if r else ""         # "" = visited, no transactions yet
+    if last is None: return                                                       # first visit: start from now, no look back
+    r = [x for x in r if not x.get("err")]; S["full"][a] = max(0, len(r) - 250)  # more than one visit can hold: the newest 250 are read
+    for x in reversed(r[:250]):
+        g = x["signature"]
+        if g not in S["tx"]: S["tx"][g] = rpc("getTransaction", [g, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}]); S["read"][0] += 1
+        t = S["tx"][g]
         if not t: S["read"][1] += 1; continue
         for m, n, usd in moves(t, a, S["sol"]):
             big = book(S, a, m, n, usd, t.get("blockTime") or time.time())
-            if big or (n < 0 and usd < -MIN_USD and a in S["coins"].get(m, {"w": {}})["w"]): S["feed"].insert(0, dict(t=int(t.get("blockTime") or time.time()), n=NAME[a], m=m, buy=n > 0, usd=round(abs(usd))))
+            if big or (n < 0 and usd < -MIN_USD and a in S["coins"].get(m, {"w": {}})["w"]): note(S, NAME[a], m, n > 0, abs(usd), int(t.get("blockTime") or time.time()))
 
 
 def pick(S, m, kind, now):
@@ -163,10 +171,11 @@ def left(S, g):
 def main():
     end = time.time() + float(os.environ.get("RUN_MINUTES", "330")) * 60; S = load(); err = 0
     while time.time() < end:
-        t0 = time.time(); S["read"] = [0, 0]; S["full"] = {}; S["bad"] = 0
+        t0 = time.time(); S["read"] = [0, 0]; S["full"] = {}; S["bad"] = 0; S["tx"] = {}
         try:
             S["sol"] = float(requests.get("https://data-api.binance.vision/api/v3/ticker/price?symbol=SOLUSDT", timeout=15).json()["price"])
             for w in WALLETS: scan(S, w["a"])
+            S.pop("tx")
             now = time.time(); op = {g["m"] for g in S["picks"] if g["status"] == "open"}
             for m in list(S["coins"]):
                 w = S["coins"][m]["w"]
@@ -190,13 +199,13 @@ def main():
                     if g["notified"]: B.push(f"{'✅' if g['ret'] > 0 else '❌'} {g['name']} khatam ({g['ret']*100:+.0f}%)", f"Paper $10: {'+' if g['ret'] > 0 else '-'}${abs(10*g['ret']):.2f} ({g['why']})", PAGE, 3)
             sy = {m: (c.get("m") or {}).get("sym") for m, c in S["coins"].items()}
             for x in S["feed"]: x["s"] = x.get("s") or sy.get(x["m"])
-            S["feed"] = S["feed"][:60]; done = [g for g in S["picks"] if g["status"] == "closed"][-300:]; S["picks"] = done + [g for g in S["picks"] if g["status"] == "open"]
+            S["feed"] = sorted(S["feed"], key=lambda x: -x["t"])[:60]; done = [g for g in S["picks"] if g["status"] == "closed"][-300:]; S["picks"] = done + [g for g in S["picks"] if g["status"] == "open"]
             S["scanned"] += 1; S["proven"] = proven(S["stats"]); S["updated"] = int(time.time()); S["wallets"] = len(WALLETS); S["groups"] = len(set(GROUP.values())); S["cycle"] = round(time.time() - t0); save(S); err = 0
-            B.log("cycle", S["cycle"], "s | tx", S["read"], "bad wallets", S["bad"], "overfull", [NAME[a] for a, v in S["full"].items() if v][:12], "| coins", len(S["coins"]), "live", len(live), "picks", len(S["picks"]))
+            B.log("cycle", S["cycle"], "s | tx", S["read"], "bad wallets", S["bad"], "overfull", {NAME[a]: v for a, v in S["full"].items() if v}, "| coins", len(S["coins"]), "live", len(live), "picks", len(S["picks"]))
         except Exception as e:  # noqa: BLE001
             err += 1; B.log("error", repr(e)[:250]); time.sleep(min(120, 15 * err))
         time.sleep(max(3, 120 - (time.time() - t0)))
-    save(S)
+    S.pop("tx", None); save(S)
 
 
 if __name__ == "__main__": main()
