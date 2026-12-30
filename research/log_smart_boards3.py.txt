@@ -6,3 +6,70 @@ gmgn 25 {'pagination': {'hasMore': False, 'nextCursor': None, 'count': 100, 'tot
 photon 25 {'pagination': {'hasMore': False, 'nextCursor': None, 'count': 100, 'total': 100, 'pnlMode': 'strict'}} ['wallet', 'period', 'pnlAdjustments', 'ending', 'invested', 'proceeds', 'counts', 'averages', 'tokens', 'winRate', 'timing', 'lastSnapshotDate', 'updatedAt', 'identity']
 terminal 25 {'pagination': {'hasMore': False, 'nextCursor': None, 'count': 100, 'total': 100, 'pnlMode': 'strict'}} ['wallet', 'period', 'pnlAdjustments', 'ending', 'invested', 'proceeds', 'counts', 'averages', 'tokens', 'winRate', 'timing', 'lastSnapshotDate', 'updatedAt', 'identity']
 kolscan 25 {'pagination': {'hasMore': True, 'nextCursor': 'eyJzb3J0VmFsdWUiOjIyMzQwMjUuNTQxODY5ODYxNSwidGllQnJlYWtlciI6IkJDbnFzUEV0QTFUa2dlZG5ZRWViUnBrbXdGUkpEQ2pNUWNLWk1NdEVkQXJjIn0=', 'count': 25, 'total': 25, 'pnlMode': 'strict'}} ['wallet', 'pnl', 'invested', 'proceeds', 'openPositions', 'counts', 'averages', 'tokens', 'winRate', 'roi', 'timing', 'updatedAt', 'identity']
+pnl 25 {'pagination': {'hasMore': False, 'nextCursor': None, 'count': 100, 'total': 100, 'pnlMode': 'strict'}} ['wallet', 'period', 'pnlAdjustments', 'ending', 'invested', 'proceeds', 'counts', 'averages', 'tokens', 'winRate', 'timing', 'lastSnapshotDate', 'updatedAt', 'identity']
+unique wallets 360 with a win rate 311
+>= 50%: 138  and 10+ closed: 97
+>= 60%: 94  and 10+ closed: 67
+>= 70%: 59  and 10+ closed: 43
+>= 80%: 39  and 10+ closed: 27
+>= 90%: 18  and 10+ closed: 10
+862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2 {'src': 'kolscan1d', 'name': 'Wugi', 'wins': 2, 'losses': 0, 'closed': 2, 'wr': 100.0, 'pnl_sol': 32.4}
+862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2 {'src': 'kolscan7d', 'name': 'Wugi', 'wins': 20, 'losses': 0, 'closed': 20, 'wr': 100.0, 'pnl_sol': 328.5}
+BWWBf4RPajg8ZgZxqVVduAsC9TdZJJPhpAdk9JDft5o4 {'src': 'st_pnl', 'name': None, 'wins': 1, 'losses': 0, 'closed': 1, 'wr': 100, 'pnl': 325771.2, 'days': 6, 'roi': 1.1}
+87rRdssFiTJKY4MGARa4G5vQ31hmR7MxSmhzeaJ5AAxJ {'src': 'kolscan1d', 'name': 'Dior', 'wins': 2, 'losses': 0, 'closed': 2, 'wr': 100.0, 'pnl_sol': 972.5}
+2fg5QD1eD7rzNNCsvnhmXFm5hqNgwTTG8p7kQ6f3rx6f {'src': 'kolscan1d', 'name': 'Cupsey', 'wins': 1, 'losses': 0, 'closed': 1, 'wr': 100.0, 'pnl_sol': 6.8}
+2fg5QD1eD7rzNNCsvnhmXFm5hqNgwTTG8p7kQ6f3rx6f {'src': 'kolscan7d', 'name': 'Cupsey', 'wins': 1, 'losses': 0, 'closed': 1, 'wr': 100.0, 'pnl_sol': 33.8}
+J6TDXvarvpBdPXTaTU8eJbtso1PUCYKGkVtMKUUY8iEa {'src': 'kolscan7d', 'name': 'Pain', 'wins': 2, 'losses': 0, 'closed': 2, 'wr': 100.0, 'pnl_sol': 38.5}
+DKgvpfttzmJqZXdavDwTxwSVkajibjzJnN2FA99dyciK {'src': 'kolexplorer', 'name': 'Rowdy', 'wr': 100.0, 'pnl': 1441.0, 'unreal': None, 'tx': '18'}
+5d3jQcuUvsuHyZkhdp78FFqc7WogrzZpTtec1X9VNkuE {'src': 'kolexplorer', 'name': 'Tech', 'wr': 100.0, 'pnl': 2.2, 'unreal': -748.6, 'tx': '114'}
+6EDaVsS6enYgJ81tmhEkiKFcb4HuzPUVFZeom6PHUqN3 {'src': 'kolexplorer', 'name': 'Cowboy', 'wr': 100.0, 'pnl': 0.1, 'unreal': None, 'tx': '2'}
+BoYHJoKntk3pjkaV8qFojEonSPWmWMfQocZTwDd1bcGG {'src': 'kolexplorer', 'name': 'Betman', 'wr': 100.0, 'pnl': 0.0, 'unreal': -843.9, 'tx': '11'}
+9s4ji7MRh6xx9PVx7D4by8YjpHMfPVtHfYuMUy8VaTTp {'src': 'st_pumpfun', 'name': 'linedoctopus817', 'wins': 1582, 'losses': 14, 'closed': 1597, 'wr': 99.1, 'pnl': 183255.4, 'days': 29, 'roi': 5.5}
+862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2 {'src': 'kolscan30d', 'name': 'Wugi', 'wins': 74, 'losses': 1, 'closed': 75, 'wr': 98.7, 'pnl_sol': 1152.6}
+2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18 {'src': 'st_pumpfun', 'name': 'zzzzzzzsol', 'wins': 3268, 'losses': 41, 'closed': 3341, 'wr': 97.8, 'pnl': 126365.7, 'days': 29, 'roi': 11.2}
+2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18 {'src': 'st_axiom', 'name': 'zzzzzzzsol', 'wins': 3268, 'losses': 41, 'closed': 3341, 'wr': 97.8, 'pnl': 126365.7, 'days': 29, 'roi': 11.2}
+2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18 {'src': 'st_terminal', 'name': 'zzzzzzzsol', 'wins': 3268, 'losses': 41, 'closed': 3341, 'wr': 97.8, 'pnl': 126365.7, 'days': 29, 'roi': 11.2}
+Fvg7nexyiy9PtXrEfdrfHX55gzUxnXZC8UbhgtT9sB6e {'src': 'st_pnl', 'name': None, 'wins': 141, 'losses': 5, 'closed': 146, 'wr': 96.6, 'pnl': 1126326.5, 'days': 27, 'roi': 89.8}
+7ncGa8Y9pBeMzCcMSPdw7KGVTnSb3SCmngArpuPkuf6M {'src': 'st_pnl', 'name': None, 'wins': 50, 'losses': 2, 'closed': 52, 'wr': 96.2, 'pnl': 2937768.7, 'days': 8, 'roi': 1332.7}
+25Fd3sGNqgwJ1uAmhvS64bKnxHdjRGkiQK877cARnjpn {'src': 'st_fomo', 'name': None, 'wins': 68, 'losses': 2, 'closed': 71, 'wr': 95.8, 'pnl': 32997.9, 'days': 14, 'roi': 70.7}
+FcSCwPNo9jEi6T2hpJyS6Qyf7gnbCQBMRp9j4EQq4G58 {'src': 'st_pnl', 'name': None, 'wins': 142, 'losses': 7, 'closed': 149, 'wr': 95.3, 'pnl': 6764651.5, 'days': 17, 'roi': 1191.3}
+2MpbvBtL8duQcuK653pq1piUj2KEoTzokpYdpDE7Fuzv {'src': 'st_pnl', 'name': None, 'wins': 53, 'losses': 5, 'closed': 58, 'wr': 91.4, 'pnl': 637743.2, 'days': 22, 'roi': 115.2}
+GeUnv1jmtviRbR7Gu1JnXSGkUMUgFVBHuEVQVpTaUX1W {'src': 'st_pumpfun', 'name': 'Gladey', 'wins': 17472, 'losses': 1020, 'closed': 19213, 'wr': 90.9, 'pnl': 110114.8, 'days': 25, 'roi': 2.0}
+GeUnv1jmtviRbR7Gu1JnXSGkUMUgFVBHuEVQVpTaUX1W {'src': 'st_axiom', 'name': 'Gladey', 'wins': 17472, 'losses': 1020, 'closed': 19213, 'wr': 90.9, 'pnl': 110114.8, 'days': 25, 'roi': 2.0}
+CekgnQ8uXndjwpM2RpSitgr46USTieTNJ3Zs6VkEm3qN {'src': 'st_pnl', 'name': None, 'wins': 146, 'losses': 16, 'closed': 162, 'wr': 90.1, 'pnl': 1516828.9, 'days': 26, 'roi': 140.4}
+Bwdh18LjinKvmaaygPVukBpjisPy1VkrnzKUAYuzHuNc {'src': 'st_pnl', 'name': None, 'wins': 117, 'losses': 15, 'closed': 132, 'wr': 88.6, 'pnl': 818878.6, 'days': 24, 'roi': 68.2}
+F5XvCe4233m6mHRbkkq2ZsFvqrPAnRrDBExeQy2fwagQ {'src': 'st_pumpfun', 'name': 'topfloorboss', 'wins': 7216, 'losses': 654, 'closed': 8241, 'wr': 87.6, 'pnl': 199289.4, 'days': 28, 'roi': 6.2}
+F5XvCe4233m6mHRbkkq2ZsFvqrPAnRrDBExeQy2fwagQ {'src': 'st_axiom', 'name': 'topfloorboss', 'wins': 7216, 'losses': 654, 'closed': 8241, 'wr': 87.6, 'pnl': 199289.4, 'days': 28, 'roi': 6.2}
+7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL {'src': 'st_gmgn', 'name': None, 'wins': 1621, 'losses': 70, 'closed': 1891, 'wr': 85.7, 'pnl': 67893.4, 'days': 27, 'roi': 6.6}
+7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL {'src': 'st_terminal', 'name': None, 'wins': 1621, 'losses': 70, 'closed': 1891, 'wr': 85.7, 'pnl': 67893.4, 'days': 27, 'roi': 6.6}
+H6zpaY14WgkEmB3MJTvC7Wb5PQJkBVLd4KwLD2ktVgop {'src': 'st_bloom', 'name': None, 'wins': 2471, 'losses': 392, 'closed': 2893, 'wr': 85.4, 'pnl': 48735.8, 'days': 15, 'roi': 4.5}
+4MUizXRtKDg2cNaLnVX4pfWaqhcMiYqh4BW7Gsggjzhe {'src': 'st_pnl', 'name': None, 'wins': 89, 'losses': 16, 'closed': 105, 'wr': 84.8, 'pnl': 5429742.6, 'days': 12, 'roi': 1362.5}
+6S8GezkxYUfZy9JPtYnanbcZTMB87Wjt1qx3c6ELajKC {'src': 'kolexplorer', 'name': 'Nyhrox', 'wr': 84.6, 'pnl': 10312.4, 'unreal': 117.8, 'tx': '2552'}
+Ht62StajmJBsiAdDzkAZKw5fsbWTkToqSgy2sHJCmREt {'src': 'st_pnl', 'name': None, 'wins': 37, 'losses': 4, 'closed': 44, 'wr': 84.1, 'pnl': 1656220.2, 'days': 4, 'roi': 984.7}
+8HeDT75s5g4CtCimH5B5nySqCiQhtWii8UnZhxBtFo38 {'src': 'st_photon', 'name': 'grok12_john', 'wins': 11076, 'losses': 1958, 'closed': 13273, 'wr': 83.5, 'pnl': 77343.6, 'days': 29, 'roi': 1.4}
+8HeDT75s5g4CtCimH5B5nySqCiQhtWii8UnZhxBtFo38 {'src': 'st_terminal', 'name': 'grok12_john', 'wins': 11076, 'losses': 1958, 'closed': 13273, 'wr': 83.5, 'pnl': 77343.6, 'days': 29, 'roi': 1.4}
+4n6XhGZV4itbUwg6yU7xWTqmtH3mzAuQBBD7KK8LFn5s {'src': 'st_terminal', 'name': 'juiice', 'wins': 6849, 'losses': 751, 'closed': 8217, 'wr': 83.3, 'pnl': 70368.7, 'days': 26, 'roi': 3.6}
+DAw6Djc4VDThRZhZwuhG2Y6cSay1K3xtdE516aNC1wYn {'src': 'st_fomo', 'name': None, 'wins': 10, 'losses': 2, 'closed': 12, 'wr': 83.3, 'pnl': 78437.9, 'days': 4, 'roi': 121.2}
+24FWg5ThSFpvZDizeBezsSXCG1DvUUQbfdMerbj99WGC {'src': 'st_fomo', 'name': None, 'wins': 5, 'losses': 1, 'closed': 6, 'wr': 83.3, 'pnl': 63260.6, 'days': 3, 'roi': 116.4}
+862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2 {'src': 'st_terminal', 'name': None, 'wins': 533, 'losses': 94, 'closed': 642, 'wr': 83.0, 'pnl': 63490.7, 'days': 24, 'roi': 10.0}
+DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr {'src': 'st_axiom', 'name': None, 'wins': 521, 'losses': 19, 'closed': 629, 'wr': 82.8, 'pnl': 194936.9, 'days': 30, 'roi': 77.7}
+8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6 {'src': 'kolexplorer', 'name': 'Cooker', 'wr': 82.7, 'pnl': -8619.2, 'unreal': -87781.8, 'tx': '5332'}
+EUA3BRvTAWPKEcxhm7tCEppuNoevSBMCfKLaXAiAPNKA {'src': 'st_terminal', 'name': None, 'wins': 2202, 'losses': 92, 'closed': 2670, 'wr': 82.5, 'pnl': 56987.2, 'days': 28, 'roi': 5.5}
+2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH {'src': 'kolexplorer', 'name': 'IdontPayTaxes', 'wr': 82.2, 'pnl': 6387.0, 'unreal': -257.2, 'tx': '2726'}
+ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p {'src': 'st_pnl', 'name': None, 'wins': 186, 'losses': 38, 'closed': 227, 'wr': 81.9, 'pnl': 3863070.6, 'days': 15, 'roi': 526.0}
+78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2 {'src': 'kolscan1d', 'name': 'Sheep', 'wins': 9, 'losses': 2, 'closed': 11, 'wr': 81.8, 'pnl_sol': 14.6}
+gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx {'src': 'st_pumpfun', 'name': 'megacrabtopaxio', 'wins': 2088, 'losses': 30, 'closed': 2555, 'wr': 81.7, 'pnl': 250178.7, 'days': 27, 'roi': 9.3}
+gVDXhoGbePACvSqN7CZBtQXFW9eyJwsgudPEwSydAkx {'src': 'st_axiom', 'name': 'megacrabtopaxio', 'wins': 2088, 'losses': 30, 'closed': 2555, 'wr': 81.7, 'pnl': 250178.7, 'days': 27, 'roi': 9.3}
+DcmLCWx82t67rzCXwH98JiB6AMgweLbNUwQiqusFkQn1 {'src': 'st_pnl', 'name': None, 'wins': 436, 'losses': 102, 'closed': 538, 'wr': 81.0, 'pnl': 1737855.5, 'days': 18, 'roi': 75.3}
+78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2 {'src': 'kolscan7d', 'name': 'Sheep', 'wins': 85, 'losses': 20, 'closed': 105, 'wr': 81.0, 'pnl_sol': 328.5}
+4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU {'src': 'st_terminal', 'name': 'PetalS0l', 'wins': 5107, 'losses': 768, 'closed': 6339, 'wr': 80.6, 'pnl': 73521.9, 'days': 29, 'roi': 2.4}
+733N2bbMV9EAwRsNkefQx17RCTPhwNzgdSi96e4eqfaU {'src': 'st_pumpfun', 'name': None, 'wins': 20, 'losses': 5, 'closed': 25, 'wr': 80, 'pnl': 113387.3, 'days': 4, 'roi': 77.2}
+515vh1DrPuwMATt9Zoq9kP4sJL9fyojA1dHJu4DQpNRp {'src': 'st_gmgn', 'name': 'crypto cir...', 'wins': 9733, 'losses': 3517, 'closed': 12170, 'wr': 80.0, 'pnl': 35688.5, 'days': 24, 'roi': 0.4}
+515vh1DrPuwMATt9Zoq9kP4sJL9fyojA1dHJu4DQpNRp {'src': 'st_kolscan', 'name': 'crypto cir...', 'wins': 9733, 'losses': 3517, 'closed': 12170, 'wr': 80.0, 'pnl': 30194799.4, 'days': None, 'roi': None}
+timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn {'src': 'st_pumpfun', 'name': 'growingtuna1520', 'wins': 9840, 'losses': 1334, 'closed': 12324, 'wr': 79.8, 'pnl': 94298.9, 'days': 26, 'roi': 1.9}
+timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn {'src': 'st_axiom', 'name': 'growingtuna1520', 'wins': 9840, 'losses': 1334, 'closed': 12324, 'wr': 79.8, 'pnl': 94298.9, 'days': 26, 'roi': 1.9}
+timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn {'src': 'st_gmgn', 'name': 'growingtuna1520', 'wins': 9840, 'losses': 1334, 'closed': 12324, 'wr': 79.8, 'pnl': 94298.9, 'days': 26, 'roi': 1.9}
+timeworn2X1EwMLSzeVhdVTbVSzSCKuibKd2kQ2Lsyn {'src': 'st_terminal', 'name': 'growingtuna1520', 'wins': 9840, 'losses': 1334, 'closed': 12324, 'wr': 79.8, 'pnl': 94298.9, 'days': 26, 'roi': 1.9}
+Fyod7DTnRkNALxUDJAdMpKDxHs2CU32bRqv2GRNnRUWE {'src': 'st_pnl', 'name': None, 'wins': 98, 'losses': 18, 'closed': 125, 'wr': 78.4, 'pnl': 3659198.6, 'days': 12, 'roi': 1052.5}
+4fZFcK8ms3bFMpo1ACzEUz8bH741fQW4zhAMGd5yZMHu {'src': 'kolexplorer', 'name': 'Rilsio', 'wr': 78.3, 'pnl': 11586.3, 'unreal': -1814.3, 'tx': '5031'}
+5htGpHK2oV9g2BcDqLdRBqjCLdy8mc3fsESfR5DU73eM {'src': 'st_bloom', 'name': None, 'wins': 3448, 'losses': 968, 'closed': 4417, 'wr': 78.1, 'pnl': 25288.5, 'days': 26, 'roi': 1.7}
