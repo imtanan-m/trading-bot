@@ -1,0 +1,728 @@
+[
+{
+"a": "7UBjMaYsE3tKcanfgGrtso6aHAMhVNSVHkkX5j3t7f5y",
+"n": "Tekkerrss",
+"wr": 31,
+"g": 0
+},
+{
+"a": "DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm",
+"n": "Gake",
+"wr": 67,
+"g": 1
+},
+{
+"a": "HZXdwRRw27kfpYtTqc7bMfrRgK3LSUaiKDFtqoEihik8",
+"n": "x_x_x_x_x_x_x",
+"wr": 44,
+"g": 2
+},
+{
+"a": "9BMzTpSo4URse1oN666pmexhdjpU1vA5p7LtroCFQdLU",
+"n": "9BMz…QdLU",
+"wr": null,
+"g": 3
+},
+{
+"a": "4Be9CvxqHW6BYiRAxW9Q3xu1ycTMWaL5z8NX4HR3ha7t",
+"n": "Mitch",
+"wr": 60,
+"g": 4
+},
+{
+"a": "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK",
+"n": "BIGWARZ",
+"wr": 65,
+"g": 5
+},
+{
+"a": "GNK5wwYHzBUUpJPzPbZJ8owZVgEy6pmtfkd2QwM27PG6",
+"n": "MetaJeff_86 🇧🇪 |",
+"wr": 28,
+"g": 6
+},
+{
+"a": "DfMxre4cKmvogbLrPigxmibVTTQDuzjdXojWzjCXXhzj",
+"n": "Euris",
+"wr": 64,
+"g": 7
+},
+{
+"a": "GV6UUmNxz2RpKxmNAPadYKb7uQpszwqQAu3qLJxVdC52",
+"n": "Ansem Pumpfun",
+"wr": null,
+"g": 8
+},
+{
+"a": "CxgPWvH2GoEDENELne2XKAR2z2Fr4shG2uaeyqZceGve",
+"n": "Narc",
+"wr": 67,
+"g": 9
+},
+{
+"a": "5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij",
+"n": "slingoor",
+"wr": 33,
+"g": 10
+},
+{
+"a": "BnriGgFksuDAmFpz4vzxrxJchSGM1U73f3KZxBh6KbYJ",
+"n": "Bnri…KbYJ",
+"wr": 14,
+"g": 11
+},
+{
+"a": "2heJbC32Tpfcb3nbUb5ER61K11FGZVfVGtVnDm6LDogF",
+"n": "Unipcs",
+"wr": null,
+"g": 12
+},
+{
+"a": "FBENxPxMeSHGWv5xMSo2P7Nhtrep2khTLucAAZDEjdHP",
+"n": "FBEN…jdHP",
+"wr": 29,
+"g": 2
+},
+{
+"a": "ADC1QV9raLnGGDbnWdnsxazeZ4Tsiho4vrWadYswA2ph",
+"n": "Ducky",
+"wr": 45,
+"g": 13
+},
+{
+"a": "4hSXPtxZgXFpo6Vxq9yqxNjcBoqWN3VoaPJWonUtupzD",
+"n": "PortaP",
+"wr": 43,
+"g": 2
+},
+{
+"a": "87rRdssFiTJKY4MGARa4G5vQ31hmR7MxSmhzeaJ5AAxJ",
+"n": "Dior",
+"wr": 34,
+"g": 14
+},
+{
+"a": "ACTbvbNm5qTLuofNRPxFPMtHAAtdH1CtzhCZatYHy831",
+"n": "Jason",
+"wr": 39,
+"g": 15
+},
+{
+"a": "HA8rJC68frw26YhBqESYSYYCZiGfsSWugWoA3NubVLLp",
+"n": "coco 🐌",
+"wr": 17,
+"g": 16
+},
+{
+"a": "4UwK5AE6Djdf3MfwtPGE8pFYD47MhU9fiStDVmSHJVMB",
+"n": "Cottage",
+"wr": 72,
+"g": 17
+},
+{
+"a": "AuPp4YTMTyqxYXQnHc5KUc6pUuCSsHQpBJhgnD45yqrf",
+"n": "daniworldwidee",
+"wr": 39,
+"g": 18
+},
+{
+"a": "GijFWw4oNyh9ko3FaZforNsi3jk6wDovARpkKahPD4o5",
+"n": "lunarfang",
+"wr": 38,
+"g": 2
+},
+{
+"a": "6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2",
+"n": "LJC",
+"wr": null,
+"g": 4
+},
+{
+"a": "Be24Gbf5KisDk1LcWWZsBn8dvB816By7YzYF5zWZnRR6",
+"n": "Chairman",
+"wr": null,
+"g": 19
+},
+{
+"a": "CzU8MaRcwvwUoNkwJFLbvtFWJugcEXAhDDQqNFE4ybb7",
+"n": "CzU8…ybb7",
+"wr": null,
+"g": 20
+},
+{
+"a": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+"n": "Limfork.eth",
+"wr": 50,
+"g": 21
+},
+{
+"a": "9dJKzPJQVoSLQ3ujdzUpUw3o2Ef2kTJLTgbLWnCMMD3i",
+"n": "9dJK…MD3i",
+"wr": 55,
+"g": 22
+},
+{
+"a": "4Hq9UkSXjEwDZDBMAo9Lnri7VnbQCoomRAdrT6NGMh1c",
+"n": "4Hq9…Mh1c",
+"wr": 47,
+"g": 23
+},
+{
+"a": "teddyYXw7aiNpDuQCeLb2YiBJhqthBid4C54BuWcPxm",
+"n": "Teddy",
+"wr": 35,
+"g": 24
+},
+{
+"a": "G5nxEXuFMfV74DSnsrSatqCW32F34XUnBeq3PfDS7w5E",
+"n": "Profit - eca.th",
+"wr": 32,
+"g": 25
+},
+{
+"a": "5appwEHWWAvCKR2QSyHeQ8iqKs91fEu13SSFpeb99JmU",
+"n": "TRrrrrr998",
+"wr": 32,
+"g": 26
+},
+{
+"a": "J22x53YqSnrdmjW5MP64rzMR9oFm5UsACzdeTzL38VM",
+"n": "copyvik",
+"wr": 30,
+"g": 5
+},
+{
+"a": "8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6",
+"n": "Cooker",
+"wr": 61,
+"g": 27
+},
+{
+"a": "8ZMLeKMVAY5qyKW4tCCpDiD8D2GsYcEkXV497zLWDN5s",
+"n": "nima",
+"wr": 55,
+"g": 28
+},
+{
+"a": "DGma4Uxm9JS6yLNdgYaxsZhwk2nxrRGMfMt5buXbiFCm",
+"n": "gutssay",
+"wr": 54,
+"g": 29
+},
+{
+"a": "71PCu3E4JP5RDBoY6wJteqzxkKNXLyE1byg5BTAL9UtQ",
+"n": "Ramset ✟",
+"wr": 41,
+"g": 30
+},
+{
+"a": "71CPXu3TvH3iUKaY1bNkAAow24k6tjH473SsKprQBABC",
+"n": "王小二",
+"wr": 40,
+"g": 31
+},
+{
+"a": "CP38T6K3CsDbUAw6gEJQ4SmB49HrFmG463dvqNXowoBj",
+"n": "chrispaul3.sol",
+"wr": 32,
+"g": 32
+},
+{
+"a": "Hw5UKBU5k3YudnGwaykj5E8cYUidNMPuEewRRar5Xoc7",
+"n": "Trenchman",
+"wr": 22,
+"g": 33
+},
+{
+"a": "F5hkYsi8JxjyA2JHN5CA7MbnnhWubkXB2ZQB7Gkaxqs6",
+"n": "F5hk…xqs6",
+"wr": null,
+"g": 34
+},
+{
+"a": "AjkTR1m5Uw6NiqZNBNgu4L3rQGZq365f7RR1xjokm4qi",
+"n": "Weaver",
+"wr": 53,
+"g": 35
+},
+{
+"a": "3h65MmPZksoKKyEpEjnWU2Yk2iYT5oZDNitGy5cTaxoE",
+"n": "Jidn",
+"wr": 39,
+"g": 36
+},
+{
+"a": "A4ege1RE19ZjRsHqCqDRTdRoZynv9YUH6aG4bapUatCJ",
+"n": "Nadopf",
+"wr": 38,
+"g": 37
+},
+{
+"a": "GeboaDtSBmkcc9CWLGTPp8p7nrfzZS7kfujPzHSPAdZC",
+"n": "Gebo…AdZC",
+"wr": 35,
+"g": 38
+},
+{
+"a": "yBwD8F6ZLiqqdPsBv3eFUBSjTQPxfh2JGRFkEAA2mNP",
+"n": "yBwD…2mNP",
+"wr": 32,
+"g": 6
+},
+{
+"a": "5S8izhtVDvrr25hHWWnrhQNDBJscmUhXfH1K2xUSMF6G",
+"n": "Phobia 🅿️",
+"wr": 29,
+"g": 39
+},
+{
+"a": "J6TDXvarvpBdPXTaTU8eJbtso1PUCYKGkVtMKUUY8iEa",
+"n": "Pain",
+"wr": 18,
+"g": 40
+},
+{
+"a": "AEeJUPCiGR3yCoukTh1G58o4LYsUEyzrXtfmfMc2kJMX",
+"n": "Damian Prosalendis",
+"wr": null,
+"g": 41
+},
+{
+"a": "BTeqNydtKyDaSxQNRm8ByaUDPK3cpQ1FsXMtaF1Hfaom",
+"n": "FINN",
+"wr": null,
+"g": 42
+},
+{
+"a": "4AHgEkTsGqY77qtde4UJn9yZCrbGcM7UM3vjT3qM4G5H",
+"n": "BagCalls",
+"wr": null,
+"g": 43
+},
+{
+"a": "HDixbrzwwLXczhDBk1JVrurPQsuLE8FUKnW2pucSXN3o",
+"n": "PoorGoat",
+"wr": null,
+"g": 44
+},
+{
+"a": "EJ1izM56eBS5baVLk7Q4iaQvsgCPa3W5bZgc44wwHz8U",
+"n": "Kyle",
+"wr": null,
+"g": 45
+},
+{
+"a": "2xUbYAVq1oJGj45d6JjnaYHAke3NQecUcqWvvVbwmYw8",
+"n": "2xUb…mYw8",
+"wr": null,
+"g": 46
+},
+{
+"a": "H2QSGECp13sFLJgdTsDtayX3dk18Dm6sQMSQKcew7Xzk",
+"n": "H2QS…7Xzk",
+"wr": null,
+"g": 47
+},
+{
+"a": "2T5NgDDidkvhJQg8AHDi74uCFwgp25pYFMRZXBaCUNBH",
+"n": "Idontpaytaxes",
+"wr": 75,
+"g": 48
+},
+{
+"a": "DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt",
+"n": "The Doc",
+"wr": 51,
+"g": 49
+},
+{
+"a": "GDoG4tdbx8qkpECQKF5MebbEDpFJn6H739psqgoTG3aN",
+"n": "crayohla",
+"wr": 56,
+"g": 50
+},
+{
+"a": "9yYya3F5EJoLnBNKW6z4bZvyQytMXzDcpU5D6yYr4jqL",
+"n": "Loopierr",
+"wr": 47,
+"g": 2
+},
+{
+"a": "Ab2baaggUWJMsVUtCvpRjq6iBRDk2Lxr5qzicHueHxM1",
+"n": "leyko",
+"wr": 45,
+"g": 51
+},
+{
+"a": "73LnJ7G9ffBDjEBGgJDdgvLUhD5APLonKrNiHsKDCw5B",
+"n": "Waddles",
+"wr": 44,
+"g": 52
+},
+{
+"a": "CEUA7zVoDRqRYoeHTP58UHU6TR8yvtVbeLrX1dppqoXJ",
+"n": "Tom",
+"wr": 32,
+"g": 53
+},
+{
+"a": "3L8RAxLkvwkz4CgHivaVRtq19741FAdGLk5DgjRfc1fW",
+"n": "Inquixit",
+"wr": 38,
+"g": 54
+},
+{
+"a": "215nhcAHjQQGgwpQSJQ7zR26etbjjtVdW74NLzwEgQjP",
+"n": "OGAntD",
+"wr": 38,
+"g": 55
+},
+{
+"a": "5B79fMkcFeRTiwm7ehsZsFiKsC7m7n1Bgv9yLxPp9q2X",
+"n": "Bandit",
+"wr": 36,
+"g": 56
+},
+{
+"a": "GM7Hrz2bDq33ezMtL6KGidSWZXMWgZ6qBuugkb5H8NvN",
+"n": "Beaver",
+"wr": 31,
+"g": 57
+},
+{
+"a": "8zFZHuSRuDpuAR7J6FzwyF3vKNx4CVW3DFHJerQhc7Zd",
+"n": "Pow",
+"wr": 29,
+"g": 58
+},
+{
+"a": "88YNUNhfdQEi84LwM6yCFYWHYzEm4ZCyrwuFFtW1E1MK",
+"n": "88YN…E1MK",
+"wr": 20,
+"g": 59
+},
+{
+"a": "3uySfvaLzfp2w7zD47BGmoWXaU5GRCEpJLTPnzVsosak",
+"n": "3uyS…osak",
+"wr": 10,
+"g": 60
+},
+{
+"a": "CXnf4Tt7qFz3KZNwn3Yve5MKaRyxGoAy2eDX3QT8e99m",
+"n": "trav",
+"wr": null,
+"g": 61
+},
+{
+"a": "Dv32u9mvSXGVNshf7xM7afuMoPRifQxzuzEjfmfMysZY",
+"n": "deecayz ⌐◨-◨",
+"wr": null,
+"g": 62
+},
+{
+"a": "GFRjGNXY8JrGSPC46inqrH4XPdUFMDLkE1oNm1nXiPsJ",
+"n": "GFRj…iPsJ",
+"wr": null,
+"g": 63
+},
+{
+"a": "8f39XhhZoRD8sYb6K5K9N7iSHXkL7BDmFFQNDF3TtsEr",
+"n": "8f39…tsEr",
+"wr": null,
+"g": 64
+},
+{
+"a": "DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr",
+"n": "DHr6…1qRr",
+"wr": 83,
+"g": 65
+},
+{
+"a": "4DdrfiDHpmx55i4SPssxVzS9ZaKLb8qr45NKY9Er9nNh",
+"n": "Mr. Frog",
+"wr": 76,
+"g": 66
+},
+{
+"a": "4BdKaxN8G6ka4GYtQQWk4G4dZRUTX2vQH9GcXdBREFUk",
+"n": "Jijo",
+"wr": 64,
+"g": 67
+},
+{
+"a": "ApRnQN2HkbCn7W2WWiT2FEKvuKJp9LugRyAE1a9Hdz1",
+"n": "Solkrow",
+"wr": 64,
+"g": 68
+},
+{
+"a": "8274EUKEHK9t9yoNHx9BVpsk8SR8va6wg6aoAiaARBMC",
+"n": "Dame",
+"wr": 63,
+"g": 69
+},
+{
+"a": "498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ",
+"n": "Frank degods",
+"wr": 62,
+"g": 70
+},
+{
+"a": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+"n": "Schoen",
+"wr": 61,
+"g": 71
+},
+{
+"a": "9FNz4MjPUmnJqTf6yEDbL1D4SsHVh7uA8zRHhR5K138r",
+"n": "Danny",
+"wr": 59,
+"g": 72
+},
+{
+"a": "5o3kAZLwEzNF1kfVv8JSEqv6sSB88pZbHxF1oYTxgXzG",
+"n": "neo.",
+"wr": 58,
+"g": 73
+},
+{
+"a": "AVjEtg2ECYKXYeqdRQXvaaAZBjfTjYuSMTR4WLhKoeQN",
+"n": "Putrick",
+"wr": 57,
+"g": 74
+},
+{
+"a": "95TWoKkvv2z85EXBzd2z6NwbxH2f54AvwuCA9x3NoKep",
+"n": "Killua",
+"wr": 55,
+"g": 75
+},
+{
+"a": "GJA1HEbxGnqBhBifH9uQauzXSB53to5rhDrzmKxhSU65",
+"n": "Latuche",
+"wr": 40,
+"g": 76
+},
+{
+"a": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+"n": "West",
+"wr": 44,
+"g": 77
+},
+{
+"a": "6Z91Dgiz9E44bMW11rQuMBjt1NwwPoQGXFNZieGfVtAb",
+"n": "6Z91…VtAb",
+"wr": 53,
+"g": 78
+},
+{
+"a": "sAdNbe1cKNMDqDsa4npB3TfL62T14uAo2MsUQfLvzLT",
+"n": "Ethan Prosper",
+"wr": 51,
+"g": 79
+},
+{
+"a": "2dE3XMa3y4um1XXstv1ZUdNk96NctLW1cP5ewnLBUsRV",
+"n": "2dE3…UsRV",
+"wr": 50,
+"g": 80
+},
+{
+"a": "2fg5QD1eD7rzNNCsvnhmXFm5hqNgwTTG8p7kQ6f3rx6f",
+"n": "Cupsey",
+"wr": 50,
+"g": 81
+},
+{
+"a": "JAmx4Wsh7cWXRzQuVt3TCKAyDfRm9HA7ztJa4f7RM8h9",
+"n": "Tally ꨄ︎",
+"wr": 49,
+"g": 82
+},
+{
+"a": "J9TYAsWWidbrcZybmLSfrLzryANf4CgJBLdvwdGuC8MB",
+"n": "Johnson",
+"wr": 48,
+"g": 83
+},
+{
+"a": "2X4H5Y9C4Fy6Pf3wpq8Q4gMvLcWvfrrwDv2bdR8AAwQv",
+"n": "Orange",
+"wr": 42,
+"g": 84
+},
+{
+"a": "8Ltv5royXzxVG3tAhVhRnfXrzapS5Dwqt1ocxprgu6YP",
+"n": "Blu",
+"wr": 47,
+"g": 85
+},
+{
+"a": "BZxtqKj99iYqDZFPxiXtEsCq9ffWPLkFuTkbW4LW23EF",
+"n": "Coler",
+"wr": 40,
+"g": 86
+},
+{
+"a": "EDXHdSFdadFbYFFjxPXBqMe1kCEDFqpPu552uvp48HR8",
+"n": "Clown",
+"wr": 46,
+"g": 87
+},
+{
+"a": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+"n": "Megga",
+"wr": 44,
+"g": 88
+},
+{
+"a": "FjkwfPK91zbRKNZVRBEhz99EdjF46ytW8E95djHdG4RX",
+"n": "G4RX",
+"wr": 45,
+"g": 89
+},
+{
+"a": "EeXvxkcGqMDZeTaVeawzxm9mbzZwqDUMmfG3bF7uzumH",
+"n": "milito",
+"wr": 45,
+"g": 90
+},
+{
+"a": "DVMkhiQe1D8yenuEgsW44NjRn9LfVQjGEpZcez5x7Mff",
+"n": "Iceman",
+"wr": 45,
+"g": 91
+},
+{
+"a": "86AEJExyjeNNgcp7GrAvCXTDicf5aGWgoERbXFiG1EdD",
+"n": "Publix",
+"wr": 45,
+"g": 92
+},
+{
+"a": "AbcX4XBm7DJ3i9p29i6sU8WLmiW4FWY5tiwB9D6UBbcE",
+"n": "404Flipped",
+"wr": 45,
+"g": 93
+},
+{
+"a": "E2WFFdE4FnsvHfoCdT8Funjm6XknWenevV5cAYaxtqJe",
+"n": "Yogurt",
+"wr": 44,
+"g": 94
+},
+{
+"a": "6nhskL8RVpXzWXC7mcC1UXpe3ze2p6P6og1jXVGUW88s",
+"n": "PattyIce",
+"wr": 41,
+"g": 95
+},
+{
+"a": "9tY7u1HgEt2RDcxym3RJ9sfvT3aZStiiUwXd44X9RUr8",
+"n": "Solana degen",
+"wr": 41,
+"g": 96
+},
+{
+"a": "FAicXNV5FVqtfbpn4Zccs71XcfGeyxBSGbqLDyDJZjke",
+"n": "radiance",
+"wr": 36,
+"g": 97
+},
+{
+"a": "8fsKLLtvKNanL4ginCaiRS6UfeemY11rSf8U8fN1dJw4",
+"n": "Stigman",
+"wr": 31,
+"g": 98
+},
+{
+"a": "PMJA8UQDyWTFw2Smhyp9jGA6aTaP7jKHR7BPudrgyYN",
+"n": "Chester",
+"wr": 38,
+"g": 99
+},
+{
+"a": "FqojC24nUn3x6oMQC2ypBHmtH7rFAnKS6DvwsJoCMaiv",
+"n": "CoCo",
+"wr": 24,
+"g": 100
+},
+{
+"a": "CUHBzSPSaNS3tArEtM3maSV6pNdJhHJFYZpurPPK9P7H",
+"n": "Samsrep",
+"wr": 27,
+"g": 101
+},
+{
+"a": "Di75xbVUg3u1qcmZci3NcZ8rjFMj7tsnYEoFdEMjS4ow",
+"n": "No",
+"wr": 14,
+"g": 102
+},
+{
+"a": "7TNYdvwDzuRKvquzn24grcGwvrtpsYK58GAWdRBnm3UT",
+"n": "Sting",
+"wr": 12,
+"g": 103
+},
+{
+"a": "ELrgo4H1iaA9QPWiJybkr5GiSSqg93VeDqZ1mrV3Vr6H",
+"n": "just a game",
+"wr": null,
+"g": 104
+},
+{
+"a": "Cxe1d5zFifK4a4UZoHQaCK7sfqd84XjcKy1qtjnz3bge",
+"n": "DJ.Σn",
+"wr": null,
+"g": 105
+},
+{
+"a": "5ruP877fu8sBshx9inDeHsVLjnJtgVBTbjnbupeDHYHH",
+"n": "Sanity",
+"wr": null,
+"g": 106
+},
+{
+"a": "HwRnKq7RPtKHvX9wyHsc1zvfHtGjPQa5tyZtGtbvfXE",
+"n": "Jay",
+"wr": null,
+"g": 107
+},
+{
+"a": "7eNRALuXYUJkUWTvRj5tcB7tcT43kmT5SNdkfy9fKTto",
+"n": "Pow",
+"wr": null,
+"g": 108
+},
+{
+"a": "5sNnKuWKUtZkdC1eFNyqz3XHpNoCRQ1D1DfHcNHMV7gn",
+"n": "Cryptovillain26",
+"wr": null,
+"g": 109
+},
+{
+"a": "5FGoPPj1nL8LCnfVnpTmreqQtqLuMXXAwuS1uahMrp8V",
+"n": "5FGo…rp8V",
+"wr": null,
+"g": 110
+},
+{
+"a": "J9WiAZKf8JnCkHFL8fLCCXdEgdoLjLRqU2EGsDjdqYga",
+"n": "J9Wi…qYga",
+"wr": null,
+"g": 111
+},
+{
+"a": "8xL8S7P4QLdTGRquHas8NP5EVjp2qUGbmSgrkh97mvmq",
+"n": "8xL8…mvmq",
+"wr": null,
+"g": 112
+},
+{
+"a": "Beqv6dzTcjV2eodo8RRXCiCcnSYrS1vkQKhfqwHXqeit",
+"n": "Beqv…qeit",
+"wr": null,
+"g": 113
+}
+]

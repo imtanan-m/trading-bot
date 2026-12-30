@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traders · Paper Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F1;--sheet:#FBFCF9;--grid:#DFE6DC;--grid2:#CCD6C8;--ink:#1D2B44;--mute:#66728A;
+  --up:#12805C;--down:#C0322B;--mark:#F5DE4D;--markInk:#1D2B44;--focus:#2F6FDE;--rad:6px;--shadow:0 1px 0 #1d2b4414}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}}
+:root[data-theme="dark"]{--paper:#0F2340;--sheet:#132A4C;--grid:#1C3A63;--grid2:#25497A;--ink:#E8F0FB;--mute:#8FA7C7;
+  --up:#5BE3A6;--down:#FF7A6B;--mark:#FFD84D;--markInk:#0F2340;--focus:#8BB8FF;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.paperband{position:sticky;top:0;z-index:30;background:var(--mark);color:var(--markInk);text-align:center;font-weight:700;font-size:13px;
+  padding:calc(5px + env(safe-area-inset-top)) 10px 5px;letter-spacing:.2px}
+.top{border-bottom:1px solid var(--grid2);padding:10px 16px}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px;font-weight:750;font-stretch:115%;letter-spacing:-.2px}
+.back{color:var(--ink);text-decoration:none;border:1px solid var(--grid2);border-radius:8px;padding:4px 10px;background:var(--sheet);font-size:14px}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.sync b{font-weight:600;color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
+h2{font-size:13.5px;font-weight:650;color:var(--mute);margin:26px 0 10px}
+.panel{background:var(--sheet);border:1px solid var(--grid2);border-radius:var(--rad);box-shadow:var(--shadow)}
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px,16px 16px;background-position:-1px -1px}
+
+.hero{padding:16px 18px}
+.hero .big{font-size:clamp(20px,5vw,28px);font-weight:740;font-stretch:112%;line-height:1.2;margin:0 0 6px;max-width:36ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--grid2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td.r,th.r{text-align:right}
+td:first-child{white-space:normal;min-width:150px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--grid2);border-left:1px solid var(--grid2)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:10px 12px;border-right:1px solid var(--grid2);border-bottom:1px solid var(--grid2)}
+.stats b{display:block;font-size:17px;font-weight:720}
+.stats span{font-size:12px;color:var(--mute)}
+details{border-top:1px solid var(--grid2);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);max-width:70ch}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pick button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--mute)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.card{padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--grid2)}.card.L{border-left-color:var(--up)}.card.S{border-left-color:var(--down)}
+.card h3{margin:0;font-size:19px;font-weight:740;font-stretch:112%;display:flex;justify-content:space-between;gap:10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}.lv span{display:block;font-size:12px;color:var(--mute)}.lv b{font-size:17px;font-weight:700}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid2)}.w>div{padding:11px 14px;border-bottom:1px solid var(--grid2);font-size:13.5px}.w>div:nth-child(odd){border-right:1px solid var(--grid2)}
+.w b{display:block;font-size:17px;font-weight:700}.w .off{opacity:.55}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.seg button{background:var(--sheet);border:1px solid var(--grid2);border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.warn{background:var(--mark);color:var(--markInk);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:12px}
+.sw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--grid2);border-radius:8px;overflow:hidden;margin-bottom:18px}.sw a{padding:10px;text-align:center;font-weight:650;text-decoration:none;color:var(--mute);background:var(--sheet)}.sw a[aria-current]{background:var(--ink);color:var(--paper)}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:13px;margin:8px 0}.ck .n{color:var(--mute)}.ck .n::before{content:"✕ ";color:var(--down);font-weight:700}.ck .y::before{content:"✓ ";color:var(--up);font-weight:700}.ck .q{color:var(--mute)}.ck .q::before{content:"? "}
+.th{display:flex;flex-wrap:wrap;gap:6px}.th span{border:1px solid var(--grid2);background:var(--sheet);border-radius:6px;padding:4px 9px;font-size:13px}.th b{font-weight:700}
+.addr{font-size:12px;word-break:break-all;color:var(--mute);background:none;border:0;padding:0;font-family:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+.sw.four{grid-template-columns:repeat(4,1fr)}.sw.four a{padding:10px 4px;font-size:14px}
+.sw.five{grid-template-columns:repeat(5,1fr)}.sw.five a{padding:10px 2px;font-size:13px}
+.fd td{font-size:13.5px}.who{font-size:13.5px;margin:6px 0 4px}
+</style>
+</head>
+<body>
+<div class="paperband" role="note">SIRF PAPER · koi asli khareed nahi hoti</div>
+<header class="top"><div class="top-in"><a class="back" href="index.html">‹ Paper Desk</a><h1>Traders</h1><div class="sync" id="sync">Load ho raha hai…</div></div></header>
+<main>
+  <nav class="sw five" aria-label="Signals ki qisam"><a href="signals.html">Futures</a><a href="pump.html">Pump</a><a href="trend.html">Trends</a><a href="smart.html" aria-current="page">Traders</a><a href="news.html">Khabrain</a></nav>
+  <div id="stale" class="warn" hidden></div>
+  <h2>Kai traders ne mil kar khareeda</h2><div id="open"></div>
+  <h2>Live record (har coin pe farzi $10)</h2><section class="panel"><div class="stats" id="stats"></div></section><p class="mute" id="verdict" style="font-size:14px"></p>
+  <h2>Nazar mein: sab se qareeb</h2><p class="mute" style="font-size:14px;margin-top:-4px">Ye abhi pass nahi hue. Dekhein kaunsi shart baqi hai.</p><div id="watch"></div>
+  <h2>Traders ki taza khareed aur bech</h2><section class="panel tw"><table class="fd"><thead><tr><th>Trader</th><th>Coin</th><th class="r">Raqam</th><th class="r">Kab</th></tr></thead><tbody id="feed"></tbody></table></section>
+  <h2>Khatam hue</h2><section class="panel tw"><table><thead><tr><th>Coin</th><th>Traders</th><th class="r">Wajah</th><th class="r">$10 pe</th></tr></thead><tbody id="hist"></tbody></table></section>
+  <h2>Samajhne ke liye</h2><section class="panel" style="padding:4px 14px">
+    <details open><summary>Ye kaise kaam karta hai</summary><p><span id="nw">121</span> mashhoor wallets ki har nayi trade Solana blockchain se parhi jati hai. Coin tab ginta hai jab trader ne khud kam az kam $100 lagaye hon. Jo coin kisi ne bhej diya wo nahi ginta. Jo wallets hamesha ek sath khareedte hain unhein ek hi gina jata hai.</p></details>
+    <details><summary>"1 trader" wala record kyun hai</summary><p>Ye muqabla hai. Wohi shartein, lekin sirf ek trader ne khareeda. Agar 3+ traders wale coins is se behtar na nikle, to mil kar khareedne ka koi faida nahi.</p></details>
+    <details><summary>Paper trade ka tareeqa</summary><p>2x pe aadha becho, baqi choti se 50% girne pe. Stop -50%. Aadhe traders nikal jayen to hum bhi niklein. Zyada se zyada 7 din. Pool ki fee aur price ka asar kaata jata hai.</p></details>
+    <details><summary>Phone pe notification kab aayegi</summary><p>Jab kam az kam 50 coins khatam ho jayen, faida saaf nazar aaye, aur "1 trader" wale record se behtar ho. Us se pehle nahi.</p></details>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),gh=location.hostname.endsWith('github.io'),OWNER=gh?location.hostname.split('.')[0]:'imtanan-m',REPO=gh?location.pathname.split('/')[1]:'trading-bot';
+const U=Q.get('src')||`https://raw.githubusercontent.com/${OWNER}/${REPO}/smart-live/smart.json`,CK=["3+ alag traders ne khud khareeda", "Zyada tar abhi hold kar rahe hain", "Price un ki entry ke qareeb", "Market cap $30k se $3M", "Liquidity $15k+", "Pool banane wale ka nahi", "1 ghante se purana", "Asli volume", "Mint/freeze band"];let D=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=v=>(v>=0?'+$':'−$')+Math.abs(v).toFixed(2),cls=v=>v>0?'up':v<0?'down':'',k=v=>v==null?'—':'$'+(v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'k'),link=g=>`https://dexscreener.com/solana/${encodeURIComponent(g.pair)}`;
+const old=s=>{const h=(Date.now()/1000-s)/3600;return h<1?Math.max(0,Math.round(h*60))+' min':h<48?Math.round(h)+' ghante':Math.round(h/24)+' din'};
+const ad=t=>`<button class="addr" data-a="${esc(t)}">${esc(t)}</button>`;
+function render(){const age=Math.max(0,Date.now()/1000-D.updated);$('#sync').innerHTML=`Update: <b>${age<90?'abhi':Math.round(age/60)+' min pehle'}</b>`;$('#stale').hidden=age<1500;$('#stale').textContent='Is hisse ka update '+Math.round(age/60)+' minute purana hai.';$('#nw').textContent=D.wallets||121;
+ const main=D.picks.filter(g=>g.kind=='main'),op=main.filter(g=>g.status=='open').reverse(),cl=main.filter(g=>g.status=='closed').sort((a,b)=>b.closed-a.closed),in_=new Set(main.map(g=>g.m));
+ $('#open').innerHTML=op.map(g=>{const x=g.entry?g.last/g.entry-1:null;return `<section class="panel card L"><h3><span>${esc(g.name)} ${g.notified?'🔔':''}</span><span class="${cls(x)}">${x==null?'khareed ka intezar':(x>=0?'+':'−')+Math.abs(x*100).toFixed(0)+'%'}</span></h3><div class="lv"><div><span>Market cap tha</span><b>${k(g.mc)}</b></div><div><span>Liquidity thi</span><b>${k(g.res0)}</b></div><div><span>Un ki entry se</span><b>${g.near}x</b></div></div><div class="who"><b>${g.groups} traders:</b> ${g.who.map(esc).join(', ')}</div><span class="mute" style="font-size:13px">${old(g.t)} pehle · <a href="${link(g)}" target="_blank" rel="noopener">Chart</a></span><br>${ad(g.m)}</section>`}).join('')||'<section class="panel card"><b>Abhi koi coin pass nahi hua.</b><br><span class="mute">Jab 3 alag traders 48 ghante mein wohi chhota coin khud khareedein, wo yahan aayega.</span></section>';
+ const s=D.stats,b=(v,t)=>`<div><b class="${cls(v.sum)}">${v.n?usd(v.sum*10):'—'}</b><span>${t} (${v.n} coins, ${v.n?Math.round(v.w/v.n*100)+'% faide mein, ausat '+usd(v.sum/v.n*10):'abhi koi khatam nahi'})</span></div>`,oc=D.picks.filter(g=>g.kind=='control'&&g.status=='open').length;$('#stats').innerHTML=b(s.main,'3+ traders')+b(s.control,'Muqabla: 1 trader');$('#verdict').textContent=D.proven?'Faida saaf nazar aa raha hai, notifications chalu hain.':`Abhi kuch saabit nahi. Faisla 50 coins ke baad (${s.main.n}/50). Muqable ke ${oc} coins abhi khule hain.`;
+ const nm=c=>(c.m||{}).sym||'?',w=Object.entries(D.coins).filter(([m,c])=>c.m&&c.ok&&c.n&&c.n[0]&&!in_.has(m)).sort(([,a],[,b])=>b.n[1]-a.n[1]||b.ok.filter(x=>x===true).length-a.ok.filter(x=>x===true).length||b.m.liq-a.m.liq).slice(0,10);
+ $('#watch').innerHTML=w.map(([m,c])=>`<section class="panel card"><h3><span>${esc(nm(c))}</span><span>${c.n[1]} ${c.n[1]==1?'trader':'traders'}</span></h3><span class="mute" style="font-size:13px">cap ${k(c.m.mc)} · liquidity ${k(c.m.liq)} · <a href="${link(c.m)}" target="_blank" rel="noopener">Chart</a></span><div class="ck">${CK.map((t,i)=>`<span class="${c.ok[i]===true?'y':c.ok[i]===false?'n':'q'}">${t}</span>`).join('')}</div>${ad(m)}</section>`).join('')||'<section class="panel card"><span class="mute">Traders ki nayi khareed ka intezar hai.</span></section>';
+ $('#feed').innerHTML=D.feed.slice(0,20).map(x=>`<tr><td>${esc(x.n)}</td><td><a href="https://dexscreener.com/solana/${encodeURIComponent(x.m)}" target="_blank" rel="noopener">${esc(x.s||x.m.slice(0,5)+'…')}</a></td><td class="r ${x.buy?'up':'down'}">${x.buy?'Khareeda':'Becha'} $${x.usd.toLocaleString('en-US')}</td><td class="r">${old(x.t)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">Abhi koi nayi trade nahi.</td></tr>';
+ $('#hist').innerHTML=cl.slice(0,60).map(g=>`<tr><td><a href="${link(g)}" target="_blank" rel="noopener"><b>${esc(g.name)}</b></a></td><td>${g.groups}</td><td class="r">${esc(g.why)}</td><td class="r ${cls(g.ret)}"><b>${usd(g.ret*10)}</b></td></tr>`).join('')||'<tr><td colspan="4" class="mute">Abhi koi coin khatam nahi hua.</td></tr>'}
+document.addEventListener('click',e=>{const b=e.target.closest('.addr');if(b&&navigator.clipboard){navigator.clipboard.writeText(b.dataset.a).then(()=>{const o=b.textContent;b.textContent='Copy ho gaya';setTimeout(()=>b.textContent=o,1200)})}});
+async function load(){try{const r=await fetch(U+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}catch(e){if(!D)$('#sync').textContent='Pehla update abhi nahi aaya'}}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
