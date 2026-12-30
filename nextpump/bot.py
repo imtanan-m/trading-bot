@@ -76,13 +76,19 @@ def why(r, x, tag=""):
     if x.get("oi3") is not None and x["oi3"] > .15: o.append(f"Futures mein naye sauday: 3 din mein +{x['oi3']*100:.0f}%")
     if x.get("oiv") and r["mcap"] == r["mcap"] and x["oiv"] / r["mcap"] > .1: o.append(f"Futures bohot bara: market cap ka {x['oiv']/r['mcap']*100:.0f}%")
     if r["mcap"] < 5e7: o.append(f"Chhota coin: ${r['mcap']/1e6:.0f}M market cap")
-    if r["below"] < -.9: o.append(f"All time high se {-r['below']*100:.0f}% neeche")
-    if r["ret30"] < -.25: o.append(f"30 din mein {r['ret30']*100:.0f}% gir chuka tha")
+    if r["below"] < -.9: o.append(f"All time high se {min(99.9, -r['below']*100):.{1 if r['below'] < -.99 else 0}f}% neeche")
+    if r["ret30"] < -.25: o.append(f"30 din mein {-r['ret30']*100:.0f}% gir chuka")
     if r["vspike"] >= 3: o.append(f"Volume {r['vspike']:.0f}x")
     if r["prev"] > 0: o.append("6 mahine mein pehle bhi pump hua")
     if r["days"] < 800: o.append("Binance pe naya (800 din se kam)")
     if tag: o.append(f"Binance ka {tag} tag (risky)")
     return o
+
+
+def during(c, day):
+    """What the futures did on the first pump day (None = file not published yet, or no futures)."""
+    a, b = fut_day((c, day)), fut_day((c, str((pd.Timestamp(day) + pd.Timedelta(days=1)).date())))
+    return dict(oi=b["oi"] / a["oi"] - 1, prem=b["prem"]) if a and b and a["oi"] and b["prem"] is not None else None
 
 
 def pumps(c, f, since):
@@ -155,6 +161,9 @@ def cycle(S, now=None):
     since = today - pd.Timedelta(days=90); ev = sorted((e for c, f in F.items() for e in pumps(c, f, since) if f.qvol30.get(pd.Timestamp(e["day"], tz="UTC"), 0) >= 5e4), key=lambda e: e["day"], reverse=True); E = []
     with ThreadPoolExecutor(12) as ex: EX = list(ex.map(lambda e: fut(e["c"], e["day"]), ev))
     for e, x in zip(ev, EX): r = F[e["c"]].loc[pd.Timestamp(e["day"], tz="UTC")].to_dict(); e.update(mcap=r["mcap"], why=why(r, x, tag(e["c"]))); E.append((r, x, tag(e["c"])))
+    with ThreadPoolExecutor(12) as ex: DU = list(ex.map(lambda e: during(e["c"], e["day"]), ev))
+    for e, x in zip(ev, DU): e["on"] = x
+    kn = [x for x in DU if x]; S["on"] = dict(n=len(kn), oi=round(100 * sum(x["oi"] > .25 for x in kn) / max(1, len(kn))), sq=round(100 * sum(x["prem"] < -.001 for x in kn) / max(1, len(kn))))
     A = [(r, None, tag(c)) for c, f in F.items() for r in f[f.index >= since].iloc[::7].to_dict("records") if r["qvol30"] >= 5e4]
     sh = lambda z, t: 100 * sum(bool(t(*v)) for v in z) / max(1, len(z)); T = [("Market cap $5M se $50M", lambda r, x, g: 5e6 <= r["mcap"] <= 5e7), ("All time high se 90%+ neeche", lambda r, x, g: r["below"] < -.9), ("Binance pe 800 din se kam", lambda r, x, g: r["days"] < 800), ("Seed ya Monitoring tag", lambda r, x, g: g), ("6 mahine mein pehle bhi pump", lambda r, x, g: r["prev"] > 0), ("Ek din pehle volume 3x", lambda r, x, g: r["vspike"] >= 3)]
     S["common"] = [[n, round(sh(E, t)), round(sh(A, t))] for n, t in T]; S["pumps"] = ev[:25]; S["npumps"] = len(ev); S["peak3"] = round(100 * sum(e["d"] <= 3 for e in ev) / max(1, len(ev)))
@@ -162,7 +171,8 @@ def cycle(S, now=None):
     # near misses: one of the two futures conditions already true
     nm = [c for c in small if c not in good and X[c].get("oi3") is not None and X[c].get("prem3") is not None and (X[c]["oi3"] > .15 or X[c]["prem3"] < -.001) and abs(moved(c)) < .15]
     nm.sort(key=lambda c: -(min(X[c]["oi3"] / .15, 1) + min(max(-X[c]["prem3"], 0) / .001, 1))); S["near"] = [dict(c=c, px=px[c], mcap=row[c]["mcap"], oi3=X[c]["oi3"], prem3=X[c]["prem3"]) for c in nm[:6]]
-    for p in S["picks"]: p["fit"] = p["c"] in good
+    for p in S["picks"]:
+        p["fit"] = p["c"] in good; e = next((e for e in ev if e["c"] == p["c"] and pd.Timestamp(e["day"], tz="UTC") >= pd.Timestamp(p["day"], tz="UTC") - pd.Timedelta(days=21) and e["day"] < p["day"]), None); p["did"] = dict(day=e["day"], up=e["up"]) if e else None
     S["rec"] = total(S["picks"]); S["crec"] = total(S["control"]); S["proven"] = proven(S["rec"], S["crec"]); S["control"] = S["control"][-1500:]
     S.update(updated=int(now), day=day, scanned=len(F), small=len(small))
     if S["proven"] and new: B.push(f"🚀 Agla pump list: {', '.join(new[:4])}", "Wajah: " + "; ".join(S["picks"][-1]["why"][:3]) + "\nSIRF PAPER TEST, guarantee nahi.", PAGE, 4)
