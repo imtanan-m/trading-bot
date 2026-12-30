@@ -57,8 +57,9 @@ for s, x in K.items():
     b = re.sub(r"USDT$", "", s); m = re.match(r"^(10+)(?=\D)", b); f = float(m.group(1)) if m else 1.; n = b[len(m.group(1)):] if m else b; px = x.c.iloc[-1] / f; best = None
     alive = x.index[-1] >= pd.Timestamp("2026-12-28", tz="UTC")
     for src, p, q in sup.get(n, []) + (sup.get(b, []) if m else []):
-        if q > 0 and p > 0 and (not alive or abs(p / px - 1) < .12) and (best is None or src == "spot"): best = (src, q / f)
-    if best: keep[s] = (*best, alive)
+        gap = abs(p / px - 1) if p > 0 else 9
+        if q > 0 and (not alive or gap < .3 or (src == "spot" and not m)) and (best is None or gap < best[2]): best = (src, q / f, gap)
+    if best: keep[s] = (best[0], best[1], alive)
 print("crypto with known supply", len(keep), "no match:", [s for s in K if s not in keep and K[s].index[-1] >= pd.Timestamp("2026-12-28", tz="UTC")], flush=True)
 pd.concat({s: K[s].assign(sup=keep[s][1], src=keep[s][0]) for s in keep}).to_pickle(R + "/fut_px.pkl.gz")
 def day(a):
@@ -68,6 +69,6 @@ def day(a):
     if m is None or not len(m): return None
     m = m.sort_values("create_time"); g = lambda k: float(pd.to_numeric(m[k], errors="coerce").tail(12).mean()); p = get(f"{B}daily/premiumIndexKlines/{s}/1h/{s}-1h-{d}.zip")
     return (s, d, g("sum_open_interest"), g("sum_open_interest_value"), g("count_long_short_ratio"), g("sum_toptrader_long_short_ratio"), g("count_toptrader_long_short_ratio"), float(pd.to_numeric(m["sum_taker_long_short_vol_ratio"], errors="coerce").median()), float(pd.to_numeric(p.iloc[:, 4], errors="coerce").mean()) if p is not None else None)
-J = [(s, str(d.date())) for d in pd.date_range("2026-03-01", "2026-12-30")[::-1] for s in keep if K[s].index[0] <= d <= K[s].index[-1]]; print("jobs", len(J), flush=True)
+J = [(s, str(d.date())) for d in pd.date_range("2026-03-01", "2026-12-30", tz="UTC")[::-1] for s in keep if K[s].index[0] <= d <= K[s].index[-1]]; print("jobs", len(J), flush=True)
 with ThreadPoolExecutor(64) as ex: X = [x for x in ex.map(day, J) if x]
 M = pd.DataFrame(X, columns=["s", "d", "oi", "oiv", "ls", "top", "topc", "tk", "prem"]); M.astype({c: "float32" for c in M.columns[4:]}).to_pickle(R + "/fut_metrics.pkl.gz"); print("metrics", len(M), M.d.min(), M.d.max(), round(time.time() - T0))
