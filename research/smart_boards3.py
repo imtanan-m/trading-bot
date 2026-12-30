@@ -7,7 +7,8 @@ for b in ("fomo", "pumpfun", "axiom", "bloom", "gmgn", "photon", "terminal", "ko
     time.sleep(2); f = flight(requests.get("https://www.solanatracker.io/leaderboard/" + b, headers=UA, timeout=30).text); i = f.find('"initialPage":'); d = json.JSONDecoder().raw_decode(f[i + 14:])[0] if i > 0 else {}
     print(b, len(d.get("traders", [])), {k: v for k, v in d.items() if k != "traders"}, list(d["traders"][0].keys()) if d.get("traders") else "")
     for t in d.get("traders", []):
-        id_ = t.get("identity") or t.get("profile") or {}; add(t["wallet"], "st_" + b, name=id_.get("name") if isinstance(id_, dict) else None, wins=t["tokens"]["profitable"], losses=t["tokens"]["losing"], closed=t["tokens"]["closed"], wr=t.get("winRate"), pnl=t["period"]["realized"], days=t["period"].get("tradingDays"), roi=t["period"].get("roi"))
+        P = t.get("period") or {}; pn = t.get("pnl"); rz = P.get("realized", pn.get("realized") if isinstance(pn, dict) else pn); T = t.get("tokens") or {}
+        id_ = t.get("identity") or t.get("profile") or {}; add(t["wallet"], "st_" + b, name=id_.get("name") if isinstance(id_, dict) else None, wins=T.get("profitable"), losses=T.get("losing"), closed=T.get("closed"), wr=t.get("winRate"), pnl=rz, days=P.get("tradingDays"), roi=P.get("roi"))
 k = json.load(open("research/smart/boards.json"))
 for x in k["kolscan"]: n = x["wins"] + x["losses"]; add(x["wallet_address"], f"kolscan{x['timeframe']}d", name=x["name"], wins=x["wins"], losses=x["losses"], closed=n, wr=100 * x["wins"] / n if n else None, pnl_sol=x["profit"])
 h = requests.get("https://kolexplorer.com/", headers=UA, timeout=30).text
