@@ -20,7 +20,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,6 +42,7 @@ jobs:
           UNIVERSE_N: ${{ inputs.universe_n }}
         run: python research/${{ inputs.script }} | tee research/log_${{ inputs.script }}.txt
       - name: Save results
+        if: always()
         run: |
           git config user.name "trading-bot"
           git config user.email "trading-bot@users.noreply.github.com"
