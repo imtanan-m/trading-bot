@@ -1,0 +1,58 @@
+JST ATH 0.20199 2021-04-05 00:00:00+00:00 1y ago 0.03943 1y low 0.03856 last 0.183 
+ ts
+2025-11-30 00:00:00+00:00    0.04291
+2025-12-31 00:00:00+00:00    0.04189
+2026-01-31 00:00:00+00:00    0.04162
+2026-02-28 00:00:00+00:00    0.04785
+2026-03-31 00:00:00+00:00    0.06325
+2026-04-30 00:00:00+00:00    0.08908
+2026-05-31 00:00:00+00:00    0.09356
+2026-06-30 00:00:00+00:00    0.08769
+2026-07-31 00:00:00+00:00    0.10306
+2026-08-31 00:00:00+00:00    0.09983
+2026-09-30 00:00:00+00:00    0.13321
+2026-10-31 00:00:00+00:00    0.13546
+2026-11-30 00:00:00+00:00    0.17212
+2026-12-31 00:00:00+00:00    0.18300
+Freq: ME
+since 2019
+any coin-day                               n 530439 coins  384 +50%  18.0 avg30   12.0 med   -6.2 win  39.3 quarters+ 0.53
+quiet base breakout, all                   n   3232 coins  339 +50%  23.9 avg30    6.7 med   -1.0 win  48.7 quarters+ 0.35
+  breakout, -1..10% below ATH              n    214 coins   65 +50%  25.2 avg30   12.9 med    0.7 win  51.9 quarters+ 0.37
+  breakout, 10..30% below ATH              n    185 coins   68 +50%  23.8 avg30   12.2 med    0.7 win  51.4 quarters+ 0.46
+  breakout, 30..60% below ATH              n    429 coins  112 +50%  19.8 avg30    3.8 med   -0.3 win  49.7 quarters+ 0.43
+  breakout, 60..85% below ATH              n    706 coins  171 +50%  23.5 avg30    6.0 med   -2.5 win  47.5 quarters+ 0.34
+  breakout, 85..100% below ATH             n   1698 coins  275 +50%  24.9 avg30    6.4 med   -1.3 win  48.2 quarters+ 0.43
+  breakout, 0..50% above 1y low            n    486 coins  170 +50%  22.2 avg30   14.6 med    8.6 win  64.8 quarters+ 0.37
+  breakout, 50..100% above 1y low          n   1159 coins  279 +50%  24.4 avg30    5.3 med   -3.1 win  45.4 quarters+ 0.42
+  breakout, 100..200% above 1y low         n    826 coins  236 +50%  19.2 avg30    1.3 med   -5.0 win  42.9 quarters+ 0.43
+  breakout, 200..9900% above 1y low        n    723 coins  196 +50%  28.9 avg30    9.9 med   -0.2 win  49.9 quarters+ 0.37
+since 2023-06
+any coin-day                               n 361356 coins  384 +50%  15.3 avg30   -1.7 med   -6.5 win  38.0 quarters+ 0.40
+quiet base breakout, all                   n   2325 coins  339 +50%  23.4 avg30    6.8 med    0.7 win  50.8 quarters+ 0.40
+  breakout, -1..10% below ATH              n     87 coins   27 +50%  16.1 avg30    6.5 med    3.7 win  58.6 quarters+ 0.42
+  breakout, 10..30% below ATH              n    100 coins   27 +50%  13.0 avg30    7.0 med   -1.7 win  45.0 quarters+ 0.31
+  breakout, 30..60% below ATH              n    232 coins   65 +50%  15.5 avg30    5.1 med    5.3 win  60.3 quarters+ 0.46
+  breakout, 60..85% below ATH              n    474 coins  140 +50%  25.1 avg30    7.4 med   -1.1 win  49.2 quarters+ 0.33
+  breakout, 85..100% below ATH             n   1432 coins  273 +50%  25.2 avg30    6.9 med   -0.2 win  49.7 quarters+ 0.50
+  breakout, 0..50% above 1y low            n    419 coins  159 +50%  21.5 avg30   15.7 med    8.9 win  65.9 quarters+ 0.50
+  breakout, 50..100% above 1y low          n    938 coins  277 +50%  25.8 avg30    6.4 med   -1.6 win  47.4 quarters+ 0.43
+  breakout, 100..200% above 1y low         n    620 coins  222 +50%  20.2 avg30    3.5 med   -2.4 win  47.6 quarters+ 0.50
+  breakout, 200..9900% above 1y low        n    339 coins  155 +50%  25.1 avg30    3.2 med   -3.3 win  47.5 quarters+ 0.29
+since 2025-06
+any coin-day                               n 189089 coins  384 +50%  13.4 avg30   -5.5 med   -8.7 win  33.4 quarters+ 0.29
+quiet base breakout, all                   n    950 coins  313 +50%  17.3 avg30   -2.9 med   -8.1 win  37.9 quarters+ 0.14
+  breakout, -1..10% below ATH              n     36 coins   13 +50%  11.1 avg30    5.8 med    2.6 win  63.9 quarters+ 0.60
+  breakout, 10..30% below ATH              n     53 coins   16 +50%   5.7 avg30   -4.3 med   -2.7 win  37.7 quarters+ 0.14
+  breakout, 30..60% below ATH              n     78 coins   28 +50%   6.4 avg30   -0.6 med    0.3 win  51.3 quarters+ 0.57
+  breakout, 60..85% below ATH              n    162 coins   73 +50%  13.0 avg30   -2.5 med   -6.6 win  37.7 quarters+ 0.29
+  breakout, 85..100% below ATH             n    621 coins  250 +50%  21.1 avg30   -3.6 med  -11.5 win  34.8 quarters+ 0.29
+  breakout, 0..50% above 1y low            n    194 coins  102 +50%  14.4 avg30   -0.1 med   -3.2 win  43.8 quarters+ 0.29
+  breakout, 50..100% above 1y low          n    370 coins  202 +50%  18.9 avg30   -3.9 med  -10.8 win  32.7 quarters+ 0.14
+  breakout, 100..200% above 1y low         n    236 coins  128 +50%  15.3 avg30   -2.9 med   -8.0 win  37.7 quarters+ 0.29
+  breakout, 200..9900% above 1y low        n    143 coins   70 +50%  20.3 avg30   -3.7 med   -5.2 win  43.4 quarters+ 0.29
+live breakouts last days
+                                 coin     px   ret1  ret30  vspike  below   low1y       qvol30
+ts                                                                                           
+2026-12-29 00:00:00+00:00   JST/USDT  0.183  0.069  0.201   0.993 -0.094   3.746  2303345.052
+2026-12-29 00:00:00+00:00  币安人生/USDT  0.582  0.083  0.353   1.203 -0.353  14.743  2694982.540
