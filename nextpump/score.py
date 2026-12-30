@@ -41,5 +41,5 @@ def angles(r, spot):
     p = parts(r, spot); P = lambda x: f"{x*100:+.0f}%".replace("-", "−"); g = r["prem3"]
     T = {"Size": f"Market cap {money(r['mcap'])}", "Futures ka wazan": f"Open interest market cap ka {r['oim']*100:.0f}%", "Naye sauday": f"Open interest 3 din mein {P(r['oi3'])}",
          "Futures aur spot ka farq": f"Futures spot se {abs(g)*100:.2f}% {'upar, long wale zor laga rahe hain' if g > 0 else 'neeche, short wale zor laga rahe hain'}", "Traders ka rukh": f"Har 1 short pe {r['ls']:.1f} long accounts",
-         "Harkat": f"7 din mein {P(r['ret7'])}, 30 din ki range {r['rng']*100:.0f}%", "Purani history": f"{'6 mahine mein pehle bhi pump hua' if r['prev'] > 0 else '6 mahine mein koi pump nahi'}, all time high se {min(99.9, -r['below']*100):.0f}% neeche", "Volume": f"Aam din ka {r['vsp']:.1f} guna"}
+         "Harkat": f"7 din mein {P(r['ret7'])}, 30 din ki range {r['rng']*100:.0f}%", "Purani history": f"{'6 mahine mein pehle bhi pump hua' if r['prev'] > 0 else '6 mahine mein koi pump nahi'}, all time high se {int(-r['below']*100)}% neeche", "Volume": f"Aam din ka {r['vsp']:.1f} guna"}
     return [[n, T[n], (lambda z: 1 if z > .15 else -1 if z < -.15 else 0)(sum(p[k] for k in ks))] for n, ks in GROUPS]

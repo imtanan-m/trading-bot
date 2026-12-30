@@ -93,8 +93,8 @@ def split(s): m = re.match(r"^(10+)(?=\D)", s[:-4]); return (s[:-4][len(m.group(
 
 
 def match(s, px, sup):
-    """The entry of the supply lists that is really this coin (price within 30%), or None."""
-    n, k = split(s); c = [(abs(p / (px / k) - 1), q) for _, p, q, _ in sup.get(n, []) if p > 0 and q > 0]; c = [x for x in c if x[0] < .3]; return float(f"{min(c)[1] / k:.6g}") if c else None
+    """The entry of the supply lists that is really this coin (Binance spot name, else price within 30%), or None."""
+    n, k = split(s); v = [x for x in sup.get(n, []) if x[1] > 0 and x[2] > 0]; c = [(0., q) for z, _, q, _ in v if z == "spot"] or [(abs(p / (px / k) - 1), q) for _, p, q, _ in v]; c = [x for x in c if x[0] < .3]; return float(f"{min(c)[1] / k:.6g}") if c else None
 
 
 def roll(H, today):
