@@ -1,0 +1,2 @@
+BTCUSDT 46654 missing ['2027-01-01'] [Timestamp('2026-07-23 00:10:00'), Timestamp('2026-12-31 23:55:00')] nan 0
+ETHUSDT 46654 missing ['2027-01-01'] [Timestamp('2026-07-23 00:10:00'), Timestamp('2026-12-31 23:55:00')] nan 0
